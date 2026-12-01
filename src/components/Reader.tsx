@@ -197,6 +197,14 @@ export function Reader({ id }: { id: string }) {
         <button class={`btn ${isRead ? '' : 'primary'}`} onClick={() => {
           if (isRead) { setReadTexts(readTexts.filter(r => r !== text.id)); return; }
           setReadTexts([...readTexts, text.id]);
+          // texte lu : tous les paragraphes sont aussi validés (ceux pas encore validés sont comptés dans les stats)
+          const allParas = text.sections.flatMap(s => s.paragraphs);
+          const missing = allParas.map((_, i) => i).filter(i => !doneSet.has(i));
+          if (missing.length) {
+            setValidated({ ...validated, [text.id]: allParas.map((_, i) => i) });
+            missing.forEach(i => recordCheck((allParas[i]?.ja ?? []).flatMap(seg =>
+              (typeof seg === 'object' && 'g' in seg && seg.g) ? [text.grammar[seg.g]?.pattern ?? seg.g] : [])));
+          }
           // texte terminé : la prochaine ouverture repart du début
           const { [text.id]: _, ...rest } = positions;
           setPositions(rest);
