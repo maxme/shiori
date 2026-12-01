@@ -214,14 +214,17 @@ details summary { cursor: pointer; padding: 6px 0; color: var(--muted); }
 /* ---------- Traductions discrètes ---------- */
 .para-actions { align-items: center; }
 .tr-btn {
-  margin-left: auto; border: 0; background: transparent; color: var(--muted); opacity: .55; cursor: pointer;
-  font: 600 .68rem/1 var(--ui-font); letter-spacing: .06em; padding: 6px 8px; min-height: 28px; border-radius: 8px;
-  transition: opacity .15s, color .15s, background .15s;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 50%;
+  background: var(--paper); color: var(--muted); cursor: pointer;
+  font: 700 .66rem/1 var(--ui-font); letter-spacing: .04em;
+  transition: color .15s, border-color .15s, background .15s;
 }
-.tr-btn:hover, .tr-btn:focus-visible { opacity: 1; background: var(--bg); }
-.tr-btn.on { opacity: 1; color: var(--accent); }
+.tr-btn:hover, .tr-btn:focus-visible { color: var(--ink); border-color: var(--muted); }
+.tr-btn.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.para-actions { justify-content: flex-end; }
 .reveal { display: flex; align-items: center; gap: 6px; }
-.reveal .tr-btn { margin-left: -8px; padding: 4px 8px; min-height: 24px; }
+.reveal .tr-btn { width: 26px; height: 26px; font-size: .6rem; }
 .reveal.inline { display: inline-flex; flex-direction: row; align-items: center; gap: 4px; vertical-align: middle; margin-left: 6px; }
 .reveal.inline .tr-btn { margin-left: 0; }
 .reveal.inline .h-fr { font-size: .9rem; }

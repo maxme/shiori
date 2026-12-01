@@ -244,7 +244,12 @@ function Paragraph({ index, p, mode, known, sel, onSelect, forceReveal, speaking
         <JaText segs={p.ja} mode={mode} known={known} sentence={plain(p.ja)} onSelect={onSelect} active={sel} />
       </p>
       <div class="para-actions">
-        {onSpeak && <button class="chip" onClick={onSpeak}>{speaking ? '■ Stop' : '🔊 Écouter'}</button>}
+        {onSpeak && (
+          <button class={`tr-btn ${speaking ? 'on' : ''}`} onClick={onSpeak}
+            aria-label={speaking ? 'Arrêter la lecture' : 'Écouter le paragraphe'} title={speaking ? 'Arrêter' : 'Écouter'}>
+            {speaking ? <StopIcon /> : <SpeakerIcon />}
+          </button>
+        )}
         {!forceReveal && (
           <button class={`tr-btn ${shown ? 'on' : ''}`} onClick={() => setOpen(!open)} aria-label={label} aria-expanded={shown} title={label}>FR</button>
         )}
@@ -288,3 +293,13 @@ function useScrollBar() {
   }, []);
   return { hidden, titled };
 }
+
+const SpeakerIcon = () => (
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke-width="1.5" />
+    <path d="M16.5 8.5a5 5 0 0 1 0 7" /><path d="M19 6a8.5 8.5 0 0 1 0 12" />
+  </svg>
+);
+const StopIcon = () => (
+  <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" /></svg>
+);
