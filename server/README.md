@@ -3,13 +3,15 @@
 Shiori peut se connecter à un compte et synchroniser ses données (textes importés, mots, progression,
 paragraphes validés) entre appareils. L'app reste utilisable sans compte et hors ligne.
 
+Un seul PocketBase, `https://pb.bia.is`, peut servir plusieurs apps : chaque app a ses propres collections
+et règles d'accès. CORS est ouvert à toutes les origines (l'auth passe par `Authorization`, pas par un cookie).
+
 Architecture :
 - **Beelink** : binaire PocketBase (`/opt/pocketbase`), service systemd sur `127.0.0.1:8091`
   (le 8090 est déjà utilisé par un autre PocketBase).
 - **Tunnel SSH inversé** (service utilisateur sur le Beelink, sans sudo) : `127.0.0.1:8091` du Beelink
   devient `127.0.0.1:33002` sur **lnd** (`ssh.bia.is`).
-- **lnd** : nginx publie `https://shiori-pb.bia.is` (certificat Let's Encrypt) et ajoute le CORS pour
-  `https://maxme.github.io`.
+- **lnd** : nginx publie `https://pb.bia.is` (certificat Let's Encrypt) et ajoute le CORS.
 
 Fichiers :
 - `pb_migrations/` : crée la collection `shiori_sync` (une ligne par utilisateur, règles d'accès).
@@ -22,7 +24,7 @@ Les commandes `sudo` sont à lancer à la main (le compte `maxime` du Beelink et
 ## 0. DNS
 
 Chez le fournisseur de `bia.is`, ajoute un enregistrement **A** :
-`shiori-pb.bia.is` → `51.77.156.183` (l'IP de lnd / bia.is).
+`pb.bia.is` → `51.77.156.183` (l'IP de lnd / bia.is).
 
 ## 1. PocketBase sur le Beelink
 
@@ -76,17 +78,17 @@ L'inscription n'est pas ouverte : seul l'administrateur crée les comptes.
 ## 4. nginx et HTTPS (sur lnd)
 
 ```bash
-sudo cp server/nginx-pb.conf /etc/nginx/sites-available/shiori-pb.bia.is
-sudo ln -s /etc/nginx/sites-available/shiori-pb.bia.is /etc/nginx/sites-enabled/
-sudo certbot --nginx -d shiori-pb.bia.is
+sudo cp server/nginx-pb.conf /etc/nginx/sites-available/pb.bia.is
+sudo ln -s /etc/nginx/sites-available/pb.bia.is /etc/nginx/sites-enabled/
+sudo certbot --nginx -d pb.bia.is
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-Test : `curl -i https://shiori-pb.bia.is/api/health` doit répondre `200`.
+Test : `curl -i https://pb.bia.is/api/health` doit répondre `200`.
 
 ## 5. Relier l'app
 
-Dépôt GitHub → *Settings → Secrets and variables → Actions → Variables* : `PB_URL` = `https://shiori-pb.bia.is`.
+Dépôt GitHub → *Settings → Secrets and variables → Actions → Variables* : `PB_URL` = `https://pb.bia.is`.
 Relance le workflow *Déployer sur GitHub Pages* : le build reçoit `VITE_PB_URL` et la section
 **Compte et synchro** des réglages devient active.
 
