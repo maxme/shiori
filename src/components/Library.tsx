@@ -15,14 +15,16 @@ export function Library() {
   const isDark = settings.theme === 'dark' || (settings.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
   useEffect(() => { loadLibrary().then(setList, e => setError(String(e.message ?? e))); }, []);
 
-  const mine = list?.filter(t => t.imported) ?? [];
-  const builtin = list?.filter(t => !t.imported) ?? [];
+  // « Lu » = le texte a été marqué comme lu dans le lecteur (bouton « Marquer comme lu »)
+  const isRead = (t: LibraryEntry) => readTexts.includes(t.id);
+  const mine = list?.filter(t => t.imported && !isRead(t)) ?? [];
+  const builtin = list?.filter(t => !t.imported && !isRead(t)) ?? [];
+  const done = list?.filter(isRead) ?? [];
 
   const renderList = (items: LibraryEntry[]) => (
     <ul class="library">
       {items.map(t => {
-        const read = readTexts.includes(t.id);
-        const pos = !read && positions[t.id];
+        const pos = positions[t.id];
         const pct = pos ? Math.round(((pos.p + 1) / Math.max(pos.total, 1)) * 100) : 0;
         const q = quiz[t.id];
         return (
@@ -37,14 +39,27 @@ export function Library() {
             <div class="muted small">
               {t.paragraphCount} paragraphes · {t.vocabCount} mots
               {t.questionCount ? <span> · {q ? `quiz ${q.score}/${q.total}` : `${t.questionCount} questions`}</span> : null}
-              {read && <span class="read-tag"> · ✓ lu</span>}
-              {pos && <span class="status-tag"> · en cours, {pct}{"\u00a0"}%</span>}
+              {pos && <span class="status-tag"> · en cours, {pct}{" "}%</span>}
             </div>
             {pos && <div class="progress" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>}
           </a>
         </li>
         );
       })}
+    </ul>
+  );
+
+  // Textes déjà lus : grisés, titre seul
+  const renderDone = (items: LibraryEntry[]) => (
+    <ul class="library library-done">
+      {items.map(t => (
+        <li key={t.id}>
+          <a href={`#t-${t.id}`} class="lib-card lib-card-done">
+            <span lang="ja" class="lib-ja">{t.title.ja}</span>
+            <span class="lib-fr">{t.title.fr}</span>
+          </a>
+        </li>
+      ))}
     </ul>
   );
 
@@ -69,6 +84,12 @@ export function Library() {
         <section>
           <h2>Bibliothèque <span class="muted small">textes intégrés</span></h2>
           {renderList(builtin)}
+        </section>
+      )}
+      {done.length > 0 && (
+        <section>
+          <h2>Déjà lu <span class="muted small">{done.length} {done.length > 1 ? 'textes' : 'texte'}</span></h2>
+          {renderDone(done)}
         </section>
       )}
     </div>

@@ -148,6 +148,10 @@ ruby.peekable:active { background: var(--accent-soft); }
 .lib-ja { font-size: 1.25rem; }
 .lib-fr { font-weight: 600; margin: 2px 0 4px; }
 .read-tag { color: var(--accent); }
+.library-done { gap: 8px; margin-top: 10px; }
+.lib-card-done { padding: 10px 16px; color: var(--muted); background: transparent; opacity: .7; }
+.lib-card-done .lib-ja { font-size: 1rem; }
+.lib-card-done .lib-fr { font-weight: 400; margin: 0; font-size: .9rem; }
 
 /* ---------- Réglages ---------- */
 .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 16px 14px; margin: 14px 0; }
