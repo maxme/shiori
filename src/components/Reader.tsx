@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, useCallback, useRef } from 'preact/hooks';
 import type { Text, Paragraph as P } from '../lib/types';
 import { loadText, plain } from '../lib/text';
-import { useSettings, useSavedWords, useReadTexts, usePositions, get, set, type FuriganaMode, type SavedWord, type Position } from '../lib/store';
+import { useSettings, useSavedWords, useReadTexts, usePositions, useValidated, get, set, type FuriganaMode, type SavedWord, type Position } from '../lib/store';
 import { useWanikani, knownKanji } from '../lib/wanikani';
 import { speak, stopSpeaking, ttsAvailable } from '../lib/tts';
 import { JaText, type Selection } from './JaText';
@@ -28,6 +28,7 @@ export function Reader({ id }: { id: string }) {
   const [revealAll, setRevealAll] = useState(settings.translations === 'shown');
   const [speaking, setSpeaking] = useState<string | null>(null);
   const [positions, setPositions] = usePositions();
+  const [validated, setValidated] = useValidated();
   const [resumed, setResumed] = useState<number | null>(null);
   const tracking = useRef(false);
   const bar = useScrollBar();
@@ -80,6 +81,13 @@ export function Reader({ id }: { id: string }) {
   const isRead = readTexts.includes(text.id);
   const offsets: number[] = [];
   const paraCount = text.sections.reduce((n, sec) => { offsets.push(n); return n + sec.paragraphs.length; }, 0);
+
+  const done = validated[text.id] ?? [];
+  const doneSet = new Set(done);
+  const toggleDone = (i: number) => {
+    const next = doneSet.has(i) ? done.filter(x => x !== i) : [...done, i].sort((a, b) => a - b);
+    setValidated({ ...validated, [text.id]: next });
+  };
 
   const vocab = sel?.kind === 'vocab' ? text.vocab[sel.id] : null;
   const grammar = sel?.kind === 'grammar' ? text.grammar[sel.id] : null;
@@ -150,6 +158,8 @@ export function Reader({ id }: { id: string }) {
               p={p} mode={mode} known={known} sel={sel} onSelect={setSel}
               forceReveal={revealAll}
               speaking={speaking === `${si}-${pi}`}
+              done={doneSet.has(offsets[si] + pi)}
+              onDone={() => toggleDone(offsets[si] + pi)}
               onSpeak={ttsAvailable() ? () => say(`${si}-${pi}`, plain(p.ja)) : undefined}
             />
           ))}
@@ -159,6 +169,7 @@ export function Reader({ id }: { id: string }) {
       {text.questions?.length ? <Quiz textId={text.id} questions={text.questions} mode={mode} known={known} /> : null}
 
       <footer class="reader-foot">
+        <p class="muted small">✓ {done.length}/{paraCount} paragraphes validés</p>
         <button class={`btn ${isRead ? '' : 'primary'}`} onClick={() => {
           if (isRead) { setReadTexts(readTexts.filter(r => r !== text.id)); return; }
           setReadTexts([...readTexts, text.id]);
@@ -231,15 +242,15 @@ function currentPara(): number {
   return last;
 }
 
-function Paragraph({ index, p, mode, known, sel, onSelect, forceReveal, speaking, onSpeak }: {
+function Paragraph({ index, p, mode, known, sel, onSelect, forceReveal, speaking, onSpeak, done, onDone }: {
   index: number; p: P; mode: FuriganaMode; known: Set<string>; sel: Selection | null; onSelect: (s: Selection) => void;
-  forceReveal: boolean; speaking: boolean; onSpeak?: () => void;
+  forceReveal: boolean; speaking: boolean; onSpeak?: () => void; done: boolean; onDone: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const shown = open || forceReveal;
   const label = shown ? 'Masquer la traduction' : 'Afficher la traduction';
   return (
-    <div class={`para ${speaking ? 'speaking' : ''}`} data-p={index}>
+    <div class={`para ${speaking ? 'speaking' : ''} ${done ? 'done' : ''}`} data-p={index}>
       <p lang="ja" class="ja">
         <JaText segs={p.ja} mode={mode} known={known} sentence={plain(p.ja)} onSelect={onSelect} active={sel} loc={`p${index}`} />
       </p>
@@ -253,6 +264,10 @@ function Paragraph({ index, p, mode, known, sel, onSelect, forceReveal, speaking
         {!forceReveal && (
           <button class={`tr-btn ${shown ? 'on' : ''}`} onClick={() => setOpen(!open)} aria-label={label} aria-expanded={shown} title={label}>FR</button>
         )}
+        <button class={`tr-btn ok-btn ${done ? 'on' : ''}`} onClick={onDone} aria-pressed={done}
+          aria-label={done ? 'Annuler la validation' : 'Valider ce paragraphe'} title={done ? 'Validé (toucher pour annuler)' : 'Valider ce paragraphe'}>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        </button>
       </div>
       {shown && <p class="fr">{p.fr}</p>}
     </div>

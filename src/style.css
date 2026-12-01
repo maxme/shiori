@@ -346,3 +346,10 @@ details summary { cursor: pointer; padding: 6px 0; color: var(--muted); }
   .reader-bar.hide { transform: none; }
   .theme-btn { top: 10px; }
 }
+
+/* ---------- Paragraphe validé ---------- */
+:root { --ok: #3d8a5a; --ok-soft: #e1f0e6; }
+:root[data-theme="dark"] { --ok: #7cc79a; --ok-soft: #1d3326; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ok: #7cc79a; --ok-soft: #1d3326; } }
+.ok-btn.on { color: #fff; border-color: var(--ok); background: var(--ok); }
+.para.done { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }

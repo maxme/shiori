@@ -75,3 +75,6 @@ export const usePositions = () => useStored<Record<string, Position>>('positions
 // ===== Questions de compréhension (dernier résultat par texte) =====
 export interface QuizResult { score: number; total: number; at: number }
 export const useQuizResults = () => useStored<Record<string, QuizResult>>('quiz', {});
+
+// ===== Paragraphes validés (compris), par texte =====
+export const useValidated = () => useStored<Record<string, number[]>>('validated', {});
