@@ -7,13 +7,14 @@
  */
 import { useEffect, useState } from 'preact/hooks';
 import { clearKey, getRaw, getTime, onLocalChange, setFromRemote } from './store';
+import { mergeRemoteActivity } from './activity';
 
 const BASE = ((import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_PB_URL ?? '').replace(/\/$/, '');
 const COLLECTION = 'shiori_sync';
 const ACCOUNT_KEY = 'jpr:account';
 
 /** Clés des données de l'utilisateur synchronisées (les autres restent locales, ex. token WaniKani) */
-export const SYNC_KEYS = ['settings', 'read', 'positions', 'quiz', 'validated', 'imported'] as const;
+export const SYNC_KEYS = ['settings', 'read', 'positions', 'quiz', 'validated', 'imported', 'activity'] as const;
 
 interface Session { token: string; id: string; email: string }
 interface Entry { v: string; t: number }
@@ -198,7 +199,10 @@ async function runOnce(): Promise<void> {
     // 1. Les valeurs distantes plus récentes remplacent les locales
     for (const key of SYNC_KEYS) {
       const r = remote[key];
-      if (r && r.t > getTime(key)) setFromRemote(key, r.v, r.t);
+      if (!r) continue;
+      // Journal d'activité : fusionné (les deux appareils gardent leurs données), jamais écrasé
+      if (key === 'activity' && getRaw(key) !== null) { mergeRemoteActivity(r.v); continue; }
+      if (r.t > getTime(key)) setFromRemote(key, r.v, r.t);
     }
 
     // 2. Le résultat (local après fusion) est renvoyé s'il diffère du serveur

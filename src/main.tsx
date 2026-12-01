@@ -5,6 +5,7 @@ import { Reader } from './components/Reader';
 import { Account } from './components/Account';
 import { Settings } from './components/Settings';
 import { Import } from './components/Import';
+import { Stats } from './components/Stats';
 import { useSettings } from './lib/store';
 import { useSync, resetToken } from './lib/sync';
 import { fontDef, fontStack, loadFont } from './lib/fonts';
@@ -21,13 +22,14 @@ const useHash = () => {
   return h;
 };
 
-type Tab = 'lib' | 'settings';
+type Tab = 'lib' | 'stats' | 'settings';
 
 /** Onglets : dans la barre du haut sur ordinateur, en bas sur mobile */
 function Tabs({ tab, className }: { tab: Tab; className: string }) {
   return (
     <nav class={className} aria-label="Navigation">
       <a href="#" class={tab === 'lib' ? 'on' : ''}><span>📚</span>Textes</a>
+      <a href="#stats" class={tab === 'stats' ? 'on' : ''}><span>📊</span>Stats</a>
       <a href="#reglages" class={tab === 'settings' ? 'on' : ''}><span>⚙</span>Réglages</a>
     </nav>
   );
@@ -54,8 +56,9 @@ function App() {
   const page = text ? <Reader id={text[1]} />
     : hash === '#reglages' ? <Settings />
     : hash === '#importer' ? <Import />
+    : hash === '#stats' ? <Stats />
     : <Library />;
-  const tab: Tab = !text && hash === '#reglages' ? 'settings' : 'lib';
+  const tab: Tab = !text && hash === '#reglages' ? 'settings' : !text && hash === '#stats' ? 'stats' : 'lib';
   const who = sync.session ? sync.session.email.split('@')[0] : '';
   return (
     <div class={`app ${text ? 'in-reader' : ''}`}>

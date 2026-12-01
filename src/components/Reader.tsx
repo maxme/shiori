@@ -7,6 +7,7 @@ import { speak, stopSpeaking, ttsAvailable } from '../lib/tts';
 import { JaText, type Selection } from './JaText';
 import { Sheet } from './Sheet';
 import { Quiz } from './Quiz';
+import { addMinutes, recordCheck } from '../lib/activity';
 
 const MODES: { id: FuriganaMode; label: string }[] = [
   { id: 'all', label: 'Tous' },
@@ -65,6 +66,34 @@ export function Reader({ id }: { id: string }) {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => { cancelAnimationFrame(frame); clearTimeout(timer); clearTimeout(hideTimer); window.removeEventListener('scroll', onScroll); };
   }, [text]);
+  // Temps de lecture estimé : on compte les minutes où l'onglet est visible et où l'on a bougé récemment
+  useEffect(() => {
+    if (!text) return;
+    const ACTIVE_MS = 2 * 60_000;
+    const TICK_MS = 15_000;
+    let lastActivity = Date.now();
+    let last = Date.now();
+    let pending = 0; // ms non encore enregistrés
+    const bump = () => { lastActivity = Date.now(); };
+    const events = ['scroll', 'touchstart', 'pointerdown', 'keydown'] as const;
+    events.forEach(e => window.addEventListener(e, bump, { passive: true }));
+    const flush = () => { if (pending > 0) { addMinutes(text.id, pending / 60_000); pending = 0; } };
+    const tick = window.setInterval(() => {
+      const now = Date.now();
+      const dt = Math.min(now - last, TICK_MS * 2); // ignore les longues pauses (veille)
+      last = now;
+      if (document.visibilityState === 'visible' && now - lastActivity < ACTIVE_MS) pending += dt;
+      if (pending >= 60_000) flush();
+    }, TICK_MS);
+    const onVis = () => { if (document.visibilityState !== 'visible') flush(); else { last = Date.now(); bump(); } };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      clearInterval(tick);
+      flush();
+      events.forEach(e => window.removeEventListener(e, bump));
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, [text]);
   const known = useMemo(() => knownKanji(wk), [wk]);
   const close = useCallback(() => setSel(null), []);
 
@@ -84,8 +113,10 @@ export function Reader({ id }: { id: string }) {
   const done = validated[text.id] ?? [];
   const doneSet = new Set(done);
   const toggleDone = (i: number) => {
-    const next = doneSet.has(i) ? done.filter(x => x !== i) : [...done, i].sort((a, b) => a - b);
+    const adding = !doneSet.has(i);
+    const next = adding ? [...done, i].sort((a, b) => a - b) : done.filter(x => x !== i);
     setValidated({ ...validated, [text.id]: next });
+    if (adding) recordCheck();
   };
 
   const vocab = sel?.kind === 'vocab' ? text.vocab[sel.id] : null;

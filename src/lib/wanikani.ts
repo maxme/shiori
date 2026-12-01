@@ -4,6 +4,7 @@
  * Les données restent dans le navigateur (localStorage).
  */
 import { get, set, useStored } from './store';
+import { recordWk } from './activity';
 
 export interface WkData {
   token: string;
@@ -53,6 +54,7 @@ export async function syncWanikani(token: string, onProgress?: (msg: string) => 
     level: prev.level || user.data.level,
   };
   set('wanikani', data);
+  recordWk(user.data.level, guru.length);
   return data;
 }
 

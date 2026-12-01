@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Question } from '../lib/types';
 import { useQuizResults, type FuriganaMode } from '../lib/store';
 import { JaText } from './JaText';
+import { recordQuiz } from '../lib/activity';
 
 /** Questions de compréhension en fin de texte : un choix par question, correction immédiate. */
 export function Quiz({ textId, questions, mode, known }: {
@@ -21,7 +22,9 @@ export function Quiz({ textId, questions, mode, known }: {
     setAnswers(next);
     if (next.every(a => a !== null)) {
       const s = next.filter((a, i) => a === questions[i].answer).length;
-      setResults({ ...results, [textId]: { score: s, total: questions.length, at: Date.now() } });
+      const at = Date.now();
+      setResults({ ...results, [textId]: { score: s, total: questions.length, at } });
+      recordQuiz({ textId, at, score: s, total: questions.length, answers: next.map((a, i) => a === questions[i].answer) });
     }
   };
 

@@ -367,3 +367,27 @@ details summary { cursor: pointer; padding: 6px 0; color: var(--muted); }
 .help-panel code { font-size: .9em; }
 
 .link-btn { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; font: inherit; cursor: pointer; }
+
+/* ===== Statistiques ===== */
+.stat-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0 4px; }
+@media (min-width: 560px) { .stat-cards { grid-template-columns: repeat(4, 1fr); } }
+.stat-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+.stat-card b { font-size: 1.35rem; color: var(--accent); }
+.stat-card span { color: var(--muted); font-size: .85rem; }
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 120px; margin: 8px 0 4px; border-bottom: 1px solid var(--line); }
+.bar-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; min-width: 0; }
+.bar-fill { width: 100%; min-height: 2px; background: var(--accent); border-radius: 4px 4px 0 0; opacity: .85; }
+
+.bar-x { font-size: .7rem; color: var(--muted); }
+.stat-list { list-style: none; padding: 0; margin: 10px 0; }
+.stat-list li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+.stat-list li span:last-child { color: var(--muted); white-space: nowrap; }
+.stat-list a { color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; }
+.dict-main { min-width: 0; }
+.dict-count { color: var(--accent); font-weight: 600; }
+.stat-table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 8px 0; }
+.stat-table th, .stat-table td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.stat-table th { color: var(--muted); font-weight: 500; font-size: .82rem; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.seg button { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; cursor: pointer; }
+.seg button.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
