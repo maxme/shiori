@@ -210,3 +210,36 @@ details summary { cursor: pointer; padding: 6px 0; color: var(--muted); }
 .issues { margin: 6px 0; padding-left: 20px; font-size: .88rem; }
 .issues li { margin: 3px 0; word-break: break-word; }
 .imp-link { text-decoration: none; color: inherit; }
+
+/* ---------- Traductions discrètes ---------- */
+.para-actions { align-items: center; }
+.tr-btn {
+  margin-left: auto; border: 0; background: transparent; color: var(--muted); opacity: .55; cursor: pointer;
+  font: 600 .68rem/1 var(--ui-font); letter-spacing: .06em; padding: 6px 8px; min-height: 28px; border-radius: 8px;
+  transition: opacity .15s, color .15s, background .15s;
+}
+.tr-btn:hover, .tr-btn:focus-visible { opacity: 1; background: var(--bg); }
+.tr-btn.on { opacity: 1; color: var(--accent); }
+.reveal { display: flex; align-items: center; gap: 6px; }
+.reveal .tr-btn { margin-left: -8px; padding: 4px 8px; min-height: 24px; }
+.reveal.inline { display: inline-flex; flex-direction: row; align-items: center; gap: 4px; vertical-align: middle; margin-left: 6px; }
+.reveal.inline .tr-btn { margin-left: 0; }
+.reveal.inline .h-fr { font-size: .9rem; }
+.subtitle { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+
+/* ---------- Furigana au survol ---------- */
+@media (hover: hover) {
+  .fg-hover ruby:hover rt.hidden-rt,
+  .fg-hover .link:hover rt.hidden-rt { visibility: visible; }
+}
+
+/* ---------- Choix de police ---------- */
+.fonts { display: grid; gap: 6px; }
+.font-opt {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 12px; padding: 10px 12px;
+}
+.font-opt.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--paper); }
+.font-sample { font-size: 1.3rem; line-height: 1.5; }
+.font-name { font: .8rem var(--ui-font); }
+.font-name b { font-weight: 600; }

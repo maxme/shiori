@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import type { JaFont } from './fonts';
 
 /** Petit store persistant (localStorage) partagé entre composants */
 const listeners = new Map<string, Set<() => void>>();
@@ -37,7 +38,7 @@ export function useStored<T>(key: string, fallback: T): [T, (v: T) => void] {
 }
 
 // ===== Réglages =====
-export type FuriganaMode = 'all' | 'vocab' | 'unknown' | 'none';
+export type FuriganaMode = 'all' | 'vocab' | 'unknown' | 'hover' | 'none';
 export type Theme = 'auto' | 'light' | 'dark';
 
 export interface Settings {
@@ -46,8 +47,9 @@ export interface Settings {
   ttsRate: number;
   fontSize: number;
   theme: Theme;
+  jaFont: JaFont;
 }
-export const DEFAULT_SETTINGS: Settings = { furigana: 'all', translations: 'hidden', ttsRate: 0.85, fontSize: 1.35, theme: 'auto' };
+export const DEFAULT_SETTINGS: Settings = { furigana: 'all', translations: 'hidden', ttsRate: 0.85, fontSize: 1.35, theme: 'auto', jaFont: 'mincho' };
 export const useSettings = () => useStored<Settings>('settings', DEFAULT_SETTINGS);
 
 // ===== Mes mots =====

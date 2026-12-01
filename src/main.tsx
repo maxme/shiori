@@ -6,6 +6,7 @@ import { Words } from './components/Words';
 import { Settings } from './components/Settings';
 import { Import } from './components/Import';
 import { useSavedWords, useSettings } from './lib/store';
+import { fontDef, fontStack, loadFont } from './lib/fonts';
 import './style.css';
 
 const useHash = () => {
@@ -29,6 +30,11 @@ function App() {
     const dark = settings.theme === 'dark' || (settings.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
     document.querySelector('meta[name=theme-color]:not([media])')?.setAttribute('content', dark ? '#141517' : '#f7f3ea');
   }, [settings.theme]);
+  useEffect(() => {
+    const f = fontDef(settings.jaFont);
+    loadFont(f);
+    document.documentElement.style.setProperty('--ja-font', fontStack(f));
+  }, [settings.jaFont]);
   const text = hash.match(/^#t-([\w-]+)/);
   const page = text ? <Reader id={text[1]} />
     : hash === '#mots' ? <Words />

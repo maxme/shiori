@@ -11,6 +11,7 @@ const MODES: { id: FuriganaMode; label: string }[] = [
   { id: 'all', label: 'Tous' },
   { id: 'vocab', label: 'Vocab' },
   { id: 'unknown', label: 'WaniKani' },
+  { id: 'hover', label: 'Survol' },
   { id: 'none', label: 'Aucun' },
 ];
 
@@ -54,12 +55,13 @@ export function Reader({ id }: { id: string }) {
   };
 
   return (
-    <div class="page reader" style={{ '--ja-size': `${settings.fontSize}rem` }}>
+    <div class={`page reader ${mode === 'hover' ? 'fg-hover' : ''}`} style={{ '--ja-size': `${settings.fontSize}rem` }}>
       <header class="reader-head">
         <a href="#" class="back" aria-label="Retour">←</a>
         <div>
           <h1 lang="ja">{text.title.ja}</h1>
-          <p class="subtitle">{text.title.fr} · <span class="badge">{text.level}</span></p>
+          <p class="subtitle"><span class="badge">{text.level}</span>
+            <Reveal fr={text.title.fr} force={revealAll} inline /></p>
         </div>
       </header>
 
@@ -90,7 +92,7 @@ export function Reader({ id }: { id: string }) {
         <section key={si}>
           <h2>
             <span lang="ja" class="ja"><JaText segs={sec.heading.ja} mode={mode} known={known} onSelect={setSel} active={sel} /></span>
-            <span class="h-fr">{sec.heading.fr}</span>
+            <Reveal key={`${id}-h${si}`} fr={sec.heading.fr} force={revealAll} />
           </h2>
           {sec.paragraphs.map((p, pi) => (
             <Paragraph
@@ -158,6 +160,7 @@ function Paragraph({ p, mode, known, sel, onSelect, forceReveal, speaking, onSpe
 }) {
   const [open, setOpen] = useState(false);
   const shown = open || forceReveal;
+  const label = shown ? 'Masquer la traduction' : 'Afficher la traduction';
   return (
     <div class={`para ${speaking ? 'speaking' : ''}`}>
       <p lang="ja" class="ja">
@@ -165,11 +168,26 @@ function Paragraph({ p, mode, known, sel, onSelect, forceReveal, speaking, onSpe
       </p>
       <div class="para-actions">
         {onSpeak && <button class="chip" onClick={onSpeak}>{speaking ? '■ Stop' : '🔊 Écouter'}</button>}
-        <button class="chip" onClick={() => setOpen(!open)} disabled={forceReveal}>
-          {shown ? 'Traduction ▴' : 'Traduction ▾'}
-        </button>
+        {!forceReveal && (
+          <button class={`tr-btn ${shown ? 'on' : ''}`} onClick={() => setOpen(!open)} aria-label={label} aria-expanded={shown} title={label}>FR</button>
+        )}
       </div>
       {shown && <p class="fr">{p.fr}</p>}
     </div>
+  );
+}
+
+/** Traduction d'un titre : masquée, révélée par un petit bouton discret « FR » */
+function Reveal({ fr, force, inline }: { fr: string; force: boolean; inline?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const shown = open || force;
+  const label = shown ? 'Masquer la traduction' : 'Afficher la traduction';
+  return (
+    <span class={`reveal ${inline ? 'inline' : ''}`}>
+      {!force && (
+        <button class={`tr-btn ${shown ? 'on' : ''}`} onClick={() => setOpen(!open)} aria-label={label} aria-expanded={shown} title={label}>FR</button>
+      )}
+      {shown && <span class="h-fr">{fr}</span>}
+    </span>
   );
 }

@@ -2,6 +2,9 @@ import { useState } from 'preact/hooks';
 import { useSettings, DEFAULT_SETTINGS, type FuriganaMode, type Theme } from '../lib/store';
 import { useWanikani, syncWanikani, knownKanji, EMPTY_WK } from '../lib/wanikani';
 import { speak, ttsAvailable } from '../lib/tts';
+import { FONTS, fontDef, fontStack, loadPreview } from '../lib/fonts';
+
+const SAMPLE = '日本語を読みましょう。';
 
 export function Settings() {
   const [s, setS] = useSettings();
@@ -36,12 +39,29 @@ export function Settings() {
             ))}
           </div>
         </div>
+        <div class="field">
+          <span>Police japonaise</span>
+          <div class="fonts" role="radiogroup" aria-label="Police japonaise">
+            {FONTS.map(f => {
+              loadPreview(f, SAMPLE + f.label);
+              const on = fontDef(s.jaFont).id === f.id;
+              return (
+                <button key={f.id} role="radio" aria-checked={on} class={`font-opt ${on ? 'on' : ''}`}
+                  onClick={() => setS({ ...s, jaFont: f.id })}>
+                  <span lang="ja" class="font-sample" style={{ fontFamily: fontStack(f) }}>{SAMPLE}</span>
+                  <span class="font-name"><b lang="ja" style={{ fontFamily: fontStack(f) }}>{f.label}</b> <span class="muted">· {f.desc}</span></span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
         <label class="field">
           <span>Furigana par défaut</span>
           <select value={s.furigana} onChange={e => setS({ ...s, furigana: (e.target as HTMLSelectElement).value as FuriganaMode })}>
             <option value="all">Tous les kanji</option>
             <option value="vocab">Seulement les mots de vocabulaire</option>
             <option value="unknown" disabled={!wk.syncedAt}>Kanji non appris (WaniKani)</option>
+            <option value="hover">Au survol de la souris</option>
             <option value="none">Aucun</option>
           </select>
         </label>
@@ -57,7 +77,7 @@ export function Settings() {
           <input type="range" min="1" max="2" step="0.05" value={s.fontSize}
             onInput={e => setS({ ...s, fontSize: +(e.target as HTMLInputElement).value })} />
         </label>
-        <p class="muted small">Astuce : quand les furigana sont masqués, touche un kanji pour voir sa lecture.</p>
+        <p class="muted small">Astuce : quand les furigana sont masqués, touche un kanji pour voir sa lecture. En mode survol, passe la souris sur un mot.</p>
       </section>
 
       <section class="panel">

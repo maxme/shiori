@@ -9,7 +9,7 @@ interface Ctx { mode: FuriganaMode; known: Set<string> }
 function showRt(r: Ruby, inVocab: boolean, { mode, known }: Ctx) {
   switch (mode) {
     case 'all': return true;
-    case 'none': return false;
+    case 'none': case 'hover': return false;
     case 'vocab': return inVocab;
     case 'unknown': return [...r.w].some(c => !known.has(c));
   }
