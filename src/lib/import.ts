@@ -28,12 +28,12 @@ const ILLUSTRATIONS_RULE = `## Illustrations (à conserver)
 La source contient peut-être des images qui illustrent le texte. Si c'est le cas, garde-les :
 - ne retiens que les images de l'article (pas les icônes, logos, publicités, boutons ni photos de profil) ;
 - ajoute chaque image dans "images" du paragraphe ou du sous-paragraphe qu'elle accompagne (le plus proche, celui qui la précède ou la suit) ;
-- "src" : l'URL absolue de l'image, en https, exactement telle qu'elle figure dans la page. Ne la modifie pas, ne la télécharge pas, n'en invente aucune ;
+- "src" : l'URL absolue de l'image, en https, exactement telle qu'elle figure dans le HTML (attribut src ou data-src). Ne la modifie pas, ne la télécharge pas, n'en invente aucune. Si elle est relative ou en data: (image intégrée), omets cette image ;
 - "alt" : courte description de l'image ;
 - "fr" : courte légende en français ;
 - si la page n'a aucune image d'article, n'ajoute aucun champ "images".
 
-Ajoute aussi "source" au niveau racine, avec le nom du site ou de l'article et l'URL de la page.`;
+Ajoute aussi "source" au niveau racine si le HTML le permet (nom du site ou de l'article, et l'URL donnée par la balise canonical ou og:url).`;
 
 /** Prompt pour un texte collé : le LLM le découpe et le balise, sans le réécrire */
 export const buildPromptExisting = ({ level, text, words = '', grammar = '' }: ExistingPromptOptions) => existingTemplate
@@ -43,15 +43,15 @@ export const buildPromptExisting = ({ level, text, words = '', grammar = '' }: E
   .replaceAll('{{ILLUSTRATIONS}}', '')
   .replaceAll('{{SOURCE}}', () => text.trim()); // en dernier, et sans interprétation des « $ » du texte
 
-/** Prompt pour une URL : le LLM ouvre la page, garde le texte et les illustrations */
-export const buildPromptUrl = ({ level, url, words = '', grammar = '' }: Omit<ExistingPromptOptions, 'text'> & { url: string }) => existingTemplate
+/** Prompt pour du HTML copié d'une page : le LLM garde le texte et les illustrations, et retire le superflu */
+export const buildPromptHtml = ({ level, html, words = '', grammar = '' }: Omit<ExistingPromptOptions, 'text'> & { html: string }) => existingTemplate
   .replaceAll('{{NIVEAU}}', level)
   .replaceAll('{{MOTS}}', words.trim() || 'au choix')
   .replaceAll('{{GRAMMAIRE}}', grammar.trim() || 'au choix, selon le niveau')
   .replaceAll('{{ILLUSTRATIONS}}', ILLUSTRATIONS_RULE)
-  .replaceAll('{{SOURCE}}', () => `URL : ${url.trim()}
-Ouvre cette page et lis-en le texte japonais de l'article (sans le menu, la navigation, les publicités ni les commentaires).
-Si tu ne peux pas ouvrir cette page, ne l'invente pas : réponds seulement par une phrase en français qui dit que tu n'y as pas accès, sans JSON.`);
+  .replaceAll('{{SOURCE}}', () => `Le texte ci-dessous est du HTML copié depuis une page web. Extrais-en l'article : son texte japonais et ses illustrations. Retire tout le reste (le « fluff ») : menus, navigation, fil d'Ariane, publicités, pieds de page, liens « à lire aussi » ou « articles liés », boutons de partage, commentaires, cookies, scripts et styles, balises sans contenu. Si le HTML ne contient aucun texte japonais, réponds seulement par une phrase en français qui le dit, sans JSON.
+
+${html.trim()}`);
 
 /** Exemple de texte complet au format JSON, valide (sert d'aide à la rédaction, vérifié par l'app) */
 export const EXAMPLE_TEXT = `{
