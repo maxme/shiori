@@ -1,3 +1,4 @@
+import { useState } from 'preact/hooks';
 import { useSavedWords } from '../lib/store';
 import { ankiTsv, download } from '../lib/anki';
 import { speak, ttsAvailable } from '../lib/tts';
@@ -7,6 +8,12 @@ export function Words() {
   const [words, setWords] = useSavedWords();
   const [settings] = useSettings();
   const sorted = [...words].sort((a, b) => b.addedAt - a.addedAt);
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [copied, setCopied] = useState('');
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(ankiTsv(sorted)); setCopied('✓ Copié — colle-le dans un fichier .txt'); }
+    catch { setCopied('Copie impossible dans ce navigateur'); }
+  };
 
   return (
     <div class="page">
@@ -19,9 +26,13 @@ export function Words() {
           <button class="btn primary" onClick={() => download(`jp-reader-anki-${new Date().toISOString().slice(0, 10)}.txt`, ankiTsv(sorted))}>
             ⬇ Exporter pour Anki
           </button>
-          <button class="btn" onClick={() => { if (confirm('Vider la liste ?')) setWords([]); }}>Vider</button>
+          <button class="btn" onClick={copy}>Copier</button>
+          {confirmClear
+            ? <button class="btn danger" onClick={() => { setWords([]); setConfirmClear(false); }}>Confirmer ?</button>
+            : <button class="btn" onClick={() => setConfirmClear(true)}>Vider</button>}
         </div>
       )}
+      {copied && <p class="small">{copied}</p>}
       {words.length > 0 && (
         <p class="muted small">Dans Anki : Fichier → Importer, puis choisis le fichier. Colonnes : mot, lecture, français, phrase, source.</p>
       )}

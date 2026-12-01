@@ -8,9 +8,9 @@ import { useSavedWords } from './lib/store';
 import './style.css';
 
 const useHash = () => {
-  const [h, setH] = useState(location.hash || '#/');
+  const [h, setH] = useState(location.hash);
   useEffect(() => {
-    const fn = () => { setH(location.hash || '#/'); window.scrollTo(0, 0); };
+    const fn = () => { setH(location.hash); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', fn);
     return () => window.removeEventListener('hashchange', fn);
   }, []);
@@ -20,19 +20,19 @@ const useHash = () => {
 function App() {
   const hash = useHash();
   const [words] = useSavedWords();
-  const text = hash.match(/^#\/t\/([\w-]+)/);
+  const text = hash.match(/^#t-([\w-]+)/);
   const page = text ? <Reader id={text[1]} />
-    : hash.startsWith('#/mots') ? <Words />
-    : hash.startsWith('#/reglages') ? <Settings />
+    : hash === '#mots' ? <Words />
+    : hash === '#reglages' ? <Settings />
     : <Library />;
-  const tab = text || hash === '#/' ? 'lib' : hash.startsWith('#/mots') ? 'words' : 'settings';
+  const tab = text || !['#mots', '#reglages'].includes(hash) ? 'lib' : hash === '#mots' ? 'words' : 'settings';
   return (
     <>
       <main>{page}</main>
       <nav class="tabbar">
-        <a href="#/" class={tab === 'lib' ? 'on' : ''}><span>📚</span>Textes</a>
-        <a href="#/mots" class={tab === 'words' ? 'on' : ''}><span>★</span>Mes mots{words.length > 0 && <b class="count">{words.length}</b>}</a>
-        <a href="#/reglages" class={tab === 'settings' ? 'on' : ''}><span>⚙</span>Réglages</a>
+        <a href="#" class={tab === 'lib' ? 'on' : ''}><span>📚</span>Textes</a>
+        <a href="#mots" class={tab === 'words' ? 'on' : ''}><span>★</span>Mes mots{words.length > 0 && <b class="count">{words.length}</b>}</a>
+        <a href="#reglages" class={tab === 'settings' ? 'on' : ''}><span>⚙</span>Réglages</a>
       </nav>
     </>
   );

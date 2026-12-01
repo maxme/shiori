@@ -173,3 +173,5 @@ ruby.peekable:active { background: var(--accent-soft); }
   position: absolute; top: 0; left: calc(50% + 8px); background: var(--accent); color: #fff;
   font-size: .62rem; padding: 1px 5px; border-radius: 99px;
 }
+
+.btn.danger { border-color: var(--accent); color: var(--accent); }

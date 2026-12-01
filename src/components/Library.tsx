@@ -20,7 +20,7 @@ export function Library() {
       <ul class="library">
         {list?.map(t => (
           <li key={t.id}>
-            <a href={`#/t/${t.id}`} class="lib-card">
+            <a href={`#t-${t.id}`} class="lib-card">
               <div class="lib-top">
                 <span lang="ja" class="lib-ja">{t.title.ja}</span>
                 <span class="badge">{t.level}</span>

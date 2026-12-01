@@ -29,7 +29,7 @@ export function Reader({ id }: { id: string }) {
   const known = useMemo(() => knownKanji(wk), [wk]);
   const close = useCallback(() => setSel(null), []);
 
-  if (error) return <div class="page"><p class="error">{error}</p><a href="#/">← Bibliothèque</a></div>;
+  if (error) return <div class="page"><p class="error">{error}</p><a href="#">← Bibliothèque</a></div>;
   if (!text) return <div class="page"><p class="muted">Chargement…</p></div>;
 
   const mode = settings.furigana === 'unknown' && !wk.syncedAt ? 'all' : settings.furigana;
@@ -56,7 +56,7 @@ export function Reader({ id }: { id: string }) {
   return (
     <div class="page reader" style={{ '--ja-size': `${settings.fontSize}rem` }}>
       <header class="reader-head">
-        <a href="#/" class="back" aria-label="Retour">←</a>
+        <a href="#" class="back" aria-label="Retour">←</a>
         <div>
           <h1 lang="ja">{text.title.ja}</h1>
           <p class="subtitle">{text.title.fr} · <span class="badge">{text.level}</span></p>
@@ -71,7 +71,7 @@ export function Reader({ id }: { id: string }) {
               key={m.id}
               class={`chip ${settings.furigana === m.id ? 'on' : ''}`}
               onClick={() => {
-                if (m.id === 'unknown' && !wk.syncedAt) { location.hash = '#/reglages'; return; }
+                if (m.id === 'unknown' && !wk.syncedAt) { location.hash = '#reglages'; return; }
                 setSettings({ ...settings, furigana: m.id });
               }}
               title={m.id === 'unknown' && !wk.syncedAt ? 'Synchronise WaniKani dans les réglages' : undefined}
@@ -83,7 +83,7 @@ export function Reader({ id }: { id: string }) {
         </button>
       </div>
       {settings.furigana === 'unknown' && !wk.syncedAt && (
-        <p class="hint">Mode WaniKani : synchronise ton compte dans <a href="#/reglages">Réglages</a>.</p>
+        <p class="hint">Mode WaniKani : synchronise ton compte dans <a href="#reglages">Réglages</a>.</p>
       )}
 
       {text.sections.map((sec, si) => (
