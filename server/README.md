@@ -1,7 +1,7 @@
 # Serveur de synchro (PocketBase)
 
-Shiori peut se connecter à un compte et synchroniser ses données (textes importés, mots, progression,
-paragraphes validés) entre appareils. L'app reste utilisable sans compte et hors ligne.
+Shiori peut se connecter à un compte et synchroniser ses données (textes importés, progression,
+paragraphes validés, réglages) entre appareils. L'app reste utilisable sans compte et hors ligne.
 
 Un seul PocketBase, `https://pb.bia.is`, peut servir plusieurs apps : chaque app a ses propres collections
 et règles d'accès. CORS est ouvert à toutes les origines (l'auth passe par `Authorization`, pas par un cookie).

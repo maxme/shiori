@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { analyze, buildPrompt, correctionPrompt, LENGTHS, removeImported, restoreBackup, saveImported, backupJson, useImported, type Analysis } from '../lib/import';
 import { loadBuiltinLibrary } from '../lib/text';
-import { download } from '../lib/anki';
+import { download } from '../lib/download';
 import { useStored } from '../lib/store';
 
 const LEVELS = ['N5', 'N4', 'N3', 'N2'];

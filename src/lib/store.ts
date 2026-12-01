@@ -94,19 +94,6 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = { furigana: 'all', translations: 'hidden', ttsRate: 0.85, fontSize: 1.35, theme: 'auto', jaFont: 'mincho' };
 export const useSettings = () => useStored<Settings>('settings', DEFAULT_SETTINGS);
 
-// ===== Mes mots =====
-export interface SavedWord {
-  key: string;        // textId:vocabId
-  word: string;
-  reading: string;
-  fr: string;
-  textId: string;
-  textTitle: string;
-  sentence?: string;  // phrase d'origine (contexte)
-  addedAt: number;
-}
-export const useSavedWords = () => useStored<SavedWord[]>('words', []);
-
 // ===== Progression =====
 export const useReadTexts = () => useStored<string[]>('read', []);
 

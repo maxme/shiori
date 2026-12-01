@@ -2,10 +2,11 @@ import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { Library } from './components/Library';
 import { Reader } from './components/Reader';
-import { Words } from './components/Words';
+import { Account } from './components/Account';
 import { Settings } from './components/Settings';
 import { Import } from './components/Import';
-import { useSavedWords, useSettings } from './lib/store';
+import { useSettings } from './lib/store';
+import { useSync } from './lib/sync';
 import { fontDef, fontStack, loadFont } from './lib/fonts';
 import { initSync } from './lib/sync';
 import './style.css';
@@ -20,10 +21,23 @@ const useHash = () => {
   return h;
 };
 
+type Tab = 'lib' | 'settings';
+
+/** Onglets : dans la barre du haut sur ordinateur, en bas sur mobile */
+function Tabs({ tab, className }: { tab: Tab; className: string }) {
+  return (
+    <nav class={className} aria-label="Navigation">
+      <a href="#" class={tab === 'lib' ? 'on' : ''}><span>📚</span>Textes</a>
+      <a href="#reglages" class={tab === 'settings' ? 'on' : ''}><span>⚙</span>Réglages</a>
+    </nav>
+  );
+}
+
 function App() {
   const hash = useHash();
-  const [words] = useSavedWords();
   const [settings] = useSettings();
+  const sync = useSync();
+  const [accountOpen, setAccountOpen] = useState(false);
   useEffect(() => {
     const root = document.documentElement;
     if (settings.theme === 'auto') { if (root.dataset.themeSet) { delete root.dataset.theme; delete root.dataset.themeSet; } }
@@ -38,20 +52,29 @@ function App() {
   }, [settings.jaFont]);
   const text = hash.match(/^#t-([\w-]+)/);
   const page = text ? <Reader id={text[1]} />
-    : hash === '#mots' ? <Words />
     : hash === '#reglages' ? <Settings />
     : hash === '#importer' ? <Import />
     : <Library />;
-  const tab = text || !['#mots', '#reglages'].includes(hash) ? 'lib' : hash === '#mots' ? 'words' : 'settings';
+  const tab: Tab = !text && hash === '#reglages' ? 'settings' : 'lib';
+  const who = sync.session ? sync.session.email.split('@')[0] : '';
   return (
     <div class={`app ${text ? 'in-reader' : ''}`}>
-      <main>{page}</main>
-      <nav class="tabbar">
+      <header class="topbar">
         <a href="#" class="brand"><span lang="ja">栞</span> Shiori</a>
-        <a href="#" class={tab === 'lib' ? 'on' : ''}><span>📚</span>Textes</a>
-        <a href="#mots" class={tab === 'words' ? 'on' : ''}><span>★</span>Mes mots{words.length > 0 && <b class="count">{words.length}</b>}</a>
-        <a href="#reglages" class={tab === 'settings' ? 'on' : ''}><span>⚙</span>Réglages</a>
-      </nav>
+        <Tabs tab={tab} className="tabs-top" />
+        <button class={`acct-btn ${sync.session ? 'in' : ''}`} aria-expanded={accountOpen}
+          onClick={() => setAccountOpen(o => !o)}>
+          {sync.session ? `👤 ${who}` : 'Se connecter'}
+        </button>
+      </header>
+      {accountOpen && (
+        <div class="acct-pop" role="dialog" aria-label="Compte">
+          <button class="icon-btn acct-close" aria-label="Fermer" onClick={() => setAccountOpen(false)}>✕</button>
+          <Account />
+        </div>
+      )}
+      <main>{page}</main>
+      <Tabs tab={tab} className="tabbar" />
     </div>
   );
 }

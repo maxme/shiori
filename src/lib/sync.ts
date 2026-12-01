@@ -13,7 +13,7 @@ const COLLECTION = 'shiori_sync';
 const ACCOUNT_KEY = 'jpr:account';
 
 /** Clés des données de l'utilisateur synchronisées (les autres restent locales, ex. token WaniKani) */
-export const SYNC_KEYS = ['settings', 'words', 'read', 'positions', 'quiz', 'validated', 'imported'] as const;
+export const SYNC_KEYS = ['settings', 'read', 'positions', 'quiz', 'validated', 'imported'] as const;
 
 interface Session { token: string; id: string; email: string }
 interface Entry { v: string; t: number }

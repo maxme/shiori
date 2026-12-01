@@ -1,8 +1,8 @@
 # 栞 — Lecteur japonais
 
 Lecteur de textes japonais pensé pour le mobile : furigana réglables, mots de vocabulaire et
-points de grammaire cliquables, traduction française par paragraphe, lecture audio,
-export Anki et option WaniKani.
+points de grammaire cliquables, traduction française par paragraphe, lecture audio
+et option WaniKani.
 
 ```bash
 npm install
@@ -13,7 +13,7 @@ npm run build      # textes → validation → TypeScript → dist/
 ## Fonctionnalités
 - **Furigana** : tous · seulement le vocabulaire · kanji non appris (WaniKani) · aucun.
   Quand une lecture est masquée, toucher le kanji l'affiche.
-- **Mots soulignés** (rouge) → fiche : lecture, sens, 🔊, « Ajouter à mes mots ».
+- **Mots soulignés** (rouge) → fiche : lecture, sens, 🔊.
 - **Passages surlignés** (bleu) → point de grammaire avec explication et exemples.
 - **Traduction** cachée par paragraphe (ou « Tout traduire »).
 - **🔊 Audio** : synthèse vocale japonaise du navigateur, vitesse réglable.
@@ -23,7 +23,6 @@ npm run build      # textes → validation → TypeScript → dist/
   la progression des textes en cours.
 - **Hors ligne** : installable sur l'écran d'accueil (PWA). L'app et les textes intégrés sont gardés
   sur l'appareil par un service worker (`pwa/sw.js`), mis à jour à chaque déploiement.
-- **Mes mots** → export `.txt` (tabulations) importable dans Anki, avec la phrase d'origine.
 - **WaniKani (option)** : token API en lecture seule → masque les furigana des kanji que tu as
   passés en Guru (ou jusqu'à un niveau choisi). Le token reste dans le navigateur.
 - **Importer un texte d'un LLM** (bouton « ＋ Importer » de la bibliothèque) : copie un prompt prêt à
@@ -32,9 +31,11 @@ npm run build      # textes → validation → TypeScript → dist/
   Les textes importés restent dans le navigateur (sauvegarde / restauration en .json).
 - **Thème** clair, sombre ou automatique (suit le système), bouton ☾ rapide dans la bibliothèque.
 - Réglages et progression sauvegardés dans le navigateur (localStorage).
-- **Compte et synchro** (facultatif, réglages) : création de compte ou connexion par email et mot de passe.
-  Textes importés, mots, progression, paragraphes validés et réglages sont synchronisés entre appareils
-  (fusion par clé, la version la plus récente gagne). Sans compte, rien ne quitte l'appareil.
+- **Compte et synchro** (facultatif) : bouton « Se connecter » dans la barre du haut. Création de compte
+  ou connexion par email et mot de passe. Textes importés, progression, paragraphes validés et réglages sont
+  liés au compte et synchronisés entre appareils (fusion par clé, la version la plus récente gagne).
+  À la déconnexion, ces données sont envoyées au compte puis retirées de l'appareil. Sans compte, rien ne
+  quitte l'appareil.
   Le serveur est un PocketBase auto-hébergé sur `https://pb.bia.is` (voir [`server/README.md`](server/README.md)).
 
 ## Organisation

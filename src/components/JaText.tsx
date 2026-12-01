@@ -3,7 +3,7 @@ import type { Piece, Segment, Ruby } from '../lib/types';
 import type { FuriganaMode } from '../lib/store';
 
 /** `at` identifie l'occurrence touchée : seule celle-ci est surlignée, même si la fiche revient ailleurs */
-export type Selection = { kind: 'vocab'; id: string; sentence: string; at: string } | { kind: 'grammar'; id: string; at: string };
+export type Selection = { kind: 'vocab'; id: string; at: string } | { kind: 'grammar'; id: string; at: string };
 
 interface Ctx { mode: FuriganaMode; known: Set<string> }
 
@@ -39,14 +39,13 @@ interface Props {
   segs: Segment[];
   mode: FuriganaMode;
   known: Set<string>;
-  sentence?: string;
   onSelect?: (s: Selection) => void;
   active?: Selection | null;
   /** Préfixe unique de ce bloc de texte (paragraphe, titre…) */
   loc?: string;
 }
 
-export function JaText({ segs, mode, known, sentence = '', onSelect, active, loc = '' }: Props) {
+export function JaText({ segs, mode, known, onSelect, active, loc = '' }: Props) {
   const ctx = { mode, known };
   return (
     <>
@@ -64,10 +63,7 @@ export function JaText({ segs, mode, known, sentence = '', onSelect, active, loc
             tabIndex={0}
             onClick={() => {
               if (!s.v) return onSelect?.({ kind: 'grammar', id: s.g!, at });
-              // phrase qui contient le mot (pour le contexte dans Anki)
-              const word = s.parts.map(p => typeof p === 'string' ? p : p.w).join('');
-              const sent = sentence.split(/(?<=[。！？])/).find(x => x.includes(word))?.trim() ?? sentence;
-              onSelect?.({ kind: 'vocab', id: s.v, sentence: sent, at });
+              onSelect?.({ kind: 'vocab', id: s.v, at });
             }}
             onKeyDown={(e) => { if (e.key === 'Enter') (e.currentTarget as HTMLElement).click(); }}
           >

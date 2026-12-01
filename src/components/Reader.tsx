@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, useCallback, useRef } from 'preact/hooks';
 import type { Text, Paragraph as P } from '../lib/types';
 import { loadText, plain } from '../lib/text';
-import { useSettings, useSavedWords, useReadTexts, usePositions, useValidated, get, set, type FuriganaMode, type SavedWord, type Position } from '../lib/store';
+import { useSettings, useReadTexts, usePositions, useValidated, get, set, type FuriganaMode, type Position } from '../lib/store';
 import { useWanikani, knownKanji } from '../lib/wanikani';
 import { speak, stopSpeaking, ttsAvailable } from '../lib/tts';
 import { JaText, type Selection } from './JaText';
@@ -22,7 +22,6 @@ export function Reader({ id }: { id: string }) {
   const [error, setError] = useState('');
   const [settings, setSettings] = useSettings();
   const [wk] = useWanikani();
-  const [words, setWords] = useSavedWords();
   const [readTexts, setReadTexts] = useReadTexts();
   const [sel, setSel] = useState<Selection | null>(null);
   const [revealAll, setRevealAll] = useState(settings.translations === 'shown');
@@ -91,17 +90,6 @@ export function Reader({ id }: { id: string }) {
 
   const vocab = sel?.kind === 'vocab' ? text.vocab[sel.id] : null;
   const grammar = sel?.kind === 'grammar' ? text.grammar[sel.id] : null;
-  const wordKey = sel?.kind === 'vocab' ? `${text.id}:${sel.id}` : '';
-  const saved = words.some(w => w.key === wordKey);
-  const toggleSave = () => {
-    if (!vocab || sel?.kind !== 'vocab') return;
-    if (saved) setWords(words.filter(w => w.key !== wordKey));
-    else setWords([...words, {
-      key: wordKey, word: vocab.word, reading: vocab.reading, fr: vocab.fr,
-      textId: text.id, textTitle: text.title.fr, sentence: sel.sentence, addedAt: Date.now(),
-    } satisfies SavedWord]);
-  };
-
   return (
     <div class={`page reader ${mode === 'hover' || mode === 'vocab-hover' ? 'fg-hover' : ''}`} style={{ '--ja-size': `${settings.fontSize}rem` }}>
       <div class={`reader-bar ${bar.hidden ? 'hide' : ''} ${bar.titled ? 'titled' : ''}`}>
@@ -196,7 +184,6 @@ export function Reader({ id }: { id: string }) {
             {vocab.note && <p class="muted">{vocab.note}</p>}
             <div class="actions">
               {ttsAvailable() && <button class="btn" onClick={() => speak(vocab.word, settings.ttsRate)}>🔊 Écouter</button>}
-              <button class={`btn ${saved ? '' : 'primary'}`} onClick={toggleSave}>{saved ? '★ Dans mes mots' : '☆ Ajouter à mes mots'}</button>
             </div>
           </div>
         )}
@@ -252,7 +239,7 @@ function Paragraph({ index, p, mode, known, sel, onSelect, forceReveal, speaking
   return (
     <div class={`para ${speaking ? 'speaking' : ''} ${done ? 'done' : ''}`} data-p={index}>
       <p lang="ja" class="ja">
-        <JaText segs={p.ja} mode={mode} known={known} sentence={plain(p.ja)} onSelect={onSelect} active={sel} loc={`p${index}`} />
+        <JaText segs={p.ja} mode={mode} known={known} onSelect={onSelect} active={sel} loc={`p${index}`} />
       </p>
       <div class="para-actions">
         {onSpeak && (
