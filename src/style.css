@@ -150,7 +150,7 @@ ruby.peekable:active { background: var(--accent-soft); }
 .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 16px 14px; margin: 14px 0; }
 .panel h2 { font-size: 1.05rem; margin: 12px 0 8px; }
 .field { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; font-size: .92rem; }
-.field select, .field input[type="password"] {
+.field select, .field input[type="email"], .field input[type="password"] {
   font: inherit; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); min-height: 44px;
 }
 .field input[type="range"] { accent-color: var(--accent); }
