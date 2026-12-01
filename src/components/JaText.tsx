@@ -2,7 +2,8 @@ import { useState } from 'preact/hooks';
 import type { Piece, Segment, Ruby } from '../lib/types';
 import type { FuriganaMode } from '../lib/store';
 
-export type Selection = { kind: 'vocab'; id: string; sentence: string } | { kind: 'grammar'; id: string };
+/** `at` identifie l'occurrence touchée : seule celle-ci est surlignée, même si la fiche revient ailleurs */
+export type Selection = { kind: 'vocab'; id: string; sentence: string; at: string } | { kind: 'grammar'; id: string; at: string };
 
 interface Ctx { mode: FuriganaMode; known: Set<string> }
 
@@ -41,17 +42,19 @@ interface Props {
   sentence?: string;
   onSelect?: (s: Selection) => void;
   active?: Selection | null;
+  /** Préfixe unique de ce bloc de texte (paragraphe, titre…) */
+  loc?: string;
 }
 
-export function JaText({ segs, mode, known, sentence = '', onSelect, active }: Props) {
+export function JaText({ segs, mode, known, sentence = '', onSelect, active, loc = '' }: Props) {
   const ctx = { mode, known };
   return (
     <>
       {segs.map((s, i) => {
         if (typeof s === 'string') return <span key={i}>{s}</span>;
         if ('w' in s) return <RubyEl key={i} r={s} show={showRt(s, false, ctx)} tappable />;
-        const cls = ['link', s.v && 'vocab', s.g && 'grammar',
-          active && ((active.kind === 'vocab' && active.id === s.v) || (active.kind === 'grammar' && active.id === s.g)) && 'active',
+        const at = `${loc}:${i}`;
+        const cls = ['link', s.v && 'vocab', s.g && 'grammar', active?.at === at && 'active',
         ].filter(Boolean).join(' ');
         return (
           <span
@@ -60,11 +63,11 @@ export function JaText({ segs, mode, known, sentence = '', onSelect, active }: P
             role="button"
             tabIndex={0}
             onClick={() => {
-              if (!s.v) return onSelect?.({ kind: 'grammar', id: s.g! });
+              if (!s.v) return onSelect?.({ kind: 'grammar', id: s.g!, at });
               // phrase qui contient le mot (pour le contexte dans Anki)
               const word = s.parts.map(p => typeof p === 'string' ? p : p.w).join('');
               const sent = sentence.split(/(?<=[。！？])/).find(x => x.includes(word))?.trim() ?? sentence;
-              onSelect?.({ kind: 'vocab', id: s.v, sentence: sent });
+              onSelect?.({ kind: 'vocab', id: s.v, sentence: sent, at });
             }}
             onKeyDown={(e) => { if (e.key === 'Enter') (e.currentTarget as HTMLElement).click(); }}
           >

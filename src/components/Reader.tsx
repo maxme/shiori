@@ -140,7 +140,7 @@ export function Reader({ id }: { id: string }) {
       {text.sections.map((sec, si) => (
         <section key={si}>
           <h2>
-            <span lang="ja" class="ja"><JaText segs={sec.heading.ja} mode={mode} known={known} onSelect={setSel} active={sel} /></span>
+            <span lang="ja" class="ja"><JaText segs={sec.heading.ja} mode={mode} known={known} onSelect={setSel} active={sel} loc={`h${si}`} /></span>
             <Reveal key={`${id}-h${si}`} fr={sec.heading.fr} force={revealAll} />
           </h2>
           {sec.paragraphs.map((p, pi) => (
@@ -241,7 +241,7 @@ function Paragraph({ index, p, mode, known, sel, onSelect, forceReveal, speaking
   return (
     <div class={`para ${speaking ? 'speaking' : ''}`} data-p={index}>
       <p lang="ja" class="ja">
-        <JaText segs={p.ja} mode={mode} known={known} sentence={plain(p.ja)} onSelect={onSelect} active={sel} />
+        <JaText segs={p.ja} mode={mode} known={known} sentence={plain(p.ja)} onSelect={onSelect} active={sel} loc={`p${index}`} />
       </p>
       <div class="para-actions">
         {onSpeak && (
