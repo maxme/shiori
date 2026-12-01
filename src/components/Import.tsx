@@ -4,7 +4,7 @@ import { loadBuiltinLibrary } from '../lib/text';
 import { download } from '../lib/download';
 import { useStored } from '../lib/store';
 
-const LEVELS = ['N5', 'N4', 'N3', 'N2'];
+const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
 async function copy(s: string, done: (m: string) => void) {
   try { await navigator.clipboard.writeText(s); done('✓ Copié'); }
