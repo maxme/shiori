@@ -64,6 +64,7 @@ export function Settings() {
             <option value="vocab">Seulement les mots de vocabulaire</option>
             <option value="unknown" disabled={!wk.syncedAt}>Kanji non appris (WaniKani)</option>
             <option value="hover">Au survol de la souris</option>
+            <option value="vocab-hover">Vocabulaire + survol de la souris</option>
             <option value="none">Aucun</option>
           </select>
         </label>

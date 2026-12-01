@@ -10,7 +10,7 @@ function showRt(r: Ruby, inVocab: boolean, { mode, known }: Ctx) {
   switch (mode) {
     case 'all': return true;
     case 'none': case 'hover': return false;
-    case 'vocab': return inVocab;
+    case 'vocab': case 'vocab-hover': return inVocab;
     case 'unknown': return [...r.w].some(c => !known.has(c));
   }
 }

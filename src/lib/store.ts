@@ -38,7 +38,7 @@ export function useStored<T>(key: string, fallback: T): [T, (v: T) => void] {
 }
 
 // ===== Réglages =====
-export type FuriganaMode = 'all' | 'vocab' | 'unknown' | 'hover' | 'none';
+export type FuriganaMode = 'all' | 'vocab' | 'unknown' | 'hover' | 'vocab-hover' | 'none';
 export type Theme = 'auto' | 'light' | 'dark';
 
 export interface Settings {

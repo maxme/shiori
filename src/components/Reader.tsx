@@ -13,6 +13,7 @@ const MODES: { id: FuriganaMode; label: string }[] = [
   { id: 'vocab', label: 'Vocab' },
   { id: 'unknown', label: 'WaniKani' },
   { id: 'hover', label: 'Survol' },
+  { id: 'vocab-hover', label: 'Vocab + survol' },
   { id: 'none', label: 'Aucun' },
 ];
 
@@ -93,7 +94,7 @@ export function Reader({ id }: { id: string }) {
   };
 
   return (
-    <div class={`page reader ${mode === 'hover' ? 'fg-hover' : ''}`} style={{ '--ja-size': `${settings.fontSize}rem` }}>
+    <div class={`page reader ${mode === 'hover' || mode === 'vocab-hover' ? 'fg-hover' : ''}`} style={{ '--ja-size': `${settings.fontSize}rem` }}>
       <header class="reader-head">
         <a href="#" class="back" aria-label="Retour">←</a>
         <div>
