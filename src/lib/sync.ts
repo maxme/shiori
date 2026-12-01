@@ -140,6 +140,34 @@ export async function logout(): Promise<boolean> {
   return true;
 }
 
+/** Jeton de réinitialisation reçu par email (lien ?reset=…). Lu une fois au chargement, puis retiré de l'adresse. */
+export const resetToken: string | null = (() => {
+  try {
+    const t = new URLSearchParams(location.search).get('reset');
+    if (t) history.replaceState(null, '', location.pathname + location.hash);
+    return t;
+  } catch { return null; }
+})();
+
+/** Demande un email de réinitialisation. Le serveur répond pareil que l'email existe ou non. */
+export async function requestPasswordReset(email: string): Promise<void> {
+  if (!BASE) throw new Error('Synchro non configurée');
+  await api('/api/collections/users/request-password-reset', { method: 'POST', body: { email: email.trim() }, auth: false });
+}
+
+/** Définit le nouveau mot de passe avec le jeton reçu par email. */
+export async function confirmPasswordReset(token: string, password: string): Promise<void> {
+  if (!BASE) throw new Error('Synchro non configurée');
+  try {
+    await api('/api/collections/users/confirm-password-reset', {
+      method: 'POST', body: { token, password, passwordConfirm: password }, auth: false,
+    });
+  } catch (e) {
+    const err = e as HttpError;
+    throw new Error(err.status === 400 ? 'Lien expiré ou invalide : demande un nouveau lien.' : err.message);
+  }
+}
+
 // ===== Synchro =====
 
 let timer: ReturnType<typeof setTimeout> | undefined;

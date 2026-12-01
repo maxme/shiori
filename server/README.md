@@ -112,3 +112,13 @@ Relance le workflow *Déployer sur GitHub Pages* : le build reçoit `VITE_PB_URL
 
 Données : `/opt/pocketbase/pb_data/data.db`. Copie quotidienne, par exemple :
 `sudo sqlite3 /opt/pocketbase/pb_data/data.db ".backup /var/backups/shiori-pb.db"`.
+
+## Mot de passe oublié (email)
+
+Le lien de réinitialisation part par email : PocketBase doit avoir un **SMTP** configuré.
+Dans l'admin (`https://pb.bia.is/_/`) :
+1. **Settings → Mail settings** : renseigne le serveur SMTP (hôte, port, identifiant, mot de passe, expéditeur).
+   Sans SMTP, aucun email n'est envoyé.
+2. **Settings → Mail templates → Reset password** : remplace le lien par défaut `{APP_URL}/_/#/auth/confirm-password-reset/{TOKEN}`
+   par `https://maxme.github.io/shiori/?reset={TOKEN}`. L'app ouvre alors directement le formulaire de nouveau mot de passe.
+3. Teste : dans l'app, *Compte → Mot de passe oublié ?*, puis vérifie la réception.

@@ -6,7 +6,7 @@ import { Account } from './components/Account';
 import { Settings } from './components/Settings';
 import { Import } from './components/Import';
 import { useSettings } from './lib/store';
-import { useSync } from './lib/sync';
+import { useSync, resetToken } from './lib/sync';
 import { fontDef, fontStack, loadFont } from './lib/fonts';
 import { initSync } from './lib/sync';
 import './style.css';
@@ -37,7 +37,7 @@ function App() {
   const hash = useHash();
   const [settings] = useSettings();
   const sync = useSync();
-  const [accountOpen, setAccountOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(!!resetToken); // lien de réinitialisation reçu : on ouvre le compte
   useEffect(() => {
     const root = document.documentElement;
     if (settings.theme === 'auto') { if (root.dataset.themeSet) { delete root.dataset.theme; delete root.dataset.themeSet; } }
