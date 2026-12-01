@@ -1,0 +1,16 @@
+# Service utilisateur (systemd --user) sur le Beelink, sans sudo.
+# Tunnel SSH inversé : le PocketBase de Shiori (127.0.0.1:8091 sur le Beelink)
+# devient 127.0.0.1:33002 sur lnd (ssh.bia.is), où nginx le publie en HTTPS.
+# Installation : voir server/README.md
+[Unit]
+Description=Tunnel Shiori PocketBase vers lnd (bia.is)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/autossh -M 0 -N -p 50702 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -o BatchMode=yes -R 127.0.0.1:33002:localhost:8091 max@ssh.bia.is
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

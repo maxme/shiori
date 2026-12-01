@@ -1,70 +1,94 @@
 # Serveur de synchro (PocketBase)
 
 Shiori peut se connecter à un compte et synchroniser ses données (textes importés, mots, progression,
-paragraphes validés, réglages) entre appareils. L'app reste utilisable sans compte et hors ligne.
-Le serveur est un seul binaire [PocketBase](https://pocketbase.io) sur le Beelink, derrière nginx sur `lnd`.
+paragraphes validés) entre appareils. L'app reste utilisable sans compte et hors ligne.
+
+Architecture :
+- **Beelink** : binaire PocketBase (`/opt/pocketbase`), service systemd sur `127.0.0.1:8091`
+  (le 8090 est déjà utilisé par un autre PocketBase).
+- **Tunnel SSH inversé** (service utilisateur sur le Beelink, sans sudo) : `127.0.0.1:8091` du Beelink
+  devient `127.0.0.1:33002` sur **lnd** (`ssh.bia.is`).
+- **lnd** : nginx publie `https://shiori-pb.bia.is` (certificat Let's Encrypt) et ajoute le CORS pour
+  `https://maxme.github.io`.
 
 Fichiers :
 - `pb_migrations/` : crée la collection `shiori_sync` (une ligne par utilisateur, règles d'accès).
-- `shiori-pocketbase.service` : service systemd.
-- `nginx-pb.conf` : reverse proxy HTTPS + CORS pour `https://maxme.github.io`.
+- `shiori-pocketbase.service` : service systemd du PocketBase (Beelink, système).
+- `shiori-pb-tunnel.service` : tunnel SSH vers lnd (Beelink, utilisateur).
+- `nginx-pb.conf` : reverse proxy HTTPS + CORS (lnd).
 
-Les commandes `sudo` sont à lancer à la main. Adapte `pb.menhiru.com` si le sous-domaine est différent.
+Les commandes `sudo` sont à lancer à la main (le compte `maxime` du Beelink et `max` sur lnd demandent un mot de passe).
 
-## 1. Installer PocketBase (sur le Beelink, ou la machine qui héberge les autres services)
+## 0. DNS
+
+Chez le fournisseur de `bia.is`, ajoute un enregistrement **A** :
+`shiori-pb.bia.is` → `51.77.156.183` (l'IP de lnd / bia.is).
+
+## 1. PocketBase sur le Beelink
+
+Déjà fait : binaire dans `/opt/pocketbase`, utilisateur système `pocketbase`. Ensuite :
+
+Depuis ton Mac (dans le dépôt), copie les fichiers sur le Beelink :
 
 ```bash
-sudo useradd --system --home /opt/pocketbase --shell /usr/sbin/nologin pocketbase
-sudo mkdir -p /opt/pocketbase/pb_migrations
-# Télécharge la dernière version linux_amd64 (ou arm64 selon la machine) sur https://github.com/pocketbase/pocketbase/releases
-sudo unzip pocketbase_*_linux_amd64.zip -d /opt/pocketbase
-sudo cp server/pb_migrations/*.js /opt/pocketbase/pb_migrations/
-sudo chown -R pocketbase:pocketbase /opt/pocketbase
-sudo chmod +x /opt/pocketbase/pocketbase
+scp server/pb_migrations/*.js server/shiori-pocketbase.service server/shiori-pb-tunnel.service beelink:/tmp/
 ```
 
-## 2. Lancer le service
+Puis sur le Beelink :
 
 ```bash
-sudo cp server/shiori-pocketbase.service /etc/systemd/system/
+sudo cp /tmp/*_shiori_sync.js /opt/pocketbase/pb_migrations/
+sudo chown -R pocketbase:pocketbase /opt/pocketbase
+sudo cp /tmp/shiori-pocketbase.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now shiori-pocketbase
 sudo systemctl status shiori-pocketbase
+curl -s http://127.0.0.1:8091/api/health      # doit répondre {"message":"API is healthy.",...}
 ```
 
-Au premier démarrage, PocketBase applique la migration et crée la collection `shiori_sync`.
-Vérifie les logs : `journalctl -u shiori-pocketbase -n 50`.
+Le premier démarrage applique la migration et crée la collection `shiori_sync`.
+Logs : `journalctl -u shiori-pocketbase -n 50`.
 
-## 3. Créer ton compte administrateur et ton compte Shiori
+## 2. Tunnel Beelink → lnd
+
+```bash
+mkdir -p ~/.config/systemd/user
+mv /tmp/shiori-pb-tunnel.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now shiori-pb-tunnel
+```
+
+Vérification (depuis lnd, une fois le tunnel up) : `curl -s http://127.0.0.1:33002/api/health`.
+
+## 3. Comptes
+
+Administrateur (à faire sur le Beelink, le mot de passe est choisi par toi) :
 
 ```bash
 sudo -u pocketbase /opt/pocketbase/pocketbase superuser upsert toi@example.com "un-mot-de-passe-solide"
 ```
 
-Ouvre `http://127.0.0.1:8090/_/` (depuis le serveur, ou via le tunnel SSH `ssh -L 8090:127.0.0.1:8090 …`),
-puis dans **Collections → users → New record** crée ton compte (email + mot de passe).
-C'est ce compte que tu utiliseras dans l'app. Pour éviter les inscriptions ouvertes, vérifie dans
-*Collections → users → API Rules → Create* que la règle n'est pas publique (seul l'administrateur crée les comptes).
+Pour créer les comptes Shiori : ouvre l'interface d'administration via le tunnel SSH
+`ssh -L 8092:127.0.0.1:8091 beelink` puis `http://127.0.0.1:8092/_/` (depuis ton Mac),
+*Collections → users → New record* (email + mot de passe), pour chaque personne.
+L'inscription n'est pas ouverte : seul l'administrateur crée les comptes.
 
-## 4. nginx et HTTPS
+## 4. nginx et HTTPS (sur lnd)
 
 ```bash
-sudo cp server/nginx-pb.conf /etc/nginx/sites-available/pb.menhiru.com
-sudo ln -s /etc/nginx/sites-available/pb.menhiru.com /etc/nginx/sites-enabled/
-sudo certbot --nginx -d pb.menhiru.com    # si le certificat n'existe pas encore
+sudo cp server/nginx-pb.conf /etc/nginx/sites-available/shiori-pb.bia.is
+sudo ln -s /etc/nginx/sites-available/shiori-pb.bia.is /etc/nginx/sites-enabled/
+sudo certbot --nginx -d shiori-pb.bia.is
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-Test : `curl -i https://pb.menhiru.com/api/health` doit répondre `200`.
+Test : `curl -i https://shiori-pb.bia.is/api/health` doit répondre `200`.
 
 ## 5. Relier l'app
 
-Dans le dépôt GitHub : *Settings → Secrets and variables → Actions → Variables → New repository variable*
-- nom : `PB_URL`
-- valeur : `https://pb.menhiru.com`
-
-Puis relance le workflow *Déployer sur GitHub Pages* (ou pousse un commit). Le build reçoit
-`VITE_PB_URL` et la section **Compte et synchro** des réglages devient active.
+Dépôt GitHub → *Settings → Secrets and variables → Actions → Variables* : `PB_URL` = `https://shiori-pb.bia.is`.
+Relance le workflow *Déployer sur GitHub Pages* : le build reçoit `VITE_PB_URL` et la section
+**Compte et synchro** des réglages devient active.
 
 ## Modèle de données et règles
 
@@ -76,6 +100,5 @@ Puis relance le workflow *Déployer sur GitHub Pages* (ou pousse un commit). Le 
 
 ## Sauvegarde
 
-Les données sont dans `/opt/pocketbase/pb_data/data.db`. Par exemple, une copie quotidienne :
-`sudo sqlite3 /opt/pocketbase/pb_data/data.db ".backup /var/backups/shiori-pb.db"` (ou arrête le service
-puis copie le dossier `pb_data`).
+Données : `/opt/pocketbase/pb_data/data.db`. Copie quotidienne, par exemple :
+`sudo sqlite3 /opt/pocketbase/pb_data/data.db ".backup /var/backups/shiori-pb.db"`.

@@ -1,5 +1,6 @@
 # /etc/systemd/system/shiori-pocketbase.service
 # Installation : voir server/README.md
+# Port 8091 : le port 8090 est déjà pris par un autre PocketBase sur le Beelink.
 [Unit]
 Description=PocketBase (Shiori, synchro et comptes)
 After=network.target
@@ -8,7 +9,7 @@ After=network.target
 User=pocketbase
 Group=pocketbase
 WorkingDirectory=/opt/pocketbase
-ExecStart=/opt/pocketbase/pocketbase serve --http=127.0.0.1:8090
+ExecStart=/opt/pocketbase/pocketbase serve --http=127.0.0.1:8091
 Restart=on-failure
 RestartSec=5
 
