@@ -427,3 +427,10 @@ a.grow:hover { color: var(--accent); }
 .tabs button { flex: 1; border: 0; background: transparent; color: var(--muted); border-radius: 999px; padding: 7px 10px; font: inherit; font-size: .92rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
 .tabs button .count { font-size: .75rem; opacity: .8; }
 .tabs button[aria-selected="true"] { background: var(--paper); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.kanji-table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.kanji-table th { text-align: left; color: var(--muted); font-weight: 500; font-size: .75rem; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.kanji-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.kanji-table td.k { font-family: var(--ja-font); font-size: 1.15rem; }
+.kanji-table td.n { color: var(--accent); font-weight: 600; }
+.kanji-table td.mark { color: var(--muted); }
+.kanji-table tr.known td.mark { color: var(--grammar); font-weight: 700; }

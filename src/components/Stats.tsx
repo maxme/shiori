@@ -261,6 +261,20 @@ export function Stats() {
         </div>
         {dictList.length === 0 ? (
           <p class="muted">Rien encore : coche un paragraphe « lu » dans un texte.</p>
+        ) : dictTab === 'kanji' ? (
+          <table class="kanji-table">
+            <thead><tr><th>Kanji</th><th>Lu</th><th>Textes</th><th>WK</th></tr></thead>
+            <tbody>
+              {shown.map(e => (
+                <tr key={e.key} class={known.has(e.label) ? 'known' : ''}>
+                  <td lang="ja" class="k">{e.label}</td>
+                  <td class="n">×{e.count}</td>
+                  <td class="n">{e.texts}</td>
+                  <td class="mark">{known.has(e.label) ? '✓' : '·'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         ) : (
           <ul class="rows dict">
             {shown.map(e => (
