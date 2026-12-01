@@ -3,6 +3,7 @@
  * demande de correction, stockage dans le navigateur.
  */
 import promptTemplate from '../../docs/prompt-llm.md?raw';
+import existingTemplate from '../../docs/prompt-llm-texte-existant.md?raw';
 import { checkSourceShape, compileText, validateText, libraryEntry, ID_RE, type Report, type SourceText } from './compile';
 import type { LibraryEntry, Text } from './types';
 import { get, set, useStored } from './store';
@@ -18,6 +19,15 @@ export const buildPrompt = ({ level, subject, length, words = '', grammar = '' }
   .replaceAll('{{LONGUEUR}}', length)
   .replaceAll('{{MOTS}}', words.trim() || 'au choix')
   .replaceAll('{{GRAMMAIRE}}', grammar.trim() || 'au choix, selon le niveau');
+
+export interface ExistingPromptOptions { level: string; text: string; words?: string; grammar?: string }
+
+/** Prompt pour un texte japonais déjà écrit (collé par l'utilisateur) : le LLM le découpe et le balise, sans le réécrire */
+export const buildPromptExisting = ({ level, text, words = '', grammar = '' }: ExistingPromptOptions) => existingTemplate
+  .replaceAll('{{NIVEAU}}', level)
+  .replaceAll('{{MOTS}}', words.trim() || 'au choix')
+  .replaceAll('{{GRAMMAIRE}}', grammar.trim() || 'au choix, selon le niveau')
+  .replaceAll('{{TEXTE}}', () => text.trim()); // en dernier, et sans interprétation des « $ » du texte
 
 /** Exemple de texte complet au format JSON, valide (sert d'aide à la rédaction, vérifié par l'app) */
 export const EXAMPLE_TEXT = `{

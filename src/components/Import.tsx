@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { analyze, buildPrompt, correctionPrompt, EXAMPLE_TEXT, LENGTHS, removeImported, restoreBackup, saveImported, backupJson, useImported, type Analysis } from '../lib/import';
+import { analyze, buildPrompt, buildPromptExisting, correctionPrompt, EXAMPLE_TEXT, LENGTHS, removeImported, restoreBackup, saveImported, backupJson, useImported, type Analysis } from '../lib/import';
 import { loadBuiltinLibrary } from '../lib/text';
 import { download } from '../lib/download';
 import { useStored } from '../lib/store';
@@ -19,7 +19,12 @@ export function Import() {
   const [imported] = useImported();
   const [msg, setMsg] = useState({ prompt: '', fix: '', save: '', backup: '', example: '' });
   const [confirmDel, setConfirmDel] = useState('');
+  const [mode, setMode] = useState<'generate' | 'existing'>('generate');
+  const [existing, setExisting] = useState('');
   const flash = (k: keyof typeof msg) => (m: string) => setMsg(x => ({ ...x, [k]: m }));
+  const currentPrompt = mode === 'existing'
+    ? buildPromptExisting({ level: opts.level, text: existing, words: opts.words, grammar: opts.grammar })
+    : buildPrompt(opts);
 
   useEffect(() => { loadBuiltinLibrary().then(l => setBuiltinIds(l.map(t => t.id)), () => {}); }, []);
 
@@ -45,7 +50,7 @@ export function Import() {
         <a href="#" class="back" aria-label="Retour">←</a>
         <div>
           <h1>Importer un texte</h1>
-          <p class="subtitle">Fais écrire un texte par n'importe quel LLM (Claude, ChatGPT, Gemini…), puis colle sa réponse ici.</p>
+          <p class="subtitle">Fais écrire un texte par n'importe quel LLM (Claude, ChatGPT, Gemini…), ou fais mettre en forme un texte japonais déjà écrit, puis colle sa réponse ici.</p>
         </div>
       </header>
 
@@ -67,8 +72,14 @@ export function Import() {
       </details>
 
       <section class="panel">
-        <h2>1. Remplir le prompt à trous</h2>
-        <p class="small muted">Complète les trous, copie le prompt, puis colle-le dans ton LLM (Claude, ChatGPT, Gemini…).</p>
+        <h2>1. Préparer le prompt</h2>
+        <div class="seg" role="radiogroup" aria-label="Type de texte">
+          <button role="radio" aria-checked={mode === 'generate'} class={mode === 'generate' ? 'on' : ''} onClick={() => setMode('generate')}>Générer un texte</button>
+          <button role="radio" aria-checked={mode === 'existing'} class={mode === 'existing' ? 'on' : ''} onClick={() => setMode('existing')}>Texte déjà écrit</button>
+        </div>
+        {mode === 'generate'
+          ? <p class="small muted">Complète les trous, copie le prompt, puis colle-le dans ton LLM (Claude, ChatGPT, Gemini…).</p>
+          : <p class="small muted">Colle un texte japonais déjà écrit (article, nouvelle…). Le LLM le découpe en sections et paragraphes, ajoute les titres, le vocabulaire difficile, la grammaire et les traductions, sans changer le texte.</p>}
         <div class="field">
           <span>Niveau</span>
           <div class="seg" role="radiogroup" aria-label="Niveau">
@@ -78,17 +89,25 @@ export function Import() {
             ))}
           </div>
         </div>
-        <label class="field">
+        {mode === 'generate' && <label class="field">
           <span>Sujet</span>
           <input type="text" value={opts.subject} placeholder="ex. un week-end à Kyoto, la solution d'un jeu, une recette…"
             onInput={e => setOpts({ ...opts, subject: (e.target as HTMLInputElement).value })} />
-        </label>
-        <label class="field">
+        </label>}
+        {mode === 'generate' && <label class="field">
           <span>Longueur</span>
           <select value={opts.length} onChange={e => setOpts({ ...opts, length: (e.target as HTMLSelectElement).value })}>
             {LENGTHS.map(l => <option key={l} value={l}>{l[0].toUpperCase() + l.slice(1)}</option>)}
           </select>
-        </label>
+        </label>}
+        {mode === 'existing' && (
+          <label class="field">
+            <span>Texte japonais à importer</span>
+            <textarea class="paste" rows={8} value={existing} spellcheck={false} lang="ja"
+              placeholder="Colle ici le texte japonais, tel quel (article, nouvelle, extrait…)."
+              onInput={e => setExisting((e.target as HTMLTextAreaElement).value)} />
+          </label>
+        )}
         <label class="field">
           <span>Mots à inclure <span class="muted small">(optionnel)</span></span>
           <input type="text" value={opts.words} placeholder="ex. 散歩, 公園, 朝"
@@ -100,12 +119,12 @@ export function Import() {
             onInput={e => setOpts({ ...opts, grammar: (e.target as HTMLInputElement).value })} />
         </label>
         <div class="actions">
-          <button class="btn primary" onClick={() => copy(buildPrompt(opts), flash('prompt'))}>Copier le prompt</button>
+          <button class="btn primary" disabled={mode === 'existing' && !existing.trim()} onClick={() => copy(currentPrompt, flash('prompt'))}>Copier le prompt</button>
           {msg.prompt && <span class="small status">{msg.prompt} — colle-le dans ton LLM</span>}
         </div>
         <details class="small">
           <summary>Voir le prompt</summary>
-          <pre class="prompt-preview">{buildPrompt(opts)}</pre>
+          <pre class="prompt-preview">{currentPrompt}</pre>
         </details>
       </section>
 
