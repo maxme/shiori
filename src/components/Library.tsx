@@ -18,7 +18,7 @@ export function Library() {
       <header class="app-head">
         <button class="icon-btn theme-btn" aria-label={isDark ? 'Thème clair' : 'Thème sombre'}
           onClick={() => setSettings({ ...settings, theme: isDark ? 'light' : 'dark' })}>{isDark ? '☀' : '☾'}</button>
-        <h1><span lang="ja">読む</span> Lecteur japonais</h1>
+        <h1><span lang="ja">栞</span> Lecteur japonais</h1>
         <p class="muted">Touche un mot souligné pour sa fiche, un passage surligné pour la grammaire.</p>
       </header>
       <a href="#importer" class="btn import-btn">＋ Importer un texte d'un LLM</a>

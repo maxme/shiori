@@ -1,20 +1,27 @@
 import { useState } from 'preact/hooks';
-import { useSync, login, logout, syncNow } from '../lib/sync';
+import { useSync, login, register, logout, syncNow } from '../lib/sync';
 
 /** Section « Compte et synchro » des réglages. Facultative : l'app marche sans compte. */
 export function Account() {
   const sync = useSync();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [mode, setMode] = useState<'login' | 'signup'>('login');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
+  const signup = mode === 'signup';
+  const mismatch = signup && confirm !== password;
+
   const connect = async (e: Event) => {
     e.preventDefault();
+    if (mismatch) { setError('Les deux mots de passe ne sont pas identiques.'); return; }
     setBusy(true); setError('');
     try {
-      await login(email, password);
-      setPassword('');
+      if (signup) await register(email, password);
+      else await login(email, password);
+      setPassword(''); setConfirm('');
     } catch (err) {
       setError((err as Error).message);
     } finally { setBusy(false); }
@@ -44,7 +51,11 @@ export function Account() {
         </>
       ) : (
         <form onSubmit={connect}>
-          <p class="muted small">Connecte-toi pour retrouver tes données sur plusieurs appareils. Sans compte, tout reste sur cet appareil.</p>
+          <p class="muted small">
+            {signup
+              ? 'Crée un compte pour retrouver tes données sur plusieurs appareils. Le mot de passe fait au moins 8 caractères.'
+              : 'Connecte-toi pour retrouver tes données sur plusieurs appareils. Sans compte, tout reste sur cet appareil.'}
+          </p>
           <label class="field">
             <span>Email</span>
             <input type="email" autocomplete="email" required value={email}
@@ -52,11 +63,23 @@ export function Account() {
           </label>
           <label class="field">
             <span>Mot de passe</span>
-            <input type="password" autocomplete="current-password" required value={password}
+            <input type="password" autocomplete={signup ? 'new-password' : 'current-password'} required minLength={signup ? 8 : undefined} value={password}
               onInput={e => setPassword((e.target as HTMLInputElement).value)} />
           </label>
+          {signup && (
+            <label class="field">
+              <span>Confirmer le mot de passe</span>
+              <input type="password" autocomplete="new-password" required minLength={8} value={confirm}
+                onInput={e => setConfirm((e.target as HTMLInputElement).value)} />
+            </label>
+          )}
           <div class="actions">
-            <button class="btn primary" type="submit" disabled={busy || !email || !password}>{busy ? 'Connexion…' : 'Se connecter'}</button>
+            <button class="btn primary" type="submit" disabled={busy || !email || !password || (signup && !confirm)}>
+              {busy ? (signup ? 'Création…' : 'Connexion…') : (signup ? 'Créer mon compte' : 'Se connecter')}
+            </button>
+            <button class="btn" type="button" onClick={() => { setMode(signup ? 'login' : 'signup'); setError(''); }}>
+              {signup ? 'J’ai déjà un compte' : 'Créer un compte'}
+            </button>
           </div>
           {error && <p class="small">✗ {error}</p>}
         </form>

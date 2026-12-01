@@ -73,7 +73,17 @@ async function api<T>(path: string, init: { method?: string; body?: unknown; aut
   } catch {
     throw new HttpError(0, 'Serveur injoignable');
   }
-  if (!res.ok) throw new HttpError(res.status, `Erreur ${res.status}`);
+  if (!res.ok) {
+    // PocketBase renvoie un message lisible et, pour les formulaires, le détail par champ
+    let msg = `Erreur ${res.status}`;
+    try {
+      const body = await res.json() as { message?: string; data?: Record<string, { message?: string }> };
+      const fields = Object.values(body.data ?? {}).map(f => f.message).filter(Boolean);
+      if (fields.length) msg = fields.join(' ');
+      else if (body.message) msg = body.message;
+    } catch { /* pas de JSON : on garde le message générique */ }
+    throw new HttpError(res.status, msg);
+  }
   return res.status === 204 ? (undefined as T) : res.json() as Promise<T>;
 }
 
@@ -93,6 +103,22 @@ export async function login(email: string, password: string): Promise<void> {
     throw new Error(err.status === 400 ? 'Email ou mot de passe incorrect.' : err.message);
   }
   await syncNow();
+}
+
+/** Création de compte par email et mot de passe (min. 8 caractères), puis connexion et synchro. */
+export async function register(email: string, password: string): Promise<void> {
+  if (!BASE) throw new Error('Synchro non configurée');
+  try {
+    await api('/api/collections/users/records', {
+      method: 'POST',
+      body: { email: email.trim(), password, passwordConfirm: password },
+      auth: false,
+    });
+  } catch (e) {
+    const err = e as HttpError;
+    throw new Error(err.status === 400 ? `Impossible de créer le compte : ${err.message}` : err.message);
+  }
+  await login(email, password);
 }
 
 /** Déconnexion : les données restent sur cet appareil. */

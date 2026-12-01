@@ -1,4 +1,4 @@
-# 読む — Lecteur japonais
+# 栞 — Lecteur japonais
 
 Lecteur de textes japonais pensé pour le mobile : furigana réglables, mots de vocabulaire et
 points de grammaire cliquables, traduction française par paragraphe, lecture audio,
@@ -32,7 +32,10 @@ npm run build      # textes → validation → TypeScript → dist/
   Les textes importés restent dans le navigateur (sauvegarde / restauration en .json).
 - **Thème** clair, sombre ou automatique (suit le système), bouton ☾ rapide dans la bibliothèque.
 - Réglages et progression sauvegardés dans le navigateur (localStorage).
-- **Compte et synchro** (facultatif, réglages) : connexion par email et mot de passe, données synchronisées entre appareils via PocketBase (voir [`server/README.md`](server/README.md)). Sans compte, rien ne quitte l'appareil.
+- **Compte et synchro** (facultatif, réglages) : création de compte ou connexion par email et mot de passe.
+  Textes importés, mots, progression, paragraphes validés et réglages sont synchronisés entre appareils
+  (fusion par clé, la version la plus récente gagne). Sans compte, rien ne quitte l'appareil.
+  Le serveur est un PocketBase auto-hébergé sur `https://pb.bia.is` (voir [`server/README.md`](server/README.md)).
 
 ## Organisation
 ```
@@ -80,3 +83,6 @@ au build et à l'import.
 Pousse le projet dans un dépôt (ex. `shiori`), puis dans *Settings → Pages* choisis
 **Source : GitHub Actions**. Le workflow `.github/workflows/deploy.yml` construit et publie
 le site à chaque push sur `main` → `https://maxme.github.io/shiori/`.
+
+Pour la synchro, définis la variable de dépôt **`PB_URL`** (*Settings → Secrets and variables → Actions → Variables*)
+avec `https://pb.bia.is`. Le build la reçoit en `VITE_PB_URL` ; sans elle, la section « Compte et synchro » est désactivée.

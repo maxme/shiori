@@ -14,7 +14,9 @@ Architecture :
 - **lnd** : nginx publie `https://pb.bia.is` (certificat Let's Encrypt) et ajoute le CORS.
 
 Fichiers :
-- `pb_migrations/` : crée la collection `shiori_sync` (une ligne par utilisateur, règles d'accès).
+- `pb_migrations/` :
+  - `1764600000_shiori_sync.js` : crée la collection `shiori_sync` (une ligne par utilisateur, règles d'accès).
+  - `1764700000_open_signup.js` : ouvre l'inscription (`users` → création de compte publique).
 - `shiori-pocketbase.service` : service systemd du PocketBase (Beelink, système).
 - `shiori-pb-tunnel.service` : tunnel SSH vers lnd (Beelink, utilisateur).
 - `nginx-pb.conf` : reverse proxy HTTPS + CORS (lnd).
@@ -39,7 +41,7 @@ scp server/pb_migrations/*.js server/shiori-pocketbase.service server/shiori-pb-
 Puis sur le Beelink :
 
 ```bash
-sudo cp /tmp/*_shiori_sync.js /opt/pocketbase/pb_migrations/
+sudo cp /tmp/*_shiori_sync.js /tmp/*_open_signup.js /opt/pocketbase/pb_migrations/
 sudo chown -R pocketbase:pocketbase /opt/pocketbase
 sudo cp /tmp/shiori-pocketbase.service /etc/systemd/system/
 sudo systemctl daemon-reload
@@ -64,16 +66,19 @@ Vérification (depuis lnd, une fois le tunnel up) : `curl -s http://127.0.0.1:33
 
 ## 3. Comptes
 
-Administrateur (à faire sur le Beelink, le mot de passe est choisi par toi) :
+**Administrateur** (le mot de passe est choisi par toi, à faire sur le Beelink) :
 
 ```bash
 sudo -u pocketbase /opt/pocketbase/pocketbase superuser upsert toi@example.com "un-mot-de-passe-solide"
 ```
 
-Pour créer les comptes Shiori : ouvre l'interface d'administration via le tunnel SSH
-`ssh -L 8092:127.0.0.1:8091 beelink` puis `http://127.0.0.1:8092/_/` (depuis ton Mac),
-*Collections → users → New record* (email + mot de passe), pour chaque personne.
-L'inscription n'est pas ouverte : seul l'administrateur crée les comptes.
+**Utilisateurs** : l'inscription est ouverte dans l'app (*Réglages → Compte et synchro → Créer un compte*,
+mot de passe de 8 caractères minimum). Chaque utilisateur ne voit que sa propre ligne de synchro.
+Pour gérer les comptes (voir, supprimer, réinitialiser un mot de passe) : interface d'administration
+via le tunnel SSH `ssh -L 8092:127.0.0.1:8091 beelink`, puis `http://127.0.0.1:8092/_/` (depuis ton Mac).
+
+Si tu veux refermer l'inscription plus tard : *Collections → users → API Rules → Create* (ou une migration
+qui remet `createRule` à `null`).
 
 ## 4. nginx et HTTPS (sur lnd)
 
@@ -88,7 +93,8 @@ Test : `curl -i https://pb.bia.is/api/health` doit répondre `200`.
 
 ## 5. Relier l'app
 
-Dépôt GitHub → *Settings → Secrets and variables → Actions → Variables* : `PB_URL` = `https://pb.bia.is`.
+Dépôt GitHub → *Settings → Secrets and variables → Actions → Variables* : `PB_URL` = `https://pb.bia.is`
+(déjà défini).
 Relance le workflow *Déployer sur GitHub Pages* : le build reçoit `VITE_PB_URL` et la section
 **Compte et synchro** des réglages devient active.
 
@@ -99,6 +105,8 @@ Relance le workflow *Déployer sur GitHub Pages* : le build reçoit `VITE_PB_URL
 - Fusion : clé par clé, la version la plus récente gagne. Les réglages et le token WaniKani ne partent pas
   dans ce modèle (le token WaniKani reste dans le navigateur).
 - Chaque utilisateur ne peut lire et écrire que sa propre ligne (`user = @request.auth.id`).
+- CORS ouvert à toutes les origines (`*`) : l'auth passe par l'en-tête `Authorization`, pas par un cookie.
+  D'autres apps peuvent donc utiliser le même serveur, chacune avec ses propres collections.
 
 ## Sauvegarde
 
