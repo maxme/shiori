@@ -116,7 +116,12 @@ export function Reader({ id }: { id: string }) {
     const adding = !doneSet.has(i);
     const next = adding ? [...done, i].sort((a, b) => a - b) : done.filter(x => x !== i);
     setValidated({ ...validated, [text.id]: next });
-    if (adding) recordCheck();
+    if (adding) {
+      // Points de grammaire présents dans ce paragraphe (pour les stats par jour)
+      const grammar = (text.sections.flatMap(s => s.paragraphs)[i]?.ja ?? [])
+        .flatMap(seg => (typeof seg === 'object' && 'g' in seg && seg.g) ? [text.grammar[seg.g]?.pattern ?? seg.g] : []);
+      recordCheck(grammar);
+    }
   };
 
   const vocab = sel?.kind === 'vocab' ? text.vocab[sel.id] : null;

@@ -7,7 +7,8 @@
 import { get, set, getRaw, useStored } from './store';
 import { isLink, type Piece, type Text } from './types';
 
-export interface Day { min: number; checks: number; texts: Record<string, number> }
+/** gram : pour chaque point de grammaire, nombre de paragraphes cochés ce jour-là qui le contiennent */
+export interface Day { min: number; checks: number; texts: Record<string, number>; gram?: Record<string, number> }
 export interface QuizAttempt { textId: string; at: number; score: number; total: number; answers: boolean[] }
 export interface WkSnap { at: number; level: number; guru: number }
 export interface Activity { days: Record<string, Day>; quiz: QuizAttempt[]; wk: WkSnap[] }
@@ -42,11 +43,15 @@ export function addMinutes(textId: string, min: number): void {
   set(KEY, a);
 }
 
-/** Un paragraphe vient d'être coché « lu » */
-export function recordCheck(): void {
+/** Un paragraphe vient d'être coché « lu » ; grammar = points de grammaire présents dans ce paragraphe */
+export function recordCheck(grammar: string[] = []): void {
   const a = getActivity();
   const d = today(a);
   d.checks += 1;
+  if (grammar.length) {
+    d.gram = { ...(d.gram ?? {}) };
+    for (const g of new Set(grammar)) d.gram[g] = (d.gram[g] ?? 0) + 1;
+  }
   a.days[dayKey()] = d;
   set(KEY, a);
 }
@@ -74,10 +79,13 @@ export function mergeActivity(a: Activity, b: Activity): Activity {
     if (!o) { days[k] = d; continue; }
     const texts: Record<string, number> = { ...o.texts };
     for (const [t, m] of Object.entries(d.texts)) texts[t] = Math.max(texts[t] ?? 0, m);
+    const gram: Record<string, number> = { ...(o.gram ?? {}) };
+    for (const [g, n] of Object.entries(d.gram ?? {})) gram[g] = Math.max(gram[g] ?? 0, n);
     days[k] = {
       min: Object.values(texts).reduce((s, m) => s + m, 0),
       checks: Math.max(o.checks, d.checks),
       texts,
+      gram,
     };
   }
   const quizMap = new Map<string, QuizAttempt>();

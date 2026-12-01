@@ -8,19 +8,48 @@ import { useActivity, computeDictionaries, dayKey, type DictEntry } from '../lib
 
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 const DICT_LIMIT = 300;
+const GRAM_ROWS = 15;
 
 const fmtMin = (m: number) => {
   const r = Math.round(m);
   if (r < 60) return `${r} min`;
   return `${Math.floor(r / 60)} h ${String(r % 60).padStart(2, '0')}`;
 };
-const dayLabel = (k: string) => new Date(`${k}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' });
+const dayShort = (k: string) => new Date(`${k}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'narrow' });
+const dayNum = (k: string) => new Date(`${k}T12:00:00`).getDate();
 const monthLabel = (k: string) => new Date(`${k}T12:00:00`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+const shortDate = (t: number) => new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
 const shiftDay = (k: string, n: number) => {
   const d = new Date(`${k}T12:00:00`);
   d.setDate(d.getDate() + n);
   return dayKey(d);
 };
+
+/** Barres par jour. `value` renvoie la valeur d'un jour, `fmt` son libellé */
+function DayBars({ days, value, fmt, unit }: {
+  days: string[]; value: (k: string) => number; fmt: (v: number) => string; unit: string;
+}) {
+  const max = Math.max(1, ...days.map(value));
+  const total = days.reduce((s, k) => s + value(k), 0);
+  return (
+    <div class="chart">
+      <div class="chart-head"><b>{fmt(total)}</b><span class="muted small">{unit}</span></div>
+      <div class="bars" role="img" aria-label={`${unit} par jour`}>
+        {days.map(k => {
+          const v = value(k);
+          return (
+            <div class={`bar-col ${k === dayKey() ? 'today' : ''}`} key={k} title={`${dayNum(k)} : ${fmt(v)}`}>
+              <div class="bar-track">
+                <div class={`bar-fill ${v ? '' : 'zero'}`} style={{ height: `${(v / max) * 100}%` }} />
+              </div>
+              <span class="bar-x">{dayShort(k)}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export function Stats() {
   const [lib, setLib] = useState<LibraryEntry[] | null>(null);
@@ -32,12 +61,12 @@ export function Stats() {
   const [positions] = usePositions();
   const [quiz] = useQuizResults();
   const [wk] = useWanikani();
-  const [dictTab, setDictTab] = useState<'kanji' | 'vocab' | 'grammar'>('vocab');
+  const [dictTab, setDictTab] = useState<'vocab' | 'grammar' | 'kanji'>('vocab');
   const [showAll, setShowAll] = useState(false);
 
   useEffect(() => { loadLibrary().then(setLib, e => setError(String(e.message ?? e))); }, []);
 
-  // Textes ayant au moins un paragraphe coché : seuls ceux-là servent aux dictionnaires
+  // Seuls les textes avec un paragraphe coché servent aux dictionnaires
   const validatedIds = useMemo(
     () => Object.keys(validated).filter(id => (validated[id]?.length ?? 0) > 0).sort(),
     [validated],
@@ -63,22 +92,29 @@ export function Stats() {
   const days = activity.days;
   const todayKey = dayKey();
   const minOf = (k: string) => days[k]?.min ?? 0;
-  const lastDays = Array.from({ length: 14 }, (_, i) => shiftDay(todayKey, i - 13));
-  const week = lastDays.slice(-7);
-  const weekMin = week.reduce((s, k) => s + minOf(k), 0);
-  const weekChecks = week.reduce((s, k) => s + (days[k]?.checks ?? 0), 0);
+  const checksOf = (k: string) => days[k]?.checks ?? 0;
+  const last14 = Array.from({ length: 14 }, (_, i) => shiftDay(todayKey, i - 13));
+  const last7 = last14.slice(-7);
+  const weekMin = last7.reduce((s, k) => s + minOf(k), 0);
+  const weekChecks = last7.reduce((s, k) => s + checksOf(k), 0);
   let streak = 0;
   {
     let k = minOf(todayKey) > 0 ? todayKey : shiftDay(todayKey, -1);
     while (minOf(k) > 0) { streak++; k = shiftDay(k, -1); }
   }
-  const maxDay = Math.max(30, ...lastDays.map(minOf));
-
   const timeByText = useMemo(() => {
     const m = new Map<string, number>();
     for (const d of Object.values(days)) for (const [id, v] of Object.entries(d.texts)) m.set(id, (m.get(id) ?? 0) + v);
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }, [days]);
+
+  // ----- Grammaire par jour : paragraphes lus contenant chaque point -----
+  const gramRows = useMemo(() => {
+    const total = new Map<string, number>();
+    for (const d of Object.values(days)) for (const [g, n] of Object.entries(d.gram ?? {})) total.set(g, (total.get(g) ?? 0) + n);
+    return [...total.entries()].sort((a, b) => b[1] - a[1]).slice(0, GRAM_ROWS);
+  }, [days]);
+  const gramOf = (k: string, g: string) => days[k]?.gram?.[g] ?? 0;
 
   // ----- Avancement par niveau -----
   const levels = useMemo(() => {
@@ -94,7 +130,7 @@ export function Stats() {
       parasTotal += t.paragraphCount;
       paras += Math.min(validated[t.id]?.length ?? 0, t.paragraphCount);
     }
-    return { level, total: items.length, read, inProgress, notStarted: items.length - read - inProgress, paras, parasTotal };
+    return { level, total: items.length, read, inProgress, paras, parasTotal };
   });
 
   const importedByMonth = useMemo(() => {
@@ -125,82 +161,115 @@ export function Stats() {
 
   const dictList: DictEntry[] = dicts[dictTab];
   const shown = showAll ? dictList : dictList.slice(0, DICT_LIMIT);
+  const DICT_TABS = [['vocab', 'Mots'], ['grammar', 'Grammaire'], ['kanji', 'Kanji']] as const;
 
   return (
     <div class="page stats">
-      <header class="app-head">
+      <header class="stats-head">
         <h1>Statistiques</h1>
-        <p class="muted small">Calculées à partir de tes paragraphes cochés « lu » et de ton temps de lecture estimé.</p>
+        <p class="muted small">D'après tes paragraphes cochés « lu » et ton temps de lecture estimé.</p>
       </header>
 
       <div class="stat-cards">
-        <div class="stat-card"><b>{fmtMin(minOf(todayKey))}</b><span>aujourd'hui</span></div>
-        <div class="stat-card"><b>{fmtMin(weekMin)}</b><span>7 derniers jours</span></div>
-        <div class="stat-card"><b>{streak}</b><span>jour{streak > 1 ? 's' : ''} de suite</span></div>
-        <div class="stat-card"><b>{weekChecks}</b><span>paragraphes lus (7 j)</span></div>
+        <div class="stat-card"><span class="stat-label">Aujourd'hui</span><b>{fmtMin(minOf(todayKey))}</b></div>
+        <div class="stat-card"><span class="stat-label">7 derniers jours</span><b>{fmtMin(weekMin)}</b></div>
+        <div class="stat-card"><span class="stat-label">Série</span><b>{streak} <small>j</small></b></div>
+        <div class="stat-card"><span class="stat-label">Paragraphes (7 j)</span><b>{weekChecks}</b></div>
       </div>
 
-      <section>
-        <h2>Temps de lecture <span class="muted small">14 derniers jours, en minutes estimées</span></h2>
-        <div class="bars" role="img" aria-label="Minutes par jour">
-          {lastDays.map(k => (
-            <div class="bar-col" key={k} title={`${dayLabel(k)} : ${fmtMin(minOf(k))}`}>
-              <div class="bar-fill" style={{ height: `${Math.round((minOf(k) / maxDay) * 100)}%` }} />
-              <span class="bar-x">{new Date(`${k}T12:00:00`).getDate()}</span>
-            </div>
-          ))}
-        </div>
+      <section class="panel">
+        <h2>Temps de lecture</h2>
+        <DayBars days={last14} value={minOf} fmt={fmtMin} unit="sur 14 jours" />
         {timeByText.length > 0 && (
-          <ul class="stat-list">
-            {timeByText.slice(0, 10).map(([id, m]) => (
-              <li key={id}><a href={`#t-${id}`} lang="ja">{titles.get(id) ?? id}</a><span>{fmtMin(m)}</span></li>
+          <ul class="rows">
+            {timeByText.slice(0, 8).map(([id, m]) => (
+              <li key={id}>
+                <a href={`#t-${id}`} lang="ja" class="grow">{titles.get(id) ?? id}</a>
+                <span class="pill">{fmtMin(m)}</span>
+              </li>
             ))}
           </ul>
         )}
       </section>
 
-      <section>
-        <h2>Avancement par niveau</h2>
-        <table class="stat-table">
-          <thead><tr><th>Niveau</th><th>Lus</th><th>En cours</th><th>Pas commencés</th><th>Paragraphes</th></tr></thead>
-          <tbody>
-            {perLevel.map(r => (
-              <tr key={r.level}>
-                <td>{r.level}</td>
-                <td>{r.read}/{r.total}</td>
-                <td>{r.inProgress}</td>
-                <td>{r.notStarted}</td>
-                <td>{r.paras}/{r.parasTotal}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {importedByMonth.length > 0 && (
-          <p class="muted small">Textes importés : {importedByMonth.map(([k, n]) => `${monthLabel(`${k}-01`)} ${n}`).join(' · ')}</p>
+      <section class="panel">
+        <h2>Paragraphes lus par jour</h2>
+        <DayBars days={last14} value={checksOf} fmt={v => `${v}`} unit="paragraphes sur 14 jours" />
+      </section>
+
+      <section class="panel">
+        <h2>Grammaire par jour</h2>
+        <p class="muted small">Paragraphes lus contenant chaque point, jour par jour.</p>
+        {gramRows.length === 0 ? (
+          <p class="muted">Coche un paragraphe « lu » pour voir les points de grammaire ici.</p>
+        ) : (
+          <div class="gram-wrap">
+            <table class="gram">
+              <thead>
+                <tr>
+                  <th>Point</th>
+                  {last7.map(k => <th key={k} class={k === todayKey ? 'today' : ''}>{dayNum(k)}</th>)}
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {gramRows.map(([g, total]) => (
+                  <tr key={g}>
+                    <th scope="row" lang="ja">{g}</th>
+                    {last7.map(k => {
+                      const n = gramOf(k, g);
+                      return <td key={k} class={n ? 'hit' : ''} style={n ? { '--heat': Math.min(1, 0.25 + n * 0.25) } : undefined}>{n || ''}</td>;
+                    })}
+                    <td class="tot">{total}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
 
-      <section>
-        <h2>Dictionnaires <span class="muted small">nombre de fois lu, dans les paragraphes cochés</span></h2>
-        <div class="seg" role="tablist">
-          {([['vocab', 'Mots'], ['grammar', 'Grammaire'], ['kanji', 'Kanji']] as const).map(([id, label]) => (
+      <section class="panel">
+        <h2>Avancement par niveau</h2>
+        <div class="levels">
+          {perLevel.map(r => {
+            const pct = r.total ? Math.round((r.read / r.total) * 100) : 0;
+            return (
+              <div class="level-card" key={r.level}>
+                <div class="level-top"><span class="badge">{r.level}</span><b>{r.read}/{r.total} lus</b></div>
+                <div class="progress" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+                <div class="muted small">{r.inProgress} en cours · {r.paras}/{r.parasTotal} paragraphes</div>
+              </div>
+            );
+          })}
+        </div>
+        {importedByMonth.length > 0 && (
+          <p class="muted small">Textes importés : {importedByMonth.map(([k, n]) => `${monthLabel(`${k}-01`)} (${n})`).join(', ')}</p>
+        )}
+      </section>
+
+      <section class="panel">
+        <h2>Dictionnaires</h2>
+        <p class="muted small">Nombre de fois lu, dans les paragraphes cochés.</p>
+        <div class="tabs" role="tablist">
+          {DICT_TABS.map(([id, label]) => (
             <button key={id} role="tab" aria-selected={dictTab === id} class={dictTab === id ? 'on' : ''}
               onClick={() => { setDictTab(id); setShowAll(false); }}>
-              {label} <span class="muted small">{dicts[id].length}</span>
+              {label}<span class="count">{dicts[id].length}</span>
             </button>
           ))}
         </div>
         {dictList.length === 0 ? (
           <p class="muted">Rien encore : coche un paragraphe « lu » dans un texte.</p>
         ) : (
-          <ul class="stat-list dict">
+          <ul class="rows dict">
             {shown.map(e => (
               <li key={e.key}>
-                <span class="dict-main">
+                <span class="grow">
                   <b lang="ja">{e.label}</b>
-                  {e.sub && <span class="muted small"> {e.sub}</span>}
+                  {e.sub && <span class="muted small sub"> {e.sub}</span>}
                 </span>
-                <span class="dict-count" title={`${e.texts} texte(s)`}>× {e.count}</span>
+                <span class="pill strong" title={`${e.texts} texte(s)`}>×{e.count}</span>
               </li>
             ))}
           </ul>
@@ -209,44 +278,42 @@ export function Stats() {
           <button class="link-btn" onClick={() => setShowAll(true)}>Afficher tout ({dictList.length})</button>
         )}
         {dictTab === 'kanji' && kanjiKnownPct !== null && (
-          <p class="muted small">{kanjiKnownPct} % des kanji rencontrés sont connus selon WaniKani.</p>
+          <p class="muted small">{kanjiKnownPct} % de ces kanji sont connus selon WaniKani.</p>
         )}
       </section>
 
-      <section>
+      <section class="panel">
         <h2>Quiz</h2>
         {quizPct !== null && <p class="muted small">Moyenne des derniers scores par texte : {quizPct} %</p>}
         {quizList.length === 0 ? (
           <p class="muted">Aucune tentative pour l'instant.</p>
         ) : (
-          <ul class="stat-list">
+          <ul class="rows">
             {quizList.slice(0, 15).map(q => (
               <li key={`${q.textId}-${q.at}`}>
-                <a href={`#t-${q.textId}`} lang="ja">{titles.get(q.textId) ?? q.textId}</a>
-                <span>{q.score}/{q.total} · {new Date(q.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</span>
+                <a href={`#t-${q.textId}`} lang="ja" class="grow">{titles.get(q.textId) ?? q.textId}</a>
+                <span class="pill">{q.score}/{q.total}</span>
+                <span class="muted small date">{shortDate(q.at)}</span>
               </li>
             ))}
           </ul>
         )}
       </section>
 
-      <section>
-        <h2>WaniKani <span class="muted small">instantané à chaque synchro</span></h2>
+      <section class="panel">
+        <h2>WaniKani</h2>
         {wkSnaps.length === 0 ? (
           <p class="muted">Synchronise WaniKani dans les réglages pour suivre ta progression.</p>
         ) : (
-          <table class="stat-table">
-            <thead><tr><th>Date</th><th>Niveau</th><th>Kanji Guru +</th></tr></thead>
-            <tbody>
-              {wkSnaps.map(s => (
-                <tr key={s.at}>
-                  <td>{new Date(s.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</td>
-                  <td>{s.level}</td>
-                  <td>{s.guru}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <ul class="rows">
+            {wkSnaps.map(s => (
+              <li key={s.at}>
+                <span class="grow">Niveau {s.level}</span>
+                <span class="pill">{s.guru} kanji Guru+</span>
+                <span class="muted small date">{shortDate(s.at)}</span>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
     </div>
