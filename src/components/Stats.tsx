@@ -51,6 +51,44 @@ function DayBars({ days, value, fmt, unit }: {
   );
 }
 
+/** Une case par kanji, teinte selon le nombre de lectures ; toucher une case affiche le détail */
+function KanjiHeatmap({ entries, known }: { entries: DictEntry[]; known: Set<string> }) {
+  const [sel, setSel] = useState<string | null>(null);
+  const max = Math.max(1, ...entries.map(e => e.count));
+  const picked = entries.find(e => e.key === sel) ?? null;
+  return (
+    <div class="kanji-heat">
+      <div class="heat-grid">
+        {entries.map(e => {
+          const level = Math.max(1, Math.ceil((e.count / max) * 5)); // 1 à 5
+          return (
+            <button key={e.key} type="button" lang="ja"
+              class={`heat-cell l${level} ${known.has(e.label) ? 'known' : ''} ${sel === e.key ? 'sel' : ''}`}
+              aria-label={`${e.label}, lu ${e.count} fois dans ${e.texts} texte(s)`}
+              title={`${e.label} · ×${e.count} · ${e.texts} texte(s)`}
+              onClick={() => setSel(sel === e.key ? null : e.key)}>
+              {e.label}
+            </button>
+          );
+        })}
+      </div>
+      <div class="heat-legend muted small">
+        <span>moins</span>
+        {[1, 2, 3, 4, 5].map(l => <i key={l} class={`heat-cell l${l} mini`} />)}
+        <span>plus · ◆ connu WaniKani</span>
+      </div>
+      {picked ? (
+        <p class="heat-detail" lang="ja">
+          <b>{picked.label}</b> lu <b>×{picked.count}</b> dans {picked.texts} texte(s)
+          {known.has(picked.label) ? ' · connu (WaniKani)' : ''}
+        </p>
+      ) : (
+        <p class="muted small">Touche une case pour le détail.</p>
+      )}
+    </div>
+  );
+}
+
 export function Stats() {
   const [lib, setLib] = useState<LibraryEntry[] | null>(null);
   const [error, setError] = useState('');
@@ -262,19 +300,7 @@ export function Stats() {
         {dictList.length === 0 ? (
           <p class="muted">Rien encore : coche un paragraphe « lu » dans un texte.</p>
         ) : dictTab === 'kanji' ? (
-          <table class="kanji-table">
-            <thead><tr><th>Kanji</th><th>Lu</th><th>Textes</th><th>WK</th></tr></thead>
-            <tbody>
-              {shown.map(e => (
-                <tr key={e.key} class={known.has(e.label) ? 'known' : ''}>
-                  <td lang="ja" class="k">{e.label}</td>
-                  <td class="n">×{e.count}</td>
-                  <td class="n">{e.texts}</td>
-                  <td class="mark">{known.has(e.label) ? '✓' : '·'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <KanjiHeatmap entries={shown} known={known} />
         ) : (
           <ul class="rows dict">
             {shown.map(e => (

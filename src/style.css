@@ -434,3 +434,18 @@ a.grow:hover { color: var(--accent); }
 .kanji-table td.n { color: var(--accent); font-weight: 600; }
 .kanji-table td.mark { color: var(--muted); }
 .kanji-table tr.known td.mark { color: var(--grammar); font-weight: 700; }
+.kanji-heat { margin-top: 4px; }
+.heat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 4px; }
+.heat-cell { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font-family: var(--ja-font); font-size: 1rem; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; position: relative; }
+.heat-cell.l1 { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); }
+.heat-cell.l2 { background: color-mix(in srgb, var(--accent) 36%, var(--bg)); }
+.heat-cell.l3 { background: color-mix(in srgb, var(--accent) 55%, var(--bg)); color: #fff; }
+.heat-cell.l4 { background: color-mix(in srgb, var(--accent) 75%, var(--bg)); color: #fff; }
+.heat-cell.l5 { background: var(--accent); color: #fff; }
+.heat-cell.known::after { content: "◆"; position: absolute; top: 1px; right: 3px; font-size: .5rem; color: var(--grammar); }
+.heat-cell.l4.known::after, .heat-cell.l5.known::after, .heat-cell.l3.known::after { color: #fff; }
+.heat-cell.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+.heat-cell.mini { width: 14px; height: 14px; aspect-ratio: auto; cursor: default; border-radius: 3px; }
+.heat-legend { display: flex; align-items: center; gap: 4px; margin: 10px 0 6px; flex-wrap: wrap; }
+.heat-legend span:last-child { margin-left: 4px; }
+.heat-detail { margin: 10px 0 0; padding: 8px 10px; background: var(--bg); border-radius: 10px; font-size: .95rem; }
