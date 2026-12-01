@@ -1,17 +1,21 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { LibraryEntry } from '../lib/types';
 import { loadLibrary } from '../lib/text';
-import { useReadTexts } from '../lib/store';
+import { useReadTexts, useSettings } from '../lib/store';
 
 export function Library() {
   const [list, setList] = useState<LibraryEntry[] | null>(null);
   const [error, setError] = useState('');
   const [readTexts] = useReadTexts();
+  const [settings, setSettings] = useSettings();
+  const isDark = settings.theme === 'dark' || (settings.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
   useEffect(() => { loadLibrary().then(setList, e => setError(String(e.message ?? e))); }, []);
 
   return (
     <div class="page">
       <header class="app-head">
+        <button class="icon-btn theme-btn" aria-label={isDark ? 'Thème clair' : 'Thème sombre'}
+          onClick={() => setSettings({ ...settings, theme: isDark ? 'light' : 'dark' })}>{isDark ? '☀' : '☾'}</button>
         <h1><span lang="ja">読む</span> Lecteur japonais</h1>
         <p class="muted">Touche un mot souligné pour sa fiche, un passage surligné pour la grammaire.</p>
       </header>

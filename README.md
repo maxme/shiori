@@ -20,6 +20,7 @@ npm run build      # textes → validation → TypeScript → dist/
 - **Mes mots** → export `.txt` (tabulations) importable dans Anki, avec la phrase d'origine.
 - **WaniKani (option)** : token API en lecture seule → masque les furigana des kanji que tu as
   passés en Guru (ou jusqu'à un niveau choisi). Le token reste dans le navigateur.
+- **Thème** clair, sombre ou automatique (suit le système), bouton ☾ rapide dans la bibliothèque.
 - Réglages et progression sauvegardés dans le navigateur (localStorage).
 
 ## Organisation

@@ -35,14 +35,16 @@ export function useStored<T>(key: string, fallback: T): [T, (v: T) => void] {
 
 // ===== Réglages =====
 export type FuriganaMode = 'all' | 'vocab' | 'unknown' | 'none';
+export type Theme = 'auto' | 'light' | 'dark';
 
 export interface Settings {
   furigana: FuriganaMode;
   translations: 'hidden' | 'shown';
   ttsRate: number;
   fontSize: number;
+  theme: Theme;
 }
-export const DEFAULT_SETTINGS: Settings = { furigana: 'all', translations: 'hidden', ttsRate: 0.85, fontSize: 1.35 };
+export const DEFAULT_SETTINGS: Settings = { furigana: 'all', translations: 'hidden', ttsRate: 0.85, fontSize: 1.35, theme: 'auto' };
 export const useSettings = () => useStored<Settings>('settings', DEFAULT_SETTINGS);
 
 // ===== Mes mots =====

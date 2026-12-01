@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { useSettings, DEFAULT_SETTINGS, type FuriganaMode } from '../lib/store';
+import { useSettings, DEFAULT_SETTINGS, type FuriganaMode, type Theme } from '../lib/store';
 import { useWanikani, syncWanikani, knownKanji, EMPTY_WK } from '../lib/wanikani';
 import { speak, ttsAvailable } from '../lib/tts';
 
@@ -27,6 +27,15 @@ export function Settings() {
 
       <section class="panel">
         <h2>Lecture</h2>
+        <div class="field">
+          <span>Thème</span>
+          <div class="seg" role="radiogroup" aria-label="Thème">
+            {([['auto', 'Auto'], ['light', '☀ Clair'], ['dark', '☾ Sombre']] as [Theme, string][]).map(([v, l]) => (
+              <button key={v} role="radio" aria-checked={(s.theme ?? 'auto') === v} class={(s.theme ?? 'auto') === v ? 'on' : ''}
+                onClick={() => setS({ ...s, theme: v })}>{l}</button>
+            ))}
+          </div>
+        </div>
         <label class="field">
           <span>Furigana par défaut</span>
           <select value={s.furigana} onChange={e => setS({ ...s, furigana: (e.target as HTMLSelectElement).value as FuriganaMode })}>

@@ -4,7 +4,7 @@ import { Library } from './components/Library';
 import { Reader } from './components/Reader';
 import { Words } from './components/Words';
 import { Settings } from './components/Settings';
-import { useSavedWords } from './lib/store';
+import { useSavedWords, useSettings } from './lib/store';
 import './style.css';
 
 const useHash = () => {
@@ -20,6 +20,14 @@ const useHash = () => {
 function App() {
   const hash = useHash();
   const [words] = useSavedWords();
+  const [settings] = useSettings();
+  useEffect(() => {
+    const root = document.documentElement;
+    if (settings.theme === 'auto') { if (root.dataset.themeSet) { delete root.dataset.theme; delete root.dataset.themeSet; } }
+    else { root.dataset.theme = settings.theme; root.dataset.themeSet = '1'; }
+    const dark = settings.theme === 'dark' || (settings.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.querySelector('meta[name=theme-color]:not([media])')?.setAttribute('content', dark ? '#141517' : '#f7f3ea');
+  }, [settings.theme]);
   const text = hash.match(/^#t-([\w-]+)/);
   const page = text ? <Reader id={text[1]} />
     : hash === '#mots' ? <Words />
