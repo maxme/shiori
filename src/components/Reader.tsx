@@ -30,6 +30,7 @@ export function Reader({ id }: { id: string }) {
   const [positions, setPositions] = usePositions();
   const [resumed, setResumed] = useState<number | null>(null);
   const tracking = useRef(false);
+  const bar = useScrollBar();
 
   useEffect(() => { loadText(id).then(setText, e => setError(String(e.message ?? e))); return stopSpeaking; }, [id]);
 
@@ -95,34 +96,35 @@ export function Reader({ id }: { id: string }) {
 
   return (
     <div class={`page reader ${mode === 'hover' || mode === 'vocab-hover' ? 'fg-hover' : ''}`} style={{ '--ja-size': `${settings.fontSize}rem` }}>
+      <div class={`reader-bar ${bar.hidden ? 'hide' : ''} ${bar.titled ? 'titled' : ''}`}>
+        <a href="#" class="back" aria-label="Retour à la bibliothèque" title="Bibliothèque">←</a>
+        <span class="bar-title" lang="ja">{text.title.ja}</span>
+        <label class="bar-select" title="Furigana">
+          <span lang="ja">ふりがな</span>
+          <select value={settings.furigana} aria-label="Furigana" onChange={e => {
+            const v = (e.target as HTMLSelectElement).value as FuriganaMode;
+            if (v === 'unknown' && !wk.syncedAt) { location.hash = '#reglages'; return; }
+            setSettings({ ...settings, furigana: v });
+          }}>
+            {MODES.map(m => <option key={m.id} value={m.id}>{m.label}{m.id === 'unknown' && !wk.syncedAt ? ' (à configurer)' : ''}</option>)}
+          </select>
+        </label>
+        <button class={`bar-btn ${revealAll ? 'on' : ''}`} aria-pressed={revealAll} onClick={() => setRevealAll(!revealAll)}
+          title={revealAll ? 'Masquer les traductions' : 'Afficher toutes les traductions'}>FR</button>
+        <span class="bar-group" role="group" aria-label="Taille du texte">
+          <button class="bar-btn" aria-label="Texte plus petit" title="Texte plus petit" disabled={settings.fontSize <= 1}
+            onClick={() => setSettings({ ...settings, fontSize: Math.max(1, +(settings.fontSize - 0.1).toFixed(2)) })}>A−</button>
+          <button class="bar-btn" aria-label="Texte plus grand" title="Texte plus grand" disabled={settings.fontSize >= 2}
+            onClick={() => setSettings({ ...settings, fontSize: Math.min(2, +(settings.fontSize + 0.1).toFixed(2)) })}>A+</button>
+        </span>
+      </div>
+
       <header class="reader-head">
-        <a href="#" class="back" aria-label="Retour">←</a>
-        <div>
-          <h1 lang="ja">{text.title.ja}</h1>
-          <p class="subtitle"><span class="badge">{text.level}</span>
-            <Reveal fr={text.title.fr} force={revealAll} inline /></p>
-        </div>
+        <h1 lang="ja">{text.title.ja}</h1>
+        <p class="subtitle"><span class="badge">{text.level}</span>
+          <Reveal fr={text.title.fr} force={revealAll} inline /></p>
       </header>
 
-      <div class="toolbar">
-        <div class="chips" role="radiogroup" aria-label="Furigana">
-          <span class="chips-label">ふりがな</span>
-          {MODES.map(m => (
-            <button
-              key={m.id}
-              class={`chip ${settings.furigana === m.id ? 'on' : ''}`}
-              onClick={() => {
-                if (m.id === 'unknown' && !wk.syncedAt) { location.hash = '#reglages'; return; }
-                setSettings({ ...settings, furigana: m.id });
-              }}
-              title={m.id === 'unknown' && !wk.syncedAt ? 'Synchronise WaniKani dans les réglages' : undefined}
-            >{m.label}</button>
-          ))}
-        </div>
-        <button class="chip" onClick={() => setRevealAll(!revealAll)}>
-          {revealAll ? 'Masquer les traductions' : 'Tout traduire'}
-        </button>
-      </div>
       {settings.furigana === 'unknown' && !wk.syncedAt && (
         <p class="hint">Mode WaniKani : synchronise ton compte dans <a href="#reglages">Réglages</a>.</p>
       )}
@@ -210,7 +212,7 @@ export function Reader({ id }: { id: string }) {
 }
 
 /** Hauteur cachée en haut de l'écran par la barre d'outils collante */
-const topOffset = () => (document.querySelector('.reader .toolbar')?.getBoundingClientRect().height ?? 0) + 8;
+const topOffset = () => Math.max(0, document.querySelector('.reader-bar')?.getBoundingClientRect().bottom ?? 0) + 8;
 
 function scrollToPara(p: number, behavior: ScrollBehavior = 'smooth') {
   const el = document.querySelector<HTMLElement>(`.para[data-p="${p}"]`);
@@ -265,4 +267,24 @@ function Reveal({ fr, force, inline }: { fr: string; force: boolean; inline?: bo
       {shown && <span class="h-fr">{fr}</span>}
     </span>
   );
+}
+
+/** Barre qui se cache quand on descend (lecture) et revient dès qu'on remonte */
+function useScrollBar() {
+  const [hidden, setHidden] = useState(false);
+  const [titled, setTitled] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const nearBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
+      if (y < 60 || nearBottom || y < last - 6) setHidden(false);
+      else if (y > last + 6) setHidden(true);
+      setTitled(y > 90);
+      last = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  return { hidden, titled };
 }

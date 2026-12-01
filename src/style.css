@@ -47,7 +47,7 @@ main { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 /* ---------- En-têtes ---------- */
 .app-head h1 { font-size: 1.5rem; margin: 8px 0 4px; }
 .app-head h1 [lang="ja"] { color: var(--accent); margin-right: 6px; }
-.reader-head { display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 12px; }
+.reader-head { margin: 14px 0 4px; }
 .reader-head h1 { font-size: 1.35rem; margin: 0; line-height: 1.3; }
 .subtitle { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
 .back { font-size: 1.4rem; text-decoration: none; padding: 0 6px; line-height: 1.3; }
@@ -280,3 +280,66 @@ details summary { cursor: pointer; padding: 6px 0; color: var(--muted); }
 .progress { height: 4px; border-radius: 2px; background: var(--line); margin-top: 8px; overflow: hidden; }
 .progress > i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
 .status-tag { color: var(--accent); }
+
+/* ---------- Barre du lecteur ---------- */
+.reader-bar {
+  position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 6px;
+  margin: -16px -16px 0; padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line); transition: transform .25s ease;
+}
+.reader-bar.hide { transform: translateY(-100%); }
+.reader-bar .back { padding: 0 4px; font-size: 1.3rem; }
+.bar-title {
+  flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: .95rem; color: var(--muted); opacity: 0; transition: opacity .2s;
+}
+.reader-bar.titled .bar-title { opacity: 1; }
+.bar-select {
+  position: relative; display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 4px 0 10px;
+  border: 1px solid var(--line); border-radius: 99px; background: var(--paper); font-size: .78rem; color: var(--muted);
+}
+.bar-select select {
+  border: 0; background: transparent; color: var(--ink); font: 600 .82rem var(--ui-font); padding: 0 4px; height: 32px; cursor: pointer;
+  max-width: 120px;
+}
+.bar-select select:focus-visible { outline: 2px solid var(--accent); border-radius: 6px; }
+.bar-group { display: inline-flex; }
+.bar-btn {
+  min-width: 36px; height: 34px; padding: 0 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  font: 600 .78rem var(--ui-font); border-radius: 99px; cursor: pointer;
+}
+.bar-group .bar-btn:first-child { border-radius: 99px 0 0 99px; border-right-width: 0; }
+.bar-group .bar-btn:last-child { border-radius: 0 99px 99px 0; }
+.bar-btn.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.bar-btn:disabled { opacity: .4; cursor: default; }
+
+/* En lecture sur mobile : pas de barre d'onglets, tout l'écran pour le texte */
+@media (max-width: 899px) {
+  .in-reader .tabbar { display: none; }
+  .in-reader main { padding-bottom: env(safe-area-inset-bottom); }
+  .bar-select > span { display: none; }
+}
+
+/* ---------- Desktop : navigation en haut ---------- */
+.tabbar .brand { display: none; }
+@media (min-width: 900px) {
+  main { padding: 56px 0 24px; }
+  .tabbar {
+    top: 0; bottom: auto; height: 56px; padding: 0 max(24px, calc(50% - 470px)); gap: 4px;
+    justify-content: flex-start; align-items: center; border-top: 0; border-bottom: 1px solid var(--line);
+  }
+  .tabbar a {
+    flex: 0 0 auto; flex-direction: row; gap: 6px; font-size: .92rem; padding: 8px 14px; border-radius: 10px;
+  }
+  .tabbar a span { font-size: 1rem; }
+  .tabbar a:hover { background: var(--bg); color: var(--ink); }
+  .tabbar a.on { background: var(--accent-soft); }
+  .tabbar .brand { display: flex; margin-right: auto; font-weight: 700; color: var(--ink); font-size: 1.05rem; padding-left: 0; }
+  .tabbar .brand:hover { background: transparent; }
+  .tabbar .brand span { color: var(--accent); font-size: 1.15rem; }
+  .count { position: static; margin-left: 2px; }
+  .reader-bar { top: 56px; margin: -16px 0 0; padding: 10px 0; border-radius: 0; }
+  .reader-bar.hide { transform: none; }
+  .theme-btn { top: 10px; }
+}

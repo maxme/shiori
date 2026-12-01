@@ -43,14 +43,15 @@ function App() {
     : <Library />;
   const tab = text || !['#mots', '#reglages'].includes(hash) ? 'lib' : hash === '#mots' ? 'words' : 'settings';
   return (
-    <>
+    <div class={`app ${text ? 'in-reader' : ''}`}>
       <main>{page}</main>
       <nav class="tabbar">
+        <a href="#" class="brand"><span lang="ja">読む</span> Shiori</a>
         <a href="#" class={tab === 'lib' ? 'on' : ''}><span>📚</span>Textes</a>
         <a href="#mots" class={tab === 'words' ? 'on' : ''}><span>★</span>Mes mots{words.length > 0 && <b class="count">{words.length}</b>}</a>
         <a href="#reglages" class={tab === 'settings' ? 'on' : ''}><span>⚙</span>Réglages</a>
       </nav>
-    </>
+    </div>
   );
 }
 
