@@ -277,6 +277,13 @@ function Paragraph({ index, p, mode, known, sel, onSelect, forceReveal, speaking
       <p lang="ja" class="ja">
         <JaText segs={p.ja} mode={mode} known={known} onSelect={onSelect} active={sel} loc={`p${index}`} />
       </p>
+      {p.images?.map((im, k) => (
+        <figure class="illus" key={k}>
+          <img src={im.src} alt={im.alt} loading="lazy" referrerPolicy="no-referrer"
+            onError={e => { (e.currentTarget as HTMLElement).style.display = 'none'; }} />
+          {im.fr && shown && <figcaption class="small muted">{im.fr}</figcaption>}
+        </figure>
+      ))}
       <div class="para-actions">
         {onSpeak && (
           <button class={`tr-btn ${speaking ? 'on' : ''}`} onClick={onSpeak}

@@ -1,10 +1,12 @@
 Tu vas préparer un texte japonais déjà écrit pour la lecture, pour un francophone qui apprend le japonais (niveau visé : JLPT {{NIVEAU}}). Le texte sera importé dans un lecteur qui affiche les furigana, rend les mots et la grammaire cliquables, fait apparaître la traduction française de chaque paragraphe et propose des questions de compréhension.
 
-Le texte d'origine (à conserver tel quel, il est entre les lignes `<<<` et `>>>`) :
+Source du texte (le texte japonais d'origine doit rester tel quel, entre les lignes `<<<` et `>>>`) :
 
 <<<
-{{TEXTE}}
+{{SOURCE}}
 >>>
+
+{{ILLUSTRATIONS}}
 
 Mots à mettre en avant si possible : {{MOTS}}
 Points de grammaire à repérer : {{GRAMMAIRE}}
@@ -27,6 +29,7 @@ Réponds UNIQUEMENT avec un objet JSON valide, dans un seul bloc ```json, sans t
   "title": { "ja": "…", "fr": "…" },      // titre japonais court (sans balisage) et sa traduction
   "level": "{{NIVEAU}}",
   "description": "Une phrase en français qui résume le texte.",
+  "source": { "label": "…", "url": "…" },  // optionnel : site ou article d'origine
   "vocab": {
     "<id>": { "word": "…", "reading": "…", "fr": "…", "jlpt": "N3" }
   },
@@ -40,7 +43,7 @@ Réponds UNIQUEMENT avec un objet JSON valide, dans un seul bloc ```json, sans t
   "sections": [
     {
       "heading": { "ja": "titre de section balisé", "fr": "traduction" },
-      "paragraphs": [ { "ja": "paragraphe balisé", "fr": "traduction française" } ]
+      "paragraphs": [ { "ja": "paragraphe balisé", "fr": "traduction française", "images": [ { "src": "https://…", "alt": "description", "fr": "légende" } ] } ]  // "images" optionnel
     }
   ],
   "questions": [

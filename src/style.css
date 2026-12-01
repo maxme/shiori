@@ -100,6 +100,9 @@ ruby.peekable:active { background: var(--accent-soft); }
 
 .para-actions { display: flex; gap: 6px; margin-top: 6px; }
 .para-actions .chip { font-size: .78rem; padding: 4px 10px; min-height: 30px; }
+.illus { margin: 10px 0 4px; text-align: center; }
+.illus img { max-width: 100%; height: auto; border-radius: 6px; }
+.illus figcaption { margin-top: 4px; }
 .fr { margin: 8px 0 2px; padding-top: 8px; border-top: 1px dashed var(--line); color: var(--ink); opacity: .85; font-size: .95rem; animation: fade .2s; }
 @keyframes fade { from { opacity: 0; transform: translateY(-3px); } }
 

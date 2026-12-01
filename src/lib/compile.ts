@@ -3,11 +3,11 @@
  * Partagé entre les scripts de build (Node) et l'import dans l'app (navigateur).
  */
 import { parseMarkup, KANJI } from './markup.ts';
-import type { Text, Piece, Segment, LibraryEntry, Question } from './types.ts';
+import type { Text, Piece, Segment, LibraryEntry, Question, Illustration } from './types.ts';
 
 /** Un texte tel qu'écrit dans content/*.json ou produit par un LLM */
 export interface SourceText extends Omit<Text, 'sections' | 'questions'> {
-  sections: { heading: { ja: string; fr: string }; paragraphs: { ja: string; fr: string }[] }[];
+  sections: { heading: { ja: string; fr: string }; paragraphs: { ja: string; fr: string; images?: Illustration[] }[] }[];
   questions?: { q: string; choices: string[]; answer: number; fr?: string }[];
 }
 
@@ -30,7 +30,10 @@ export function compileText(src: SourceText, report?: Report): Text {
     ...src,
     sections: src.sections.map((sec, i) => ({
       heading: { ja: parse(sec.heading.ja, `section ${i + 1} (titre)`), fr: sec.heading.fr },
-      paragraphs: sec.paragraphs.map((p, j) => ({ ja: parse(p.ja, `section ${i + 1} §${j + 1}`), fr: p.fr })),
+      paragraphs: sec.paragraphs.map((p, j) => ({
+        ja: parse(p.ja, `section ${i + 1} §${j + 1}`), fr: p.fr,
+        ...(p.images?.length ? { images: p.images } : {}),
+      })),
     })),
     questions: src.questions?.map((q, i): Question => ({
       q: parse(q.q, `question ${i + 1}`),
@@ -67,6 +70,12 @@ export function checkSourceShape(t: unknown): string[] {
     if (!Array.isArray(s?.paragraphs) || !s.paragraphs.length) errs.push(`section ${i + 1} : « paragraphs » doit être une liste non vide`);
     else s.paragraphs.forEach((p: any, j: number) => {
       if (typeof p?.ja !== 'string' || typeof p?.fr !== 'string') errs.push(`section ${i + 1} §${j + 1} : il faut "ja" et "fr" (chaînes)`);
+      if (p?.images !== undefined) {
+        if (!Array.isArray(p.images)) errs.push(`section ${i + 1} §${j + 1} : "images" doit être une liste`);
+        else p.images.forEach((im: any, k: number) => {
+          if (typeof im?.src !== 'string' || typeof im?.alt !== 'string') errs.push(`section ${i + 1} §${j + 1}, image ${k + 1} : il faut "src" et "alt" (chaînes)`);
+        });
+      }
     });
   });
   if (o.questions !== undefined) {
@@ -112,6 +121,9 @@ export function validateText(t: Text, report: Report = { errors: [], warnings: [
     sec.paragraphs.forEach((p, j) => {
       checkSegs(p.ja, `section ${i + 1} §${j + 1}`);
       if (!p.fr?.trim()) err(`traduction manquante section ${i + 1} §${j + 1}`);
+      p.images?.forEach((im, k) => {
+        if (!/^https:\/\/\S+$/.test(im.src)) err(`image ${k + 1} de la section ${i + 1} §${j + 1} : "src" doit être une URL https complète`);
+      });
     });
   });
   t.questions?.forEach((q, i) => {

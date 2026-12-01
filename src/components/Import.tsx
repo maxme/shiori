@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { analyze, buildPrompt, buildPromptExisting, correctionPrompt, EXAMPLE_TEXT, LENGTHS, removeImported, restoreBackup, saveImported, backupJson, useImported, type Analysis } from '../lib/import';
+import { analyze, buildPrompt, buildPromptExisting, buildPromptUrl, correctionPrompt, EXAMPLE_TEXT, LENGTHS, removeImported, restoreBackup, saveImported, backupJson, useImported, type Analysis } from '../lib/import';
 import { loadBuiltinLibrary } from '../lib/text';
 import { download } from '../lib/download';
 import { useStored } from '../lib/store';
@@ -19,12 +19,16 @@ export function Import() {
   const [imported] = useImported();
   const [msg, setMsg] = useState({ prompt: '', fix: '', save: '', backup: '', example: '' });
   const [confirmDel, setConfirmDel] = useState('');
-  const [mode, setMode] = useState<'generate' | 'existing'>('generate');
+  const [mode, setMode] = useState<'generate' | 'existing' | 'url'>('generate');
   const [existing, setExisting] = useState('');
+  const [pageUrl, setPageUrl] = useState('');
   const flash = (k: keyof typeof msg) => (m: string) => setMsg(x => ({ ...x, [k]: m }));
+  const needsInput = (mode === 'existing' && !existing.trim()) || (mode === 'url' && !pageUrl.trim());
   const currentPrompt = mode === 'existing'
     ? buildPromptExisting({ level: opts.level, text: existing, words: opts.words, grammar: opts.grammar })
-    : buildPrompt(opts);
+    : mode === 'url'
+      ? buildPromptUrl({ level: opts.level, url: pageUrl, words: opts.words, grammar: opts.grammar })
+      : buildPrompt(opts);
 
   useEffect(() => { loadBuiltinLibrary().then(l => setBuiltinIds(l.map(t => t.id)), () => {}); }, []);
 
@@ -75,11 +79,12 @@ export function Import() {
         <h2>1. Préparer le prompt</h2>
         <div class="seg" role="radiogroup" aria-label="Type de texte">
           <button role="radio" aria-checked={mode === 'generate'} class={mode === 'generate' ? 'on' : ''} onClick={() => setMode('generate')}>Générer un texte</button>
-          <button role="radio" aria-checked={mode === 'existing'} class={mode === 'existing' ? 'on' : ''} onClick={() => setMode('existing')}>Texte déjà écrit</button>
+          <button role="radio" aria-checked={mode === 'existing'} class={mode === 'existing' ? 'on' : ''} onClick={() => setMode('existing')}>Texte collé</button>
+          <button role="radio" aria-checked={mode === 'url'} class={mode === 'url' ? 'on' : ''} onClick={() => setMode('url')}>Depuis une URL</button>
         </div>
-        {mode === 'generate'
-          ? <p class="small muted">Complète les trous, copie le prompt, puis colle-le dans ton LLM (Claude, ChatGPT, Gemini…).</p>
-          : <p class="small muted">Colle un texte japonais déjà écrit (article, nouvelle…). Le LLM le découpe en sections et paragraphes, ajoute les titres, le vocabulaire difficile, la grammaire et les traductions, sans changer le texte.</p>}
+        {mode === 'generate' && <p class="small muted">Complète les trous, copie le prompt, puis colle-le dans ton LLM (Claude, ChatGPT, Gemini…).</p>}
+        {mode === 'existing' && <p class="small muted">Colle un texte japonais déjà écrit (article, nouvelle…). Le LLM le découpe en sections et paragraphes, ajoute les titres, le vocabulaire difficile, la grammaire et les traductions, sans changer le texte.</p>}
+        {mode === 'url' && <p class="small muted">Donne l'adresse d'une page japonaise. Le LLM lit l'article, le découpe comme ci-dessus et garde ses illustrations. Il faut un LLM capable d'ouvrir une page web (Claude, ChatGPT ou Gemini avec navigation).</p>}
         <div class="field">
           <span>Niveau</span>
           <div class="seg" role="radiogroup" aria-label="Niveau">
@@ -108,6 +113,13 @@ export function Import() {
               onInput={e => setExisting((e.target as HTMLTextAreaElement).value)} />
           </label>
         )}
+        {mode === 'url' && (
+          <label class="field">
+            <span>Adresse de la page</span>
+            <input type="url" value={pageUrl} placeholder="https://…" inputMode="url" autocomplete="off"
+              onInput={e => setPageUrl((e.target as HTMLInputElement).value)} />
+          </label>
+        )}
         <label class="field">
           <span>Mots à inclure <span class="muted small">(optionnel)</span></span>
           <input type="text" value={opts.words} placeholder="ex. 散歩, 公園, 朝"
@@ -119,7 +131,7 @@ export function Import() {
             onInput={e => setOpts({ ...opts, grammar: (e.target as HTMLInputElement).value })} />
         </label>
         <div class="actions">
-          <button class="btn primary" disabled={mode === 'existing' && !existing.trim()} onClick={() => copy(currentPrompt, flash('prompt'))}>Copier le prompt</button>
+          <button class="btn primary" disabled={needsInput} onClick={() => copy(currentPrompt, flash('prompt'))}>Copier le prompt</button>
           {msg.prompt && <span class="small status">{msg.prompt} — colle-le dans ton LLM</span>}
         </div>
         <details class="small">

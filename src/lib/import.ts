@@ -23,11 +23,35 @@ export const buildPrompt = ({ level, subject, length, words = '', grammar = '' }
 export interface ExistingPromptOptions { level: string; text: string; words?: string; grammar?: string }
 
 /** Prompt pour un texte japonais déjà écrit (collé par l'utilisateur) : le LLM le découpe et le balise, sans le réécrire */
+const ILLUSTRATIONS_RULE = `## Illustrations (à conserver)
+
+La source contient peut-être des images qui illustrent le texte. Si c'est le cas, garde-les :
+- ne retiens que les images de l'article (pas les icônes, logos, publicités, boutons ni photos de profil) ;
+- ajoute chaque image dans "images" du paragraphe ou du sous-paragraphe qu'elle accompagne (le plus proche, celui qui la précède ou la suit) ;
+- "src" : l'URL absolue de l'image, en https, exactement telle qu'elle figure dans la page. Ne la modifie pas, ne la télécharge pas, n'en invente aucune ;
+- "alt" : courte description de l'image ;
+- "fr" : courte légende en français ;
+- si la page n'a aucune image d'article, n'ajoute aucun champ "images".
+
+Ajoute aussi "source" au niveau racine, avec le nom du site ou de l'article et l'URL de la page.`;
+
+/** Prompt pour un texte collé : le LLM le découpe et le balise, sans le réécrire */
 export const buildPromptExisting = ({ level, text, words = '', grammar = '' }: ExistingPromptOptions) => existingTemplate
   .replaceAll('{{NIVEAU}}', level)
   .replaceAll('{{MOTS}}', words.trim() || 'au choix')
   .replaceAll('{{GRAMMAIRE}}', grammar.trim() || 'au choix, selon le niveau')
-  .replaceAll('{{TEXTE}}', () => text.trim()); // en dernier, et sans interprétation des « $ » du texte
+  .replaceAll('{{ILLUSTRATIONS}}', '')
+  .replaceAll('{{SOURCE}}', () => text.trim()); // en dernier, et sans interprétation des « $ » du texte
+
+/** Prompt pour une URL : le LLM ouvre la page, garde le texte et les illustrations */
+export const buildPromptUrl = ({ level, url, words = '', grammar = '' }: Omit<ExistingPromptOptions, 'text'> & { url: string }) => existingTemplate
+  .replaceAll('{{NIVEAU}}', level)
+  .replaceAll('{{MOTS}}', words.trim() || 'au choix')
+  .replaceAll('{{GRAMMAIRE}}', grammar.trim() || 'au choix, selon le niveau')
+  .replaceAll('{{ILLUSTRATIONS}}', ILLUSTRATIONS_RULE)
+  .replaceAll('{{SOURCE}}', () => `URL : ${url.trim()}
+Ouvre cette page et lis-en le texte japonais de l'article (sans le menu, la navigation, les publicités ni les commentaires).
+Si tu ne peux pas ouvrir cette page, ne l'invente pas : réponds seulement par une phrase en français qui dit que tu n'y as pas accès, sans JSON.`);
 
 /** Exemple de texte complet au format JSON, valide (sert d'aide à la rédaction, vérifié par l'app) */
 export const EXAMPLE_TEXT = `{
