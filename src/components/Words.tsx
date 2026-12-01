@@ -23,7 +23,7 @@ export function Words() {
       </header>
       {words.length > 0 && (
         <div class="actions">
-          <button class="btn primary" onClick={() => download(`jp-reader-anki-${new Date().toISOString().slice(0, 10)}.txt`, ankiTsv(sorted))}>
+          <button class="btn primary" onClick={() => download(`shiori-anki-${new Date().toISOString().slice(0, 10)}.txt`, ankiTsv(sorted))}>
             ⬇ Exporter pour Anki
           </button>
           <button class="btn" onClick={copy}>Copier</button>

@@ -55,12 +55,12 @@ Chaque paragraphe : `{ "ja": Segment[], "fr": "…" }` où un segment est
 Voir `schema/text.schema.json` et `src/lib/types.ts`.
 
 ### Demander un nouveau texte à Claude
-> Écris un texte niveau JLPT N4 sur <sujet> au format `content/*.json` du projet jp-reader :
+> Écris un texte niveau JLPT N4 sur <sujet> au format `content/*.json` du projet shiori :
 > furigana `漢字[よみ]` sur tous les kanji, vocabulaire hors N5/N4 en `{…#id}` avec fiches
 > (word, reading, fr), points de grammaire N4 en `{…@id}` avec explication et exemples,
 > traduction française par paragraphe.
 
 ## Déploiement (GitHub Pages)
-Pousse le projet dans un dépôt (ex. `jp-reader`), puis dans *Settings → Pages* choisis
+Pousse le projet dans un dépôt (ex. `shiori`), puis dans *Settings → Pages* choisis
 **Source : GitHub Actions**. Le workflow `.github/workflows/deploy.yml` construit et publie
-le site à chaque push sur `main` → `https://maxme.github.io/jp-reader/`.
+le site à chaque push sur `main` → `https://maxme.github.io/shiori/`.
