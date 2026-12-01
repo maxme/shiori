@@ -8,13 +8,61 @@ import type { LibraryEntry, Text } from './types';
 import { get, set, useStored } from './store';
 
 // ===== Prompt =====
-export interface PromptOptions { level: string; subject: string; length: string }
+export interface PromptOptions { level: string; subject: string; length: string; words?: string; grammar?: string }
 export const LENGTHS = ['court (environ 300 caractères japonais)', 'moyen (environ 600 caractères japonais)', 'long (environ 1200 caractères japonais)'];
 
-export const buildPrompt = ({ level, subject, length }: PromptOptions) => promptTemplate
+/** Prompt à trous : chaque trou vide prend une valeur « au choix » */
+export const buildPrompt = ({ level, subject, length, words = '', grammar = '' }: PromptOptions) => promptTemplate
   .replaceAll('{{NIVEAU}}', level)
   .replaceAll('{{SUJET}}', subject.trim() || 'au choix, un sujet de la vie quotidienne au Japon')
-  .replaceAll('{{LONGUEUR}}', length);
+  .replaceAll('{{LONGUEUR}}', length)
+  .replaceAll('{{MOTS}}', words.trim() || 'au choix')
+  .replaceAll('{{GRAMMAIRE}}', grammar.trim() || 'au choix, selon le niveau');
+
+/** Exemple de texte complet au format JSON, valide (sert d'aide à la rédaction, vérifié par l'app) */
+export const EXAMPLE_TEXT = `{
+  "id": "mon-premier-texte",
+  "title": { "ja": "朝の散歩", "fr": "La promenade du matin" },
+  "level": "N5",
+  "description": "Une courte promenade dans un parc, le matin.",
+  "vocab": {
+    "sanpo": { "word": "散歩", "reading": "さんぽ", "fr": "promenade", "jlpt": "N5" }
+  },
+  "grammar": {
+    "te-iru": {
+      "pattern": "〜ている", "level": "N5",
+      "fr": "Action en cours ou état qui dure : « est en train de » ou « est ».",
+      "examples": [
+        { "ja": "雨[あめ]が降[ふ]っています。", "fr": "Il pleut." },
+        { "ja": "本[ほん]を読[よ]んでいます。", "fr": "Il lit un livre." }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "heading": { "ja": "朝[あさ]", "fr": "Le matin" },
+      "paragraphs": [
+        { "ja": "朝[あさ]、公園[こうえん]で{散歩[さんぽ]#sanpo}をします。", "fr": "Le matin, je fais une promenade dans le parc." },
+        { "ja": "木[き]の下[した]で犬[いぬ]が{歩[ある]いている@te-iru}。", "fr": "Sous un arbre, un chien marche." }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "q": "朝[あさ]、何[なに]をしますか。",
+      "choices": [ "散歩[さんぽ]", "食事[しょくじ]", "勉強[べんきょう]" ],
+      "answer": 0,
+      "fr": "Que fait-on le matin ? La promenade : « 散歩をします »."
+    },
+    {
+      "q": "木[き]の下[した]に何[なに]がいますか。",
+      "choices": [ "猫[ねこ]", "犬[いぬ]", "鳥[とり]" ],
+      "answer": 1,
+      "fr": "Quel animal est sous l'arbre ? Un chien : « 犬が歩いている »."
+    }
+  ]
+}
+`;
 
 // ===== Lecture de la réponse =====
 export interface Analysis { text?: Text; report: Report }

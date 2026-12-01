@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { analyze, buildPrompt, correctionPrompt, LENGTHS, removeImported, restoreBackup, saveImported, backupJson, useImported, type Analysis } from '../lib/import';
+import { analyze, buildPrompt, correctionPrompt, EXAMPLE_TEXT, LENGTHS, removeImported, restoreBackup, saveImported, backupJson, useImported, type Analysis } from '../lib/import';
 import { loadBuiltinLibrary } from '../lib/text';
 import { download } from '../lib/download';
 import { useStored } from '../lib/store';
@@ -12,12 +12,12 @@ async function copy(s: string, done: (m: string) => void) {
 }
 
 export function Import() {
-  const [opts, setOpts] = useStored('import-prompt', { level: 'N4', subject: '', length: LENGTHS[1] });
+  const [opts, setOpts] = useStored('import-prompt', { level: 'N4', subject: '', length: LENGTHS[1], words: '', grammar: '' });
   const [raw, setRaw] = useState('');
   const [result, setResult] = useState<Analysis | null>(null);
   const [builtinIds, setBuiltinIds] = useState<string[]>([]);
   const [imported] = useImported();
-  const [msg, setMsg] = useState({ prompt: '', fix: '', save: '', backup: '' });
+  const [msg, setMsg] = useState({ prompt: '', fix: '', save: '', backup: '', example: '' });
   const [confirmDel, setConfirmDel] = useState('');
   const flash = (k: keyof typeof msg) => (m: string) => setMsg(x => ({ ...x, [k]: m }));
 
@@ -49,8 +49,26 @@ export function Import() {
         </div>
       </header>
 
+      <details class="panel help-panel">
+        <summary><b>Aide : écrire un texte au format JSON</b> <span class="muted small">pour un LLM ou à la main</span></summary>
+        <p class="small">Un texte est un objet JSON : un titre, un niveau, des mots (<code>vocab</code>), des points de grammaire (<code>grammar</code>), des paragraphes (<code>sections</code>) et des questions. Le plus simple : garde la structure de cet exemple et remplace le contenu.</p>
+        <ul class="small help-list">
+          <li>Chaque kanji des paragraphes a sa lecture entre crochets : <code>食[た]べる</code>. Les kana n'ont pas de lecture.</li>
+          <li><code>{"{…#id}"}</code> rend un mot cliquable (fiche dans <code>vocab</code>), <code>{"{…@id}"}</code> un point de grammaire (dans <code>grammar</code>).</li>
+          <li>Chaque fiche est utilisée au moins une fois, et chaque id cité existe.</li>
+          <li>JSON strict : guillemets doubles, pas de virgule finale, pas de commentaire.</li>
+        </ul>
+        <pre class="prompt-preview">{EXAMPLE_TEXT}</pre>
+        <div class="actions">
+          <button class="btn" onClick={() => copy(EXAMPLE_TEXT, flash('example'))}>Copier l'exemple</button>
+          {msg.example && <span class="small status">{msg.example}</span>}
+        </div>
+        <p class="small muted">Colle ton JSON dans la section 2 : l'app indique les erreurs précises à corriger.</p>
+      </details>
+
       <section class="panel">
-        <h2>1. Copier le prompt</h2>
+        <h2>1. Remplir le prompt à trous</h2>
+        <p class="small muted">Complète les trous, copie le prompt, puis colle-le dans ton LLM (Claude, ChatGPT, Gemini…).</p>
         <div class="field">
           <span>Niveau</span>
           <div class="seg" role="radiogroup" aria-label="Niveau">
@@ -70,6 +88,16 @@ export function Import() {
           <select value={opts.length} onChange={e => setOpts({ ...opts, length: (e.target as HTMLSelectElement).value })}>
             {LENGTHS.map(l => <option key={l} value={l}>{l[0].toUpperCase() + l.slice(1)}</option>)}
           </select>
+        </label>
+        <label class="field">
+          <span>Mots à inclure <span class="muted small">(optionnel)</span></span>
+          <input type="text" value={opts.words} placeholder="ex. 散歩, 公園, 朝"
+            onInput={e => setOpts({ ...opts, words: (e.target as HTMLInputElement).value })} />
+        </label>
+        <label class="field">
+          <span>Points de grammaire <span class="muted small">(optionnel)</span></span>
+          <input type="text" value={opts.grammar} placeholder="ex. 〜ている, 〜ても"
+            onInput={e => setOpts({ ...opts, grammar: (e.target as HTMLInputElement).value })} />
         </label>
         <div class="actions">
           <button class="btn primary" onClick={() => copy(buildPrompt(opts), flash('prompt'))}>Copier le prompt</button>

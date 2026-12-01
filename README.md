@@ -75,8 +75,10 @@ réponse et `fr` la traduction + explication.
 Voir `schema/text.schema.json` et `src/lib/types.ts`.
 
 ### Demander un nouveau texte à un LLM
+Dans l'app, « ＋ Importer » propose un **prompt à trous** (niveau, sujet, longueur, mots et points de grammaire
+à inclure) à copier dans n'importe quel LLM, et une **aide au format JSON** avec un exemple valide à copier.
 Le prompt complet est dans [`docs/prompt-llm.md`](docs/prompt-llm.md) (le même que celui copié par l'app ;
-remplace `{{NIVEAU}}`, `{{SUJET}}` et `{{LONGUEUR}}`). La réponse s'importe dans l'app, ou s'enregistre
+remplace `{{NIVEAU}}`, `{{SUJET}}`, `{{LONGUEUR}}`, `{{MOTS}}` et `{{GRAMMAIRE}}`). La réponse s'importe dans l'app, ou s'enregistre
 dans `content/` pour l'intégrer au site. Les mêmes règles de validation (`src/lib/compile.ts`) servent
 au build et à l'import.
 

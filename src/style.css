@@ -358,3 +358,10 @@ details summary { cursor: pointer; padding: 6px 0; color: var(--muted); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ok: #7cc79a; --ok-soft: #1d3326; } }
 .ok-btn.on { color: #fff; border-color: var(--ok); background: var(--ok); }
 .para.done { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
+
+/* ---------- Aide JSON (import) ---------- */
+.help-panel summary { color: var(--ink); padding: 10px 0; }
+.help-panel[open] summary { margin-bottom: 6px; }
+.help-list { padding-left: 18px; margin: 8px 0; }
+.help-list li { margin: 4px 0; }
+.help-panel code { font-size: .9em; }

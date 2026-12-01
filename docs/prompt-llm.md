@@ -2,6 +2,8 @@ Tu vas écrire un texte de lecture en japonais pour un francophone qui apprend l
 
 Sujet : {{SUJET}}
 Longueur : {{LONGUEUR}}
+Mots à inclure si possible : {{MOTS}}
+Points de grammaire à utiliser : {{GRAMMAIRE}}
 
 ## Ce que tu dois rendre
 
