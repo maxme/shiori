@@ -252,5 +252,47 @@
     }
    ]
   }
+ ],
+ "questions": [
+  {
+   "q": "金曜日[きんようび]、何[なに]で京都[きょうと]へ行[い]きましたか。",
+   "choices": [
+    "バスで",
+    "新幹線[しんかんせん]で",
+    "車[くるま]で"
+   ],
+   "answer": 1,
+   "fr": "Vendredi, comment est-il allé à Kyoto ? En shinkansen : « 新幹線で京都へ行きました »."
+  },
+  {
+   "q": "どうして朝[あさ]早[はや]く清水寺[きよみずでら]へ行[い]きましたか。",
+   "choices": [
+    "雨[あめ]が降[ふ]りそうだったから",
+    "観光客[かんこうきゃく]が多[おお]くなる前[まえ]に写真[しゃしん]を撮[と]りたかったから",
+    "旅館[りょかん]から近[ちか]かったから"
+   ],
+   "answer": 1,
+   "fr": "Pourquoi est-il allé tôt au Kiyomizu-dera ? Pour prendre des photos avant l'arrivée des touristes : « 観光客が多くなる前に、写真を撮りたかったからです »."
+  },
+  {
+   "q": "日曜日[にちようび]は何[なに]をしましたか。",
+   "choices": [
+    "博物館[はくぶつかん]に行[い]きました",
+    "温泉[おんせん]に入[はい]りました",
+    "山[やま]に登[のぼ]りました"
+   ],
+   "answer": 0,
+   "fr": "Qu'a-t-il fait dimanche ? Il est allé au musée, car il avait l'air de pleuvoir : « 雨が降りそうだったので、博物館に行きました »."
+  },
+  {
+   "q": "正[ただ]しいのはどれですか。",
+   "choices": [
+    "湯豆腐[ゆどうふ]の店[みせ]は去年[きょねん]できました",
+    "旅館[りょかん]は京都[きょうと]に着[つ]いてから探[さが]しました",
+    "来年[らいねん]もまた京都[きょうと]に来[こ]ようと思[おも]っています"
+   ],
+   "answer": 2,
+   "fr": "Laquelle est vraie ? Il veut revenir l'an prochain : « また来ようと思っています ». Le restaurant a plus de cent ans, et le ryokan était réservé à l'avance (予約しておきました)."
+  }
  ]
 }

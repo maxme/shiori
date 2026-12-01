@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useState, useCallback } from 'preact/hooks';
+import { useEffect, useMemo, useState, useCallback, useRef } from 'preact/hooks';
 import type { Text, Paragraph as P } from '../lib/types';
 import { loadText, plain } from '../lib/text';
-import { useSettings, useSavedWords, useReadTexts, type FuriganaMode, type SavedWord } from '../lib/store';
+import { useSettings, useSavedWords, useReadTexts, usePositions, get, set, type FuriganaMode, type SavedWord, type Position } from '../lib/store';
 import { useWanikani, knownKanji } from '../lib/wanikani';
 import { speak, stopSpeaking, ttsAvailable } from '../lib/tts';
 import { JaText, type Selection } from './JaText';
 import { Sheet } from './Sheet';
+import { Quiz } from './Quiz';
 
 const MODES: { id: FuriganaMode; label: string }[] = [
   { id: 'all', label: 'Tous' },
@@ -25,8 +26,43 @@ export function Reader({ id }: { id: string }) {
   const [sel, setSel] = useState<Selection | null>(null);
   const [revealAll, setRevealAll] = useState(settings.translations === 'shown');
   const [speaking, setSpeaking] = useState<string | null>(null);
+  const [positions, setPositions] = usePositions();
+  const [resumed, setResumed] = useState<number | null>(null);
+  const tracking = useRef(false);
 
   useEffect(() => { loadText(id).then(setText, e => setError(String(e.message ?? e))); return stopSpeaking; }, [id]);
+
+  // Reprise : revient au dernier paragraphe lu, puis mémorise la position pendant la lecture
+  useEffect(() => {
+    if (!text) return;
+    tracking.current = false;
+    setResumed(null);
+    const total = text.sections.reduce((n, s) => n + s.paragraphs.length, 0);
+    const saved = get<Record<string, Position>>('positions', {})[text.id];
+    let hideTimer = 0;
+    let frame = requestAnimationFrame(() => {
+      if (saved && saved.p > 0 && saved.p < total) {
+        scrollToPara(saved.p, 'instant');
+        setResumed(saved.p);
+        hideTimer = window.setTimeout(() => setResumed(null), 8000);
+      }
+      frame = requestAnimationFrame(() => { tracking.current = true; });
+    });
+    let timer = 0;
+    const onScroll = () => {
+      if (!tracking.current) return;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const p = currentPara();
+        const all = get<Record<string, Position>>('positions', {});
+        if (all[text.id]?.p === p) return;
+        if (p <= 0) { const { [text.id]: _, ...rest } = all; set('positions', rest); }
+        else set('positions', { ...all, [text.id]: { p, total, at: Date.now() } });
+      }, 300);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { cancelAnimationFrame(frame); clearTimeout(timer); clearTimeout(hideTimer); window.removeEventListener('scroll', onScroll); };
+  }, [text]);
   const known = useMemo(() => knownKanji(wk), [wk]);
   const close = useCallback(() => setSel(null), []);
 
@@ -40,6 +76,8 @@ export function Reader({ id }: { id: string }) {
     speak(s, settings.ttsRate, () => setSpeaking(k => (k === key ? null : k)));
   };
   const isRead = readTexts.includes(text.id);
+  const offsets: number[] = [];
+  const paraCount = text.sections.reduce((n, sec) => { offsets.push(n); return n + sec.paragraphs.length; }, 0);
 
   const vocab = sel?.kind === 'vocab' ? text.vocab[sel.id] : null;
   const grammar = sel?.kind === 'grammar' ? text.grammar[sel.id] : null;
@@ -88,6 +126,14 @@ export function Reader({ id }: { id: string }) {
         <p class="hint">Mode WaniKani : synchronise ton compte dans <a href="#reglages">Réglages</a>.</p>
       )}
 
+      {resumed !== null && (
+        <p class="resume-note" role="status">
+          <span>Repris au paragraphe {resumed + 1}/{paraCount}</span>
+          <button class="chip" onClick={() => { window.scrollTo({ top: 0 }); setResumed(null); }}>Revenir au début</button>
+          <button class="icon-btn" aria-label="Fermer" onClick={() => setResumed(null)}>✕</button>
+        </p>
+      )}
+
       {text.sections.map((sec, si) => (
         <section key={si}>
           <h2>
@@ -97,6 +143,7 @@ export function Reader({ id }: { id: string }) {
           {sec.paragraphs.map((p, pi) => (
             <Paragraph
               key={`${id}-${si}-${pi}`}
+              index={offsets[si] + pi}
               p={p} mode={mode} known={known} sel={sel} onSelect={setSel}
               forceReveal={revealAll}
               speaking={speaking === `${si}-${pi}`}
@@ -106,9 +153,16 @@ export function Reader({ id }: { id: string }) {
         </section>
       ))}
 
+      {text.questions?.length ? <Quiz textId={text.id} questions={text.questions} mode={mode} known={known} /> : null}
+
       <footer class="reader-foot">
-        <button class={`btn ${isRead ? '' : 'primary'}`} onClick={() =>
-          setReadTexts(isRead ? readTexts.filter(r => r !== text.id) : [...readTexts, text.id])}>
+        <button class={`btn ${isRead ? '' : 'primary'}`} onClick={() => {
+          if (isRead) { setReadTexts(readTexts.filter(r => r !== text.id)); return; }
+          setReadTexts([...readTexts, text.id]);
+          // texte terminé : la prochaine ouverture repart du début
+          const { [text.id]: _, ...rest } = positions;
+          setPositions(rest);
+        }}>
           {isRead ? '✓ Lu' : 'Marquer comme lu'}
         </button>
         {text.source && <p class="muted small">Source : <a href={text.source.url} target="_blank" rel="noopener">{text.source.label}</a></p>}
@@ -154,15 +208,35 @@ export function Reader({ id }: { id: string }) {
   );
 }
 
-function Paragraph({ p, mode, known, sel, onSelect, forceReveal, speaking, onSpeak }: {
-  p: P; mode: FuriganaMode; known: Set<string>; sel: Selection | null; onSelect: (s: Selection) => void;
+/** Hauteur cachée en haut de l'écran par la barre d'outils collante */
+const topOffset = () => (document.querySelector('.reader .toolbar')?.getBoundingClientRect().height ?? 0) + 8;
+
+function scrollToPara(p: number, behavior: ScrollBehavior = 'smooth') {
+  const el = document.querySelector<HTMLElement>(`.para[data-p="${p}"]`);
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - topOffset(), behavior });
+}
+
+/** Premier paragraphe visible sous la barre d'outils (0 tant qu'on est en haut du texte) */
+function currentPara(): number {
+  if (window.scrollY < 40) return 0;
+  const top = topOffset();
+  let last = 0;
+  for (const el of document.querySelectorAll<HTMLElement>('.para[data-p]')) {
+    last = Number(el.dataset.p);
+    if (el.getBoundingClientRect().bottom > top + 24) return last;
+  }
+  return last;
+}
+
+function Paragraph({ index, p, mode, known, sel, onSelect, forceReveal, speaking, onSpeak }: {
+  index: number; p: P; mode: FuriganaMode; known: Set<string>; sel: Selection | null; onSelect: (s: Selection) => void;
   forceReveal: boolean; speaking: boolean; onSpeak?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const shown = open || forceReveal;
   const label = shown ? 'Masquer la traduction' : 'Afficher la traduction';
   return (
-    <div class={`para ${speaking ? 'speaking' : ''}`}>
+    <div class={`para ${speaking ? 'speaking' : ''}`} data-p={index}>
       <p lang="ja" class="ja">
         <JaText segs={p.ja} mode={mode} known={known} sentence={plain(p.ja)} onSelect={onSelect} active={sel} />
       </p>

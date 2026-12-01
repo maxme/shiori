@@ -32,6 +32,14 @@ export interface GrammarEntry {
   examples?: GrammarExample[];
 }
 
+/** Question de compréhension (QCM), en japonais avec furigana */
+export interface Question {
+  q: Segment[];
+  choices: Segment[][];
+  answer: number;       // index de la bonne réponse dans choices
+  fr?: string;          // traduction de la question et explication de la réponse
+}
+
 export interface Text {
   id: string;
   title: { ja: string; fr: string };
@@ -41,6 +49,7 @@ export interface Text {
   vocab: Record<string, VocabEntry>;
   grammar: Record<string, GrammarEntry>;
   sections: Section[];
+  questions?: Question[];
   importedAt?: number;  // présent pour un texte importé dans le navigateur
 }
 
@@ -51,6 +60,7 @@ export interface LibraryEntry {
   description?: string;
   vocabCount: number;
   paragraphCount: number;
+  questionCount?: number;
   imported?: boolean;
 }
 

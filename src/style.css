@@ -243,3 +243,40 @@ details summary { cursor: pointer; padding: 6px 0; color: var(--muted); }
 .font-sample { font-size: 1.3rem; line-height: 1.5; }
 .font-name { font: .8rem var(--ui-font); }
 .font-name b { font-weight: 600; }
+
+/* ---------- Questions de compréhension ---------- */
+.quiz { margin-top: 28px; }
+.quiz-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 12px; counter-reset: q; }
+.quiz-q { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; counter-increment: q; }
+.quiz-question { line-height: 2.1; }
+.quiz-question::before { content: counter(q) ". "; font: 600 .9rem var(--ui-font); color: var(--muted); }
+.quiz-choices { display: grid; gap: 6px; margin-top: 8px; }
+.quiz-choice {
+  display: flex; align-items: baseline; gap: 8px; text-align: left; cursor: pointer; min-height: 44px;
+  font-family: var(--ja-font); font-size: calc(var(--ja-size) * .85); line-height: 2;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 12px; padding: 4px 12px;
+}
+.quiz-choice:disabled { cursor: default; }
+.quiz-choice.right { border-color: #3c8a5a; background: color-mix(in srgb, #3c8a5a 14%, var(--paper)); }
+.quiz-choice.wrong { border-color: var(--accent); background: var(--accent-soft); }
+.quiz-choice.dim { opacity: .55; }
+.quiz-mark { font: 700 1rem var(--ui-font); width: 1em; flex: none; }
+.quiz-text { flex: 1; min-width: 0; }
+.quiz-choice.right .quiz-mark { color: #3c8a5a; }
+.quiz-choice.wrong .quiz-mark { color: var(--accent); }
+.quiz-feedback { margin: 10px 0 2px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: .93rem; animation: fade .2s; }
+.quiz-feedback.ok b { color: #3c8a5a; }
+.quiz-feedback.ko b { color: var(--accent); }
+.quiz-score { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 10px 14px; border-radius: var(--radius); background: var(--accent-soft); }
+
+/* ---------- Reprise de lecture ---------- */
+.resume-note {
+  position: fixed; z-index: 9; left: 16px; right: 16px; bottom: calc(76px + env(safe-area-inset-bottom));
+  max-width: 688px; margin: 0 auto !important; box-shadow: 0 4px 18px rgb(0 0 0 / .12); animation: fade .2s;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 0;
+  font-size: .85rem; color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 6px 6px 6px 12px;
+}
+.resume-note .chip { white-space: nowrap; font-size: .78rem; min-height: 30px; padding: 4px 10px; }
+.progress { height: 4px; border-radius: 2px; background: var(--line); margin-top: 8px; overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+.status-tag { color: var(--accent); }

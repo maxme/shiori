@@ -17,6 +17,12 @@ npm run build      # textes → validation → TypeScript → dist/
 - **Passages surlignés** (bleu) → point de grammaire avec explication et exemples.
 - **Traduction** cachée par paragraphe (ou « Tout traduire »).
 - **🔊 Audio** : synthèse vocale japonaise du navigateur, vitesse réglable.
+- **Questions de compréhension** en fin de texte (QCM en japonais avec furigana), corrigées tout de suite
+  avec une explication ; le dernier score s'affiche dans la bibliothèque.
+- **Reprise de lecture** : l'app revient au paragraphe où tu t'étais arrêté, et la bibliothèque montre
+  la progression des textes en cours.
+- **Hors ligne** : installable sur l'écran d'accueil (PWA). L'app et les textes intégrés sont gardés
+  sur l'appareil par un service worker (`pwa/sw.js`), mis à jour à chaque déploiement.
 - **Mes mots** → export `.txt` (tabulations) importable dans Anki, avec la phrase d'origine.
 - **WaniKani (option)** : token API en lecture seule → masque les furigana des kanji que tu as
   passés en Guru (ou jusqu'à un niveau choisi). Le token reste dans le navigateur.
@@ -56,6 +62,10 @@ Chaque paragraphe : `{ "ja": Segment[], "fr": "…" }` où un segment est
 - une chaîne : `"がいます。"`
 - un kanji + lecture : `{ "w": "道", "r": "みち" }`
 - un groupe cliquable : `{ "v": "taichou", "g": "…", "parts": [ … ] }`
+
+Optionnel : `"questions": [{ "q": "…", "choices": ["…", "…", "…"], "answer": 1, "fr": "…" }]` — dans les
+sources, `q` et les choix sont balisés avec furigana (sans groupe `{…}`), `answer` est l'index de la bonne
+réponse et `fr` la traduction + explication.
 
 Voir `schema/text.schema.json` et `src/lib/types.ts`.
 

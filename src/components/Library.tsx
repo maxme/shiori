@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { LibraryEntry } from '../lib/types';
 import { loadLibrary } from '../lib/text';
-import { useReadTexts, useSettings } from '../lib/store';
+import { useReadTexts, useSettings, usePositions, useQuizResults } from '../lib/store';
 
 export function Library() {
   const [list, setList] = useState<LibraryEntry[] | null>(null);
   const [error, setError] = useState('');
   const [readTexts] = useReadTexts();
+  const [positions] = usePositions();
+  const [quiz] = useQuizResults();
   const [settings, setSettings] = useSettings();
   const isDark = settings.theme === 'dark' || (settings.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
   useEffect(() => { loadLibrary().then(setList, e => setError(String(e.message ?? e))); }, []);
@@ -23,7 +25,12 @@ export function Library() {
       {error && <p class="error">{error}</p>}
       {!list && !error && <p class="muted">Chargement…</p>}
       <ul class="library">
-        {list?.map(t => (
+        {list?.map(t => {
+          const read = readTexts.includes(t.id);
+          const pos = !read && positions[t.id];
+          const pct = pos ? Math.round(((pos.p + 1) / Math.max(pos.total, 1)) * 100) : 0;
+          const q = quiz[t.id];
+          return (
           <li key={t.id}>
             <a href={`#t-${t.id}`} class="lib-card">
               <div class="lib-top">
@@ -35,11 +42,15 @@ export function Library() {
               <div class="muted small">
                 {t.paragraphCount} paragraphes · {t.vocabCount} mots
                 {t.imported && <span> · importé</span>}
-                {readTexts.includes(t.id) && <span class="read-tag"> · ✓ lu</span>}
+                {t.questionCount ? <span> · {q ? `quiz ${q.score}/${q.total}` : `${t.questionCount} questions`}</span> : null}
+                {read && <span class="read-tag"> · ✓ lu</span>}
+                {pos && <span class="status-tag"> · en cours, {pct}{"\u00a0"}%</span>}
               </div>
+              {pos && <div class="progress" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>}
             </a>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </div>
   );

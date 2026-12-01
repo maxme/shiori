@@ -41,6 +41,18 @@
           }
         }
       }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["q", "choices", "answer"],
+        "properties": {
+          "q": { "$ref": "#/$defs/segments" },
+          "choices": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/segments" } },
+          "answer": { "type": "integer", "minimum": 0 },
+          "fr": { "type": "string" }
+        }
+      }
     }
   },
   "$defs": {

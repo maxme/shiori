@@ -209,5 +209,47 @@
     }
    ]
   }
+ ],
+ "questions": [
+  {
+   "q": "在宅勤務[ざいたくきんむ]を始[はじ]めて、朝[あさ]はどうなりましたか。",
+   "choices": [
+    "もっと早[はや]く起[お]きるようになりました",
+    "ゆっくり過[す]ごせるようになりました",
+    "通勤[つうきん]の時間[じかん]が長[なが]くなりました"
+   ],
+   "answer": 1,
+   "fr": "Avec le télétravail, comment sont devenues ses matinées ? Plus tranquilles, car il n'y a plus de trajet : « 朝ゆっくり過ごせるようになりました »."
+  },
+  {
+   "q": "体重[たいじゅう]が増[ふ]えたのはどうしてですか。",
+   "choices": [
+    "仕事[しごと]が少[すく]なくなったから",
+    "近所[きんじょ]の人[ひと]とよく食事[しょくじ]をしたから",
+    "家[いえ]で座[すわ]ってばかりいたから"
+   ],
+   "answer": 2,
+   "fr": "Pourquoi a-t-il pris du poids ? Parce qu'il restait toujours assis à la maison : « 家で座ってばかりいたので »."
+  },
+  {
+   "q": "毎朝[まいあさ]、何[なに]をすることにしましたか。",
+   "choices": [
+    "近[ちか]くの公園[こうえん]を散歩[さんぽ]すること",
+    "会社[かいしゃ]まで歩[ある]くこと",
+    "近所[きんじょ]の人[ひと]と料理[りょうり]をすること"
+   ],
+   "answer": 0,
+   "fr": "Qu'a-t-il décidé de faire chaque matin ? Se promener dans le parc voisin : « 毎朝近くの公園を散歩することにしました »."
+  },
+  {
+   "q": "筆者[ひっしゃ]は今[いま]の生活[せいかつ]をどう思[おも]っていますか。",
+   "choices": [
+    "完璧[かんぺき]だと思[おも]っています",
+    "完璧[かんぺき]ではないが、満足[まんぞく]しています",
+    "会社[かいしゃ]に戻[もど]りたいと思[おも]っています"
+   ],
+   "answer": 1,
+   "fr": "Que pense l'auteur de sa vie actuelle ? Elle n'est pas parfaite, mais il en est satisfait : « 完璧だというわけではありませんが、今の生活には満足しています »."
+  }
  ]
 }

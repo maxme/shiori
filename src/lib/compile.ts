@@ -3,11 +3,12 @@
  * Partagé entre les scripts de build (Node) et l'import dans l'app (navigateur).
  */
 import { parseMarkup, KANJI } from './markup.ts';
-import type { Text, Piece, Segment, LibraryEntry } from './types.ts';
+import type { Text, Piece, Segment, LibraryEntry, Question } from './types.ts';
 
 /** Un texte tel qu'écrit dans content/*.json ou produit par un LLM */
-export interface SourceText extends Omit<Text, 'sections'> {
+export interface SourceText extends Omit<Text, 'sections' | 'questions'> {
   sections: { heading: { ja: string; fr: string }; paragraphs: { ja: string; fr: string }[] }[];
+  questions?: { q: string; choices: string[]; answer: number; fr?: string }[];
 }
 
 export interface Report { errors: string[]; warnings: string[] }
@@ -25,13 +26,21 @@ export function compileText(src: SourceText, report?: Report): Text {
       return []; // paragraphe ignoré pour la suite des vérifications
     }
   };
-  return {
+  const text: Text = {
     ...src,
     sections: src.sections.map((sec, i) => ({
       heading: { ja: parse(sec.heading.ja, `section ${i + 1} (titre)`), fr: sec.heading.fr },
       paragraphs: sec.paragraphs.map((p, j) => ({ ja: parse(p.ja, `section ${i + 1} §${j + 1}`), fr: p.fr })),
     })),
+    questions: src.questions?.map((q, i): Question => ({
+      q: parse(q.q, `question ${i + 1}`),
+      choices: q.choices.map((c, j) => parse(c, `question ${i + 1}, choix ${j + 1}`)),
+      answer: q.answer,
+      ...(q.fr ? { fr: q.fr } : {}),
+    })),
   };
+  if (!text.questions) delete text.questions;
+  return text;
 }
 
 /** Vérifie la structure du format source avant compilation (utile pour les textes de LLM). */
@@ -60,6 +69,15 @@ export function checkSourceShape(t: unknown): string[] {
       if (typeof p?.ja !== 'string' || typeof p?.fr !== 'string') errs.push(`section ${i + 1} §${j + 1} : il faut "ja" et "fr" (chaînes)`);
     });
   });
+  if (o.questions !== undefined) {
+    if (!Array.isArray(o.questions)) errs.push('« questions » doit être une liste');
+    else o.questions.forEach((q: any, i: number) => {
+      if (typeof q?.q !== 'string') errs.push(`question ${i + 1} : il faut "q" (chaîne)`);
+      if (!Array.isArray(q?.choices) || q.choices.length < 2 || q.choices.some((c: unknown) => typeof c !== 'string'))
+        errs.push(`question ${i + 1} : "choices" doit être une liste d'au moins 2 chaînes`);
+      if (!Number.isInteger(q?.answer)) errs.push(`question ${i + 1} : "answer" doit être l'index (0, 1, 2…) de la bonne réponse`);
+    });
+  }
   return errs;
 }
 
@@ -96,6 +114,17 @@ export function validateText(t: Text, report: Report = { errors: [], warnings: [
       if (!p.fr?.trim()) err(`traduction manquante section ${i + 1} §${j + 1}`);
     });
   });
+  t.questions?.forEach((q, i) => {
+    const where = `question ${i + 1}`;
+    const noLinks = (segs: Segment[], w: string) => {
+      if (segs.some(s => typeof s === 'object' && 'parts' in s)) err(`pas de groupe {…} dans ${w} (furigana seulement)`);
+      checkSegs(segs, w);
+    };
+    noLinks(q.q, where);
+    q.choices.forEach((c, j) => noLinks(c, `${where}, choix ${j + 1}`));
+    if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices.length)
+      err(`${where} : "answer" (${q.answer}) ne correspond à aucun choix (0 à ${q.choices.length - 1})`);
+  });
   for (const [id, v] of Object.entries(t.vocab ?? {})) {
     if (!usedV.has(id)) warn(`fiche vocab #${id} jamais utilisée`);
     if (!KANA.test(v.reading)) err(`lecture invalide pour #${id} : « ${v.reading} » (kana uniquement)`);
@@ -109,5 +138,6 @@ export function libraryEntry(text: Text): LibraryEntry {
     id: text.id, title: text.title, level: text.level, description: text.description,
     vocabCount: Object.keys(text.vocab).length,
     paragraphCount: text.sections.reduce((n, s) => n + s.paragraphs.length, 0),
+    ...(text.questions?.length ? { questionCount: text.questions.length } : {}),
   };
 }

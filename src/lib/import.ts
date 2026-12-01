@@ -52,6 +52,10 @@ function normalize(src: SourceText, warn: (m: string) => void) {
     sec.heading.ja = fixMarkup(sec.heading.ja);
     for (const p of sec.paragraphs) p.ja = fixMarkup(p.ja);
   }
+  for (const q of src.questions ?? []) {
+    q.q = fixMarkup(q.q);
+    q.choices = q.choices.map(fixMarkup);
+  }
   const lower = src.id.toLowerCase().replace(/[\s_]+/g, '-');
   if (lower !== src.id && ID_RE.test(lower)) { warn(`id « ${src.id} » renommé en « ${lower} »`); src.id = lower; }
 }

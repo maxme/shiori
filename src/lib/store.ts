@@ -67,3 +67,11 @@ export const useSavedWords = () => useStored<SavedWord[]>('words', []);
 
 // ===== Progression =====
 export const useReadTexts = () => useStored<string[]>('read', []);
+
+// ===== Position de lecture (paragraphe en haut de l'écran) =====
+export interface Position { p: number; total: number; at: number }
+export const usePositions = () => useStored<Record<string, Position>>('positions', {});
+
+// ===== Questions de compréhension (dernier résultat par texte) =====
+export interface QuizResult { score: number; total: number; at: number }
+export const useQuizResults = () => useStored<Record<string, QuizResult>>('quiz', {});

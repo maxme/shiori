@@ -232,5 +232,11 @@
     }
    ]
   }
+ ],
+ "questions": [
+  {"q": "主人公[しゅじんこう]は最初[さいしょ]、どこに着[つ]きますか。", "choices": ["島[しま]の海岸[かいがん]", "霊廟[れいびょう]の中[なか]", "神殿[しんでん]の前[まえ]"], "answer": 0, "fr": "Où le héros arrive-t-il au début ? Sur la côte de l'île : « ネアシード島の海岸に着きます »."},
+  {"q": "隊長[たいちょう]と話[はな]すと、何[なに]がもらえますか。", "choices": ["投[な]げナイフ", "さびた短[みじか]い剣[けん]", "薬草[やくそう]"], "answer": 1, "fr": "Que reçoit-on en parlant au commandant ? Une courte épée rouillée : « 「さびた短い剣」がもらえます »."},
+  {"q": "どうしてよくセーブしたほうがいいですか。", "choices": ["敵[てき]が速[はや]いから", "自動[じどう]セーブがないから", "休[やす]んでも体力[たいりょく]が回復[かいふく]しないから"], "answer": 1, "fr": "Pourquoi vaut-il mieux sauvegarder souvent ? Parce qu'il n'y a pas de sauvegarde automatique : « 自動セーブがないので »."},
+  {"q": "「ナイフのベルト」はどこで見[み]つかりますか。", "choices": ["崖[がけ]の上[うえ]", "井戸[いど]のそば", "水[みず]の中[なか]の小[ちい]さい島[しま]"], "answer": 2, "fr": "Où trouve-t-on la « ceinture à dagues » ? Sur les petites îles dans l'eau : « 水の中の小さい島を二つジャンプして渡ると »."}
  ]
 }

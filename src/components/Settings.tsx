@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { useSettings, DEFAULT_SETTINGS, type FuriganaMode, type Theme } from '../lib/store';
 import { useWanikani, syncWanikani, knownKanji, EMPTY_WK } from '../lib/wanikani';
 import { speak, ttsAvailable } from '../lib/tts';
@@ -23,6 +23,8 @@ export function Settings() {
     } finally { setBusy(false); }
   };
   const known = knownKanji(wk).size;
+  const [offline, setOffline] = useState(false);
+  useEffect(() => { navigator.serviceWorker?.ready.then(() => setOffline(true), () => {}); }, []);
 
   return (
     <div class="page">
@@ -93,6 +95,14 @@ export function Settings() {
             <p class="muted small">Utilise la voix japonaise de ton appareil. Sur iPhone : Réglages → Accessibilité → Contenu énoncé → Voix → Japonais pour en télécharger une meilleure.</p>
           </>
         ) : <p class="muted">La synthèse vocale n'est pas disponible dans ce navigateur.</p>}
+      </section>
+
+      <section class="panel">
+        <h2>Hors ligne</h2>
+        <p class="small">{offline
+          ? '✓ Prêt : l\'app et les textes intégrés sont enregistrés sur cet appareil. Les textes importés, tes mots et ta progression y sont aussi.'
+          : 'Ouvre l\'app une fois avec une connexion pour qu\'elle s\'enregistre sur cet appareil.'}</p>
+        <p class="muted small">Pour l'installer comme une app : sur iPhone, Partager → « Sur l'écran d'accueil » ; sur Android, menu ⋮ → « Installer l'application ». L'audio dépend de la voix japonaise de l'appareil et fonctionne en général sans réseau.</p>
       </section>
 
       <section class="panel">

@@ -8,7 +8,8 @@
   "level": "N4",
   "description": "Récit d'un week-end d'automne à Kyoto : ryokan, temple, tofu et souvenirs.",
   "vocabCount": 14,
-  "paragraphCount": 7
+  "paragraphCount": 7,
+  "questionCount": 4
  },
  {
   "id": "queens-domain-01",
@@ -19,7 +20,8 @@
   "level": "N4",
   "description": "Solution du début du jeu, jusqu'au boss du sanctuaire d'Endu.",
   "vocabCount": 45,
-  "paragraphCount": 14
+  "paragraphCount": 14,
+  "questionCount": 4
  },
  {
   "id": "zaitaku-ichinen",
@@ -30,6 +32,7 @@
   "level": "N3",
   "description": "Un employé raconte ce qui a changé dans sa vie après un an de travail à domicile.",
   "vocabCount": 12,
-  "paragraphCount": 5
+  "paragraphCount": 5,
+  "questionCount": 4
  }
 ]
