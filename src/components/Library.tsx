@@ -19,6 +19,7 @@ export function Library() {
         <h1><span lang="ja">読む</span> Lecteur japonais</h1>
         <p class="muted">Touche un mot souligné pour sa fiche, un passage surligné pour la grammaire.</p>
       </header>
+      <a href="#importer" class="btn import-btn">＋ Importer un texte d'un LLM</a>
       {error && <p class="error">{error}</p>}
       {!list && !error && <p class="muted">Chargement…</p>}
       <ul class="library">
@@ -33,6 +34,7 @@ export function Library() {
               {t.description && <div class="muted small">{t.description}</div>}
               <div class="muted small">
                 {t.paragraphCount} paragraphes · {t.vocabCount} mots
+                {t.imported && <span> · importé</span>}
                 {readTexts.includes(t.id) && <span class="read-tag"> · ✓ lu</span>}
               </div>
             </a>

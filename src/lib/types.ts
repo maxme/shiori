@@ -41,6 +41,7 @@ export interface Text {
   vocab: Record<string, VocabEntry>;
   grammar: Record<string, GrammarEntry>;
   sections: Section[];
+  importedAt?: number;  // présent pour un texte importé dans le navigateur
 }
 
 export interface LibraryEntry {
@@ -50,6 +51,7 @@ export interface LibraryEntry {
   description?: string;
   vocabCount: number;
   paragraphCount: number;
+  imported?: boolean;
 }
 
 export const isRuby = (s: Segment): s is Ruby => typeof s === 'object' && 'w' in s;

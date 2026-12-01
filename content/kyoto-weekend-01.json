@@ -1,0 +1,256 @@
+{
+ "id": "kyoto-weekend-01",
+ "title": {
+  "ja": "京都で過ごした週末",
+  "fr": "Un week-end à Kyoto"
+ },
+ "level": "N4",
+ "description": "Récit d'un week-end d'automne à Kyoto : ryokan, temple, tofu et souvenirs.",
+ "vocab": {
+  "shinkansen": {
+   "word": "新幹線",
+   "reading": "しんかんせん",
+   "fr": "shinkansen, TGV japonais",
+   "jlpt": null
+  },
+  "ryokan": {
+   "word": "旅館",
+   "reading": "りょかん",
+   "fr": "auberge japonaise traditionnelle",
+   "jlpt": "N4"
+  },
+  "yoyaku": {
+   "word": "予約する",
+   "reading": "よやくする",
+   "fr": "réserver",
+   "jlpt": "N4"
+  },
+  "tatami": {
+   "word": "畳",
+   "reading": "たたみ",
+   "fr": "tatami (natte de paille)",
+   "jlpt": "N3"
+  },
+  "onsen": {
+   "word": "温泉",
+   "reading": "おんせん",
+   "fr": "source chaude, bain thermal",
+   "jlpt": "N3"
+  },
+  "kiyomizudera": {
+   "word": "清水寺",
+   "reading": "きよみずでら",
+   "fr": "Kiyomizu-dera (temple de Kyoto)",
+   "jlpt": null
+  },
+  "kankoukyaku": {
+   "word": "観光客",
+   "reading": "かんこうきゃく",
+   "fr": "touriste",
+   "jlpt": "N3"
+  },
+  "keshiki": {
+   "word": "景色",
+   "reading": "けしき",
+   "fr": "paysage, vue",
+   "jlpt": "N4"
+  },
+  "kouyou": {
+   "word": "紅葉",
+   "reading": "こうよう",
+   "fr": "feuilles d'automne rougies",
+   "jlpt": "N2"
+  },
+  "kisetsu": {
+   "word": "季節",
+   "reading": "きせつ",
+   "fr": "saison",
+   "jlpt": "N4"
+  },
+  "mieru": {
+   "word": "見える",
+   "reading": "みえる",
+   "fr": "être visible, paraître",
+   "jlpt": "N4"
+  },
+  "yudoufu": {
+   "word": "湯豆腐",
+   "reading": "ゆどうふ",
+   "fr": "tofu bouilli (spécialité de Kyoto)",
+   "jlpt": null
+  },
+  "hakubutsukan": {
+   "word": "博物館",
+   "reading": "はくぶつかん",
+   "fr": "musée",
+   "jlpt": "N4"
+  },
+  "omiyage": {
+   "word": "お土産",
+   "reading": "おみやげ",
+   "fr": "souvenir (cadeau rapporté de voyage)",
+   "jlpt": "N4"
+  }
+ },
+ "grammar": {
+  "ato-de": {
+   "pattern": "〜の後で / 〜た後で",
+   "level": "N4",
+   "fr": "« Après… ». Nom + の後で, ou verbe à la forme en た + 後で. Indique simplement l'ordre dans le temps.",
+   "examples": [
+    {
+     "ja": "授業の後で、図書館に行きます。",
+     "fr": "Après le cours, je vais à la bibliothèque."
+    },
+    {
+     "ja": "ご飯を食べた後で、薬を飲みます。",
+     "fr": "Je prends le médicament après avoir mangé."
+    }
+   ]
+  },
+  "te-oku": {
+   "pattern": "〜ておく",
+   "level": "N4",
+   "fr": "Faire quelque chose à l'avance, en prévision. Forme en て + おく (à l'oral : 〜とく).",
+   "examples": [
+    {
+     "ja": "旅行の前に地図を見ておきます。",
+     "fr": "Je regarde la carte avant le voyage."
+    },
+    {
+     "ja": "ビールを冷やしておいてください。",
+     "fr": "Mets la bière au frais à l'avance, s'il te plaît."
+    }
+   ]
+  },
+  "te-kara": {
+   "pattern": "〜てから",
+   "level": "N4",
+   "fr": "« Après avoir fait A, (faire) B » : insiste sur l'ordre des deux actions. Forme en て + から.",
+   "examples": [
+    {
+     "ja": "手を洗ってから、食べましょう。",
+     "fr": "Mangeons après nous être lavé les mains."
+    },
+    {
+     "ja": "日本に来てから、毎日日本語を話しています。",
+     "fr": "Depuis que je suis arrivé au Japon, je parle japonais tous les jours."
+    }
+   ]
+  },
+  "mae-ni": {
+   "pattern": "〜前に",
+   "level": "N4",
+   "fr": "« Avant de / avant que… ». Verbe à la forme du dictionnaire + 前に, même si l'action principale est au passé.",
+   "examples": [
+    {
+     "ja": "寝る前に、歯をみがきます。",
+     "fr": "Je me brosse les dents avant de dormir."
+    },
+    {
+     "ja": "雨が降る前に、帰りました。",
+     "fr": "Je suis rentré avant qu'il ne pleuve."
+    }
+   ]
+  },
+  "sou-hearsay": {
+   "pattern": "〜そうです（伝聞）",
+   "level": "N4",
+   "fr": "Ouï-dire : « il paraît que… ». Forme neutre + そうです, souvent avec 〜によると (« d'après… »). Ne pas confondre avec 〜そう d'apparence.",
+   "examples": [
+    {
+     "ja": "ニュースによると、明日は寒いそうです。",
+     "fr": "D'après les infos, il fera froid demain."
+    },
+    {
+     "ja": "田中さんは来月結婚するそうです。",
+     "fr": "Il paraît que M. Tanaka se marie le mois prochain."
+    }
+   ]
+  },
+  "sou-look": {
+   "pattern": "〜そう（様態）",
+   "level": "N4",
+   "fr": "Apparence : « avoir l'air de… / on dirait que… ». Radical en ます + そう, ou adjectif sans い + そう. Se dit de ce que l'on voit.",
+   "examples": [
+    {
+     "ja": "このケーキはおいしそうです。",
+     "fr": "Ce gâteau a l'air délicieux."
+    },
+    {
+     "ja": "木が倒れそうです。",
+     "fr": "On dirait que l'arbre va tomber."
+    }
+   ]
+  },
+  "you-to-omou": {
+   "pattern": "〜（よ）うと思う",
+   "level": "N4",
+   "fr": "Intention : « je pense faire… ». Forme volitive + と思う ; 〜と思っています pour une intention qui dure.",
+   "examples": [
+    {
+     "ja": "夏休みに北海道へ行こうと思います。",
+     "fr": "Je pense aller à Hokkaidō pendant les vacances d'été."
+    },
+    {
+     "ja": "来年から運動しようと思っています。",
+     "fr": "J'ai l'intention de faire du sport à partir de l'an prochain."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": "金曜日[きんようび]の夜[よる]",
+    "fr": "Vendredi soir"
+   },
+   "paragraphs": [
+    {
+     "ja": "先週[せんしゅう]の金曜日[きんようび]、仕事[しごと]の{後[あと]で@ato-de}、{新幹線[しんかんせん]#shinkansen}で京都[きょうと]へ行[い]きました。東京[とうきょう]から二時間[にじかん]ぐらいかかります。駅[えき]の近[ちか]くの{旅館[りょかん]#ryokan}を{予約[よやく]しておきました#yoyaku@te-oku}。",
+     "fr": "Vendredi dernier, après le travail, je suis allé à Kyoto en shinkansen. Il faut environ deux heures depuis Tokyo. J'avais réservé à l'avance un ryokan près de la gare."
+    },
+    {
+     "ja": "部屋[へや]は{畳[たたみ]#tatami}で、とても静[しず]かでした。{温泉[おんせん]#onsen}に{入[はい]ってから@te-kara}、すぐに寝[ね]ました。",
+     "fr": "La chambre était en tatamis et très calme. Après avoir pris un bain dans la source chaude, je me suis couché tout de suite."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "土曜日[どようび]のお寺[てら]",
+    "fr": "Samedi, au temple"
+   },
+   "paragraphs": [
+    {
+     "ja": "朝[あさ]早[はや]く起[お]きて、{清水寺[きよみずでら]#kiyomizudera}へ行[い]きました。{観光客[かんこうきゃく]#kankoukyaku}が多[おお]く{なる前[まえ]に@mae-ni}、写真[しゃしん]を撮[と]りたかったからです。",
+     "fr": "Je me suis levé tôt et je suis allé au Kiyomizu-dera. Je voulais prendre des photos avant qu'il n'y ait trop de touristes."
+    },
+    {
+     "ja": "お寺[てら]から見[み]た{景色[けしき]#keshiki}はとてもきれいでした。{紅葉[こうよう]#kouyou}の{季節[きせつ]#kisetsu}なので、山[やま]が赤[あか]や黄色[きいろ]に{見[み]えました#mieru}。",
+     "fr": "La vue depuis le temple était magnifique. Comme c'est la saison des feuilles d'automne, la montagne paraissait rouge et jaune."
+    },
+    {
+     "ja": "昼[ひる]ご飯[はん]には{湯豆腐[ゆどうふ]#yudoufu}を食[た]べました。店[みせ]の人[ひと]によると、この店[みせ]は百年[ひゃくねん]以上[いじょう]前[まえ]から{あるそうです@sou-hearsay}。",
+     "fr": "À midi, j'ai mangé du yudōfu. D'après le personnel, ce restaurant existe depuis plus de cent ans."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "帰[かえ]る前[まえ]に",
+    "fr": "Avant de rentrer"
+   },
+   "paragraphs": [
+    {
+     "ja": "日曜日[にちようび]は雨[あめ]が{降[ふ]りそう@sou-look}だったので、{博物館[はくぶつかん]#hakubutsukan}に行[い]きました。",
+     "fr": "Dimanche, comme il avait l'air de pleuvoir, je suis allé au musée."
+    },
+    {
+     "ja": "帰[かえ]る前[まえ]に、駅[えき]で家族[かぞく]への{お土産[みやげ]#omiyage}を買[か]いました。来年[らいねん]の{紅葉[こうよう]#kouyou}の季節[きせつ]にも、また{来[こ]ようと思[おも]っています@you-to-omou}。",
+     "fr": "Avant de rentrer, j'ai acheté des souvenirs pour ma famille à la gare. J'ai l'intention de revenir l'an prochain, à la saison des feuilles rouges."
+    }
+   ]
+  }
+ ]
+}

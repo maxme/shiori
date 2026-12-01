@@ -20,6 +20,10 @@ npm run build      # textes → validation → TypeScript → dist/
 - **Mes mots** → export `.txt` (tabulations) importable dans Anki, avec la phrase d'origine.
 - **WaniKani (option)** : token API en lecture seule → masque les furigana des kanji que tu as
   passés en Guru (ou jusqu'à un niveau choisi). Le token reste dans le navigateur.
+- **Importer un texte d'un LLM** (bouton « ＋ Importer » de la bibliothèque) : copie un prompt prêt à
+  l'emploi (niveau, sujet, longueur), colle la réponse de n'importe quel LLM, l'app la vérifie et
+  l'ajoute à la bibliothèque. En cas d'erreur, « Copier une demande de correction » à renvoyer au LLM.
+  Les textes importés restent dans le navigateur (sauvegarde / restauration en .json).
 - **Thème** clair, sombre ou automatique (suit le système), bouton ☾ rapide dans la bibliothèque.
 - Réglages et progression sauvegardés dans le navigateur (localStorage).
 
@@ -28,8 +32,9 @@ npm run build      # textes → validation → TypeScript → dist/
 content/            textes sources, écrits avec le balisage ci-dessous
 public/texts/       JSON finaux générés (lus par l'app) + index.json (bibliothèque)
 schema/             schéma JSON du format final
-scripts/            build-texts.ts (balisage → JSON), validate.ts, markup.ts
-src/                l'app Preact (components/, lib/)
+docs/prompt-llm.md  prompt universel pour générer un texte avec n'importe quel LLM
+scripts/            build-texts.ts (balisage → JSON), validate.ts
+src/                l'app Preact (components/, lib/ : markup.ts, compile.ts, import.ts…)
 ```
 
 ## Ajouter un texte
@@ -54,11 +59,11 @@ Chaque paragraphe : `{ "ja": Segment[], "fr": "…" }` où un segment est
 
 Voir `schema/text.schema.json` et `src/lib/types.ts`.
 
-### Demander un nouveau texte à Claude
-> Écris un texte niveau JLPT N4 sur <sujet> au format `content/*.json` du projet shiori :
-> furigana `漢字[よみ]` sur tous les kanji, vocabulaire hors N5/N4 en `{…#id}` avec fiches
-> (word, reading, fr), points de grammaire N4 en `{…@id}` avec explication et exemples,
-> traduction française par paragraphe.
+### Demander un nouveau texte à un LLM
+Le prompt complet est dans [`docs/prompt-llm.md`](docs/prompt-llm.md) (le même que celui copié par l'app ;
+remplace `{{NIVEAU}}`, `{{SUJET}}` et `{{LONGUEUR}}`). La réponse s'importe dans l'app, ou s'enregistre
+dans `content/` pour l'intégrer au site. Les mêmes règles de validation (`src/lib/compile.ts`) servent
+au build et à l'import.
 
 ## Déploiement (GitHub Pages)
 Pousse le projet dans un dépôt (ex. `shiori`), puis dans *Settings → Pages* choisis

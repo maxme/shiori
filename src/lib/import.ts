@@ -1,0 +1,118 @@
+/**
+ * Import de textes générés par un LLM : prompt, lecture de la réponse, validation,
+ * demande de correction, stockage dans le navigateur.
+ */
+import promptTemplate from '../../docs/prompt-llm.md?raw';
+import { checkSourceShape, compileText, validateText, libraryEntry, ID_RE, type Report, type SourceText } from './compile';
+import type { LibraryEntry, Text } from './types';
+import { get, set, useStored } from './store';
+
+// ===== Prompt =====
+export interface PromptOptions { level: string; subject: string; length: string }
+export const LENGTHS = ['court (environ 300 caractères japonais)', 'moyen (environ 600 caractères japonais)', 'long (environ 1200 caractères japonais)'];
+
+export const buildPrompt = ({ level, subject, length }: PromptOptions) => promptTemplate
+  .replaceAll('{{NIVEAU}}', level)
+  .replaceAll('{{SUJET}}', subject.trim() || 'au choix, un sujet de la vie quotidienne au Japon')
+  .replaceAll('{{LONGUEUR}}', length);
+
+// ===== Lecture de la réponse =====
+export interface Analysis { text?: Text; report: Report }
+
+/** Extrait l'objet JSON d'une réponse de LLM (bloc ```json, texte autour, virgules finales…) */
+export function extractJson(raw: string): { value?: unknown; error?: string } {
+  let s = raw.trim();
+  const fence = s.match(/```(?:json)?\s*\n([\s\S]*?)\n?```/);
+  if (fence) s = fence[1];
+  const a = s.indexOf('{'), b = s.lastIndexOf('}');
+  if (a < 0 || b <= a) return { error: 'aucun objet JSON { … } trouvé dans la réponse' };
+  s = s.slice(a, b + 1);
+  try { return { value: JSON.parse(s) }; }
+  catch (e) {
+    // Réparation prudente : virgules finales
+    const fixed = s.replace(/,\s*([}\]])/g, '$1');
+    try { return { value: JSON.parse(fixed) }; }
+    catch { return { error: `JSON invalide : ${(e as Error).message}` }; }
+  }
+}
+
+/** Petites corrections sans ambiguïté, signalées en avertissement */
+function normalize(src: SourceText, warn: (m: string) => void) {
+  const fixReading = (r: string) => r.replace(/[\s　・]/g, '');
+  for (const [id, v] of Object.entries(src.vocab)) {
+    const r = fixReading(v.reading);
+    if (r !== v.reading) { warn(`#${id} : espaces retirés de la lecture`); v.reading = r; }
+    if (v.jlpt === undefined) v.jlpt = null;
+  }
+  const fixMarkup = (s: string) => s.replace(/\[([^\]]*)\]/g, (m, r: string) => {
+    const f = fixReading(r);
+    return f === r ? m : `[${f}]`;
+  });
+  for (const sec of src.sections) {
+    sec.heading.ja = fixMarkup(sec.heading.ja);
+    for (const p of sec.paragraphs) p.ja = fixMarkup(p.ja);
+  }
+  const lower = src.id.toLowerCase().replace(/[\s_]+/g, '-');
+  if (lower !== src.id && ID_RE.test(lower)) { warn(`id « ${src.id} » renommé en « ${lower} »`); src.id = lower; }
+}
+
+/** Analyse complète d'une réponse collée. `builtinIds` : ids des textes intégrés. */
+export function analyze(raw: string, builtinIds: string[] = []): Analysis {
+  const report: Report = { errors: [], warnings: [] };
+  const { value, error } = extractJson(raw);
+  if (error) { report.errors.push(error); return { report }; }
+  const shape = checkSourceShape(value);
+  if (shape.length) { report.errors.push(...shape); return { report }; }
+  const src = structuredClone(value) as SourceText;
+  normalize(src, m => report.warnings.push(m));
+  if (builtinIds.includes(src.id)) {
+    let n = 2;
+    while (builtinIds.includes(`${src.id}-${n}`)) n++;
+    report.warnings.push(`id « ${src.id} » déjà pris par un texte intégré : renommé en « ${src.id}-${n} »`);
+    src.id = `${src.id}-${n}`;
+  }
+  const text = compileText(src, report);
+  validateText(text, report);
+  return { text, report };
+}
+
+/** Message à recoller au LLM pour qu'il corrige sa réponse */
+export const correctionPrompt = (r: Report) =>
+`Ta réponse ne peut pas être importée dans le lecteur. Voici les erreurs détectées :
+
+${r.errors.map(e => `- ${e}`).join('\n')}
+
+Rappels : chaque kanji des chaînes "ja" des sections doit être suivi de sa lecture en kana entre crochets (ex. 食[た]べる, 日本語[にほんご]) ; chaque #id et @id utilisé doit exister dans "vocab" / "grammar" ; les lectures sont en kana sans espace ; le JSON doit être valide.
+
+Corrige ces points et renvoie le JSON COMPLET corrigé, dans un seul bloc \`\`\`json, sans autre texte.`;
+
+// ===== Stockage (navigateur) =====
+const KEY = 'imported';
+export const getImported = () => get<Text[]>(KEY, []);
+export const useImported = () => useStored<Text[]>(KEY, []);
+
+/** Ajoute ou remplace (même id) un texte importé. Renvoie false si le stockage est plein. */
+export function saveImported(text: Text): boolean {
+  const list = getImported().filter(t => t.id !== text.id);
+  list.push({ ...text, importedAt: Date.now() });
+  return set(KEY, list);
+}
+export const removeImported = (id: string) => set(KEY, getImported().filter(t => t.id !== id));
+
+export const importedEntries = (): LibraryEntry[] =>
+  getImported().map(t => ({ ...libraryEntry(t), imported: true })).reverse();
+
+// ===== Sauvegarde =====
+export const backupJson = () => JSON.stringify({ shiori: 1, texts: getImported() }, null, 1);
+
+/** Restaure une sauvegarde : ajoute ou remplace chaque texte. Renvoie le nombre de textes restaurés. */
+export function restoreBackup(raw: string, builtinIds: string[] = []): number {
+  const data = JSON.parse(raw);
+  const texts: Text[] = Array.isArray(data?.texts) ? data.texts : [];
+  let n = 0;
+  for (const t of texts) {
+    if (!t?.id || builtinIds.includes(t.id) || validateText(t).errors.length) continue;
+    if (saveImported(t)) n++;
+  }
+  return n;
+}

@@ -4,6 +4,7 @@ import { Library } from './components/Library';
 import { Reader } from './components/Reader';
 import { Words } from './components/Words';
 import { Settings } from './components/Settings';
+import { Import } from './components/Import';
 import { useSavedWords, useSettings } from './lib/store';
 import './style.css';
 
@@ -32,6 +33,7 @@ function App() {
   const page = text ? <Reader id={text[1]} />
     : hash === '#mots' ? <Words />
     : hash === '#reglages' ? <Settings />
+    : hash === '#importer' ? <Import />
     : <Library />;
   const tab = text || !['#mots', '#reglages'].includes(hash) ? 'lib' : hash === '#mots' ? 'words' : 'settings';
   return (

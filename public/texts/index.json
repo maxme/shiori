@@ -1,5 +1,16 @@
 [
  {
+  "id": "kyoto-weekend-01",
+  "title": {
+   "ja": "京都で過ごした週末",
+   "fr": "Un week-end à Kyoto"
+  },
+  "level": "N4",
+  "description": "Récit d'un week-end d'automne à Kyoto : ryokan, temple, tofu et souvenirs.",
+  "vocabCount": 14,
+  "paragraphCount": 7
+ },
+ {
   "id": "queens-domain-01",
   "title": {
    "ja": "クイーンズ・ドメイン ①",
@@ -9,5 +20,16 @@
   "description": "Solution du début du jeu, jusqu'au boss du sanctuaire d'Endu.",
   "vocabCount": 45,
   "paragraphCount": 14
+ },
+ {
+  "id": "zaitaku-ichinen",
+  "title": {
+   "ja": "在宅勤務の一年",
+   "fr": "Un an de télétravail"
+  },
+  "level": "N3",
+  "description": "Un employé raconte ce qui a changé dans sa vie après un an de travail à domicile.",
+  "vocabCount": 12,
+  "paragraphCount": 5
  }
 ]

@@ -9,7 +9,7 @@
  *
  * Exemple : {隊長[たいちょう]#taichou}と話[はな]す{と@to-cond}、
  */
-import type { Piece, Segment } from '../src/lib/types.ts';
+import type { Piece, Segment } from './types.ts';
 
 export const KANJI = /[㐀-䶿一-鿿豈-﫿々〆ヶ]/;
 

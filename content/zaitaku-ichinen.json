@@ -1,0 +1,213 @@
+{
+ "id": "zaitaku-ichinen",
+ "title": {
+  "ja": "在宅勤務の一年",
+  "fr": "Un an de télétravail"
+ },
+ "level": "N3",
+ "description": "Un employé raconte ce qui a changé dans sa vie après un an de travail à domicile.",
+ "vocab": {
+  "zaitakukinmu": {
+   "word": "在宅勤務",
+   "reading": "ざいたくきんむ",
+   "fr": "travail à domicile, télétravail",
+   "jlpt": null
+  },
+  "tsuukin": {
+   "word": "通勤",
+   "reading": "つうきん",
+   "fr": "trajet domicile-travail",
+   "jlpt": "N3"
+  },
+  "sugosu": {
+   "word": "過ごす",
+   "reading": "すごす",
+   "fr": "passer (du temps)",
+   "jlpt": "N3"
+  },
+  "taijuu": {
+   "word": "体重",
+   "reading": "たいじゅう",
+   "fr": "poids (du corps)",
+   "jlpt": "N3"
+  },
+  "fueru": {
+   "word": "増える",
+   "reading": "ふえる",
+   "fr": "augmenter",
+   "jlpt": "N4"
+  },
+  "ryou": {
+   "word": "量",
+   "reading": "りょう",
+   "fr": "quantité",
+   "jlpt": "N3"
+  },
+  "baai": {
+   "word": "場合",
+   "reading": "ばあい",
+   "fr": "cas, situation",
+   "jlpt": "N4"
+  },
+  "shuukan": {
+   "word": "習慣",
+   "reading": "しゅうかん",
+   "fr": "habitude",
+   "jlpt": "N4"
+  },
+  "sanpo": {
+   "word": "散歩",
+   "reading": "さんぽ",
+   "fr": "promenade",
+   "jlpt": "N5"
+  },
+  "kinjo": {
+   "word": "近所",
+   "reading": "きんじょ",
+   "fr": "voisinage, quartier",
+   "jlpt": "N4"
+  },
+  "kanpeki": {
+   "word": "完璧",
+   "reading": "かんぺき",
+   "fr": "parfait",
+   "jlpt": "N1"
+  },
+  "manzoku": {
+   "word": "満足する",
+   "reading": "まんぞくする",
+   "fr": "être satisfait",
+   "jlpt": "N3"
+  }
+ },
+ "grammar": {
+  "koto-ni-suru": {
+   "pattern": "〜ことにする",
+   "level": "N4",
+   "fr": "Décision personnelle : « décider de… ». Verbe (dictionnaire ou ない) + ことにする ; au passé, la décision est prise.",
+   "examples": [
+    {
+     "ja": "今日から毎日歩くことにしました。",
+     "fr": "J'ai décidé de marcher tous les jours à partir d'aujourd'hui."
+    },
+    {
+     "ja": "甘いものは食べないことにしています。",
+     "fr": "Je me suis fixé de ne pas manger de sucreries."
+    }
+   ]
+  },
+  "you-ni-naru": {
+   "pattern": "〜ようになる",
+   "level": "N4",
+   "fr": "Changement progressif : « en venir à / se mettre à pouvoir… ». Verbe (souvent potentiel) + ようになる.",
+   "examples": [
+    {
+     "ja": "漢字が読めるようになりました。",
+     "fr": "Je suis devenu capable de lire les kanji."
+    },
+    {
+     "ja": "子どもが野菜を食べるようになった。",
+     "fr": "Les enfants se sont mis à manger des légumes."
+    }
+   ]
+  },
+  "te-bakari": {
+   "pattern": "〜てばかりいる",
+   "level": "N3",
+   "fr": "« Ne faire que… », souvent avec un reproche. Forme en て + ばかりいる.",
+   "examples": [
+    {
+     "ja": "弟はゲームをしてばかりいる。",
+     "fr": "Mon petit frère ne fait que jouer aux jeux vidéo."
+    },
+    {
+     "ja": "泣いてばかりいないで、話してください。",
+     "fr": "Arrête de pleurer et parle-moi."
+    }
+   ]
+  },
+  "ni-yotte": {
+   "pattern": "〜によって",
+   "level": "N3",
+   "fr": "« Selon, en fonction de… » : le résultat varie avec ce nom. Nom + によって + 違う／変わる…",
+   "examples": [
+    {
+     "ja": "国によって、文化が違います。",
+     "fr": "La culture diffère selon les pays."
+    },
+    {
+     "ja": "天気によって、予定が変わります。",
+     "fr": "Le programme change selon la météo."
+    }
+   ]
+  },
+  "uchi-ni": {
+   "pattern": "〜ているうちに",
+   "level": "N3",
+   "fr": "« Pendant que / à force de… », un changement se produit sans qu'on s'en rende compte. Forme en ている + うちに.",
+   "examples": [
+    {
+     "ja": "本を読んでいるうちに、寝てしまった。",
+     "fr": "Je me suis endormi en lisant."
+    },
+    {
+     "ja": "話しているうちに、仲良くなりました。",
+     "fr": "À force de discuter, nous sommes devenus amis."
+    }
+   ]
+  },
+  "wake-dewa-nai": {
+   "pattern": "〜わけではない",
+   "level": "N3",
+   "fr": "Négation partielle : « ce n'est pas (forcément) que… ». Forme neutre + わけではない (な-adj : 〜なわけではない).",
+   "examples": [
+    {
+     "ja": "肉が嫌いなわけではありません。",
+     "fr": "Ce n'est pas que je n'aime pas la viande."
+    },
+    {
+     "ja": "高い物がいつもいいわけではない。",
+     "fr": "Ce qui est cher n'est pas toujours bon."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": "会社[かいしゃ]に行[い]かない毎日[まいにち]",
+    "fr": "Des journées sans aller au bureau"
+   },
+   "paragraphs": [
+    {
+     "ja": "去年[きょねん]から、{在宅勤務[ざいたくきんむ]#zaitakukinmu}を{することにしました@koto-ni-suru}。{通勤[つうきん]#tsuukin}の時間[じかん]がなくなったので、朝[あさ]ゆっくり{過[す]ごせる#sugosu}{ようになりました@you-ni-naru}。",
+     "fr": "Depuis l'an dernier, j'ai choisi de travailler à domicile. Comme le temps de trajet a disparu, je peux maintenant passer mes matinées tranquillement."
+    },
+    {
+     "ja": "しかし、家[いえ]で{座[すわ]ってばかりいた@te-bakari}ので、{体重[たいじゅう]#taijuu}が三[さん]キロも{増[ふ]えてしまいました#fueru}。",
+     "fr": "Mais comme je ne faisais que rester assis à la maison, j'ai pris trois kilos."
+    },
+    {
+     "ja": "仕事[しごと]の{量[りょう]#ryou}は{人[ひと]によって@ni-yotte}違[ちが]いますが、私[わたし]の{場合[ばあい]#baai}は前[まえ]より少[すこ]し忙[いそが]しくなりました。",
+     "fr": "La quantité de travail varie selon les personnes, mais dans mon cas, je suis un peu plus occupé qu'avant."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "新[あたら]しい{習慣[しゅうかん]#shuukan}",
+    "fr": "Une nouvelle habitude"
+   },
+   "paragraphs": [
+    {
+     "ja": "そこで、毎朝[まいあさ]近[ちか]くの公園[こうえん]を{散歩[さんぽ]#sanpo}{することにしました@koto-ni-suru}。{続[つづ]けているうちに@uchi-ni}、{近所[きんじょ]#kinjo}の人[ひと]とも話[はな]す{ようになりました@you-ni-naru}。",
+     "fr": "Alors j'ai décidé de me promener chaque matin dans le parc voisin. À force de continuer, je me suis mis à parler aussi avec les gens du quartier."
+    },
+    {
+     "ja": "{在宅勤務[ざいたくきんむ]#zaitakukinmu}が{完璧[かんぺき]#kanpeki}だという{わけではありません@wake-dewa-nai}が、今[いま]の生活[せいかつ]には{満足[まんぞく]しています#manzoku}。",
+     "fr": "Ce n'est pas que le télétravail soit parfait, mais je suis satisfait de ma vie actuelle."
+    }
+   ]
+  }
+ ]
+}

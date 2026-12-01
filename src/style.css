@@ -189,3 +189,24 @@ ruby.peekable:active { background: var(--accent-soft); }
 .seg button.on { background: var(--paper); box-shadow: 0 1px 3px rgb(0 0 0 / .15); color: var(--accent); font-weight: 600; }
 .theme-btn { position: absolute; top: 14px; right: 16px; }
 .app-head { position: relative; padding-right: 48px; }
+
+/* ---------- Import ---------- */
+.import-btn { display: flex; align-items: center; justify-content: center; text-decoration: none; margin: 14px 0 0; border-style: dashed; color: var(--accent); }
+label.btn { display: inline-flex; align-items: center; }
+.field input[type="text"] {
+  font: inherit; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); min-height: 44px;
+}
+.paste {
+  width: 100%; font: .85rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); resize: vertical; margin-top: 4px;
+}
+.status { align-self: center; color: var(--muted); }
+.prompt-preview {
+  white-space: pre-wrap; word-break: break-word; font-size: .78rem; max-height: 320px; overflow: auto;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px;
+}
+details summary { cursor: pointer; padding: 6px 0; color: var(--muted); }
+.report { margin-top: 8px; }
+.issues { margin: 6px 0; padding-left: 20px; font-size: .88rem; }
+.issues li { margin: 3px 0; word-break: break-word; }
+.imp-link { text-decoration: none; color: inherit; }

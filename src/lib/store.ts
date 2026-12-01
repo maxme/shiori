@@ -17,9 +17,12 @@ export function get<T>(key: string, fallback: T): T {
   return Array.isArray(fallback) ? (readArr(key) as unknown as T) : read(key, fallback);
 }
 
-export function set<T>(key: string, value: T) {
-  try { localStorage.setItem('jpr:' + key, JSON.stringify(value)); } catch { /* stockage indisponible */ }
+/** Enregistre et prévient les composants abonnés. Renvoie false si le stockage a échoué (plein, indisponible). */
+export function set<T>(key: string, value: T): boolean {
+  let ok = true;
+  try { localStorage.setItem('jpr:' + key, JSON.stringify(value)); } catch { ok = false; }
   listeners.get(key)?.forEach(fn => fn());
+  return ok;
 }
 
 export function useStored<T>(key: string, fallback: T): [T, (v: T) => void] {
