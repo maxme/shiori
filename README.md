@@ -32,6 +32,7 @@ npm run build      # textes → validation → TypeScript → dist/
   Les textes importés restent dans le navigateur (sauvegarde / restauration en .json).
 - **Thème** clair, sombre ou automatique (suit le système), bouton ☾ rapide dans la bibliothèque.
 - Réglages et progression sauvegardés dans le navigateur (localStorage).
+- **Compte et synchro** (facultatif, réglages) : connexion par email et mot de passe, données synchronisées entre appareils via PocketBase (voir [`server/README.md`](server/README.md)). Sans compte, rien ne quitte l'appareil.
 
 ## Organisation
 ```

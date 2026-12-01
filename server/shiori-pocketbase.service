@@ -1,0 +1,16 @@
+# /etc/systemd/system/shiori-pocketbase.service
+# Installation : voir server/README.md
+[Unit]
+Description=PocketBase (Shiori, synchro et comptes)
+After=network.target
+
+[Service]
+User=pocketbase
+Group=pocketbase
+WorkingDirectory=/opt/pocketbase
+ExecStart=/opt/pocketbase/pocketbase serve --http=127.0.0.1:8090
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

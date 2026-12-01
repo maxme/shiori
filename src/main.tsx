@@ -7,6 +7,7 @@ import { Settings } from './components/Settings';
 import { Import } from './components/Import';
 import { useSavedWords, useSettings } from './lib/store';
 import { fontDef, fontStack, loadFont } from './lib/fonts';
+import { initSync } from './lib/sync';
 import './style.css';
 
 const useHash = () => {
@@ -56,6 +57,7 @@ function App() {
 }
 
 render(<App />, document.getElementById('app')!);
+initSync();
 
 // Hors ligne : le service worker garde l'app et les textes en cache (seulement en production)
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {

@@ -18,12 +18,43 @@ export function get<T>(key: string, fallback: T): T {
   return Array.isArray(fallback) ? (readArr(key) as unknown as T) : read(key, fallback);
 }
 
+// Date de dernière modification de chaque clé : sert à la synchro (le plus récent gagne)
+const TIMES_KEY = 'jpr:times';
+function readTimes(): Record<string, number> {
+  try { return JSON.parse(localStorage.getItem(TIMES_KEY) || '{}'); } catch { return {}; }
+}
+export function getTime(key: string): number { return readTimes()[key] ?? 0; }
+function writeTime(key: string, t: number) {
+  try { localStorage.setItem(TIMES_KEY, JSON.stringify({ ...readTimes(), [key]: t })); } catch { /* stockage plein */ }
+}
+
+type ChangeFn = (key: string) => void;
+const changeHandlers = new Set<ChangeFn>();
+/** Appelé à chaque modification locale (pas pour les valeurs reçues de la synchro) */
+export function onLocalChange(fn: ChangeFn): () => void {
+  changeHandlers.add(fn);
+  return () => { changeHandlers.delete(fn); };
+}
+
+/** Lit la valeur brute stockée (JSON) pour une clé, ou null */
+export function getRaw(key: string): string | null {
+  try { return localStorage.getItem('jpr:' + key); } catch { return null; }
+}
+
 /** Enregistre et prévient les composants abonnés. Renvoie false si le stockage a échoué (plein, indisponible). */
 export function set<T>(key: string, value: T): boolean {
   let ok = true;
-  try { localStorage.setItem('jpr:' + key, JSON.stringify(value)); } catch { ok = false; }
+  const t = Date.now();
+  try { localStorage.setItem('jpr:' + key, JSON.stringify(value)); writeTime(key, t); } catch { ok = false; }
   listeners.get(key)?.forEach(fn => fn());
+  if (ok) changeHandlers.forEach(fn => fn(key));
   return ok;
+}
+
+/** Valeur reçue de la synchro : on l'écrit avec sa date d'origine, sans la renvoyer au serveur */
+export function setFromRemote(key: string, raw: string, t: number): void {
+  try { localStorage.setItem('jpr:' + key, raw); writeTime(key, t); } catch { return; }
+  listeners.get(key)?.forEach(fn => fn());
 }
 
 export function useStored<T>(key: string, fallback: T): [T, (v: T) => void] {

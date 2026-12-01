@@ -3,6 +3,7 @@ import { useSettings, DEFAULT_SETTINGS, type FuriganaMode, type Theme } from '..
 import { useWanikani, syncWanikani, knownKanji, EMPTY_WK } from '../lib/wanikani';
 import { speak, ttsAvailable } from '../lib/tts';
 import { FONTS, fontDef, fontStack, loadPreview } from '../lib/fonts';
+import { Account } from './Account';
 
 const SAMPLE = '日本語を読みましょう。';
 
@@ -105,6 +106,8 @@ export function Settings() {
           : 'Ouvre l\'app une fois avec une connexion pour qu\'elle s\'enregistre sur cet appareil.'}</p>
         <p class="muted small">Pour l'installer comme une app : sur iPhone, Partager → « Sur l'écran d'accueil » ; sur Android, menu ⋮ → « Installer l'application ». L'audio dépend de la voix japonaise de l'appareil et fonctionne en général sans réseau.</p>
       </section>
+
+      <Account />
 
       <section class="panel">
         <h2>WaniKani <span class="muted small">(option)</span></h2>

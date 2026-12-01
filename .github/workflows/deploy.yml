@@ -18,6 +18,8 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_PB_URL: ${{ vars.PB_URL }}   # ex. https://pb.menhiru.com (Settings → Variables)
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
       - id: deployment
