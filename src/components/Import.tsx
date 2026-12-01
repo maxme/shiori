@@ -28,14 +28,15 @@ export function Import() {
   // nettoyage du HTML une seule fois par collage (le document peut être très long)
   const cleaned = useMemo(() => (mode === 'html' && pageHtml.trim() ? cleanHtml(pageHtml) : null), [mode, pageHtml]);
   const currentPrompt = mode === 'existing'
-    ? buildPromptExisting({ level: opts.level, text: existing, words: opts.words, grammar: opts.grammar })
+    ? buildPromptExisting({ text: existing, words: opts.words, grammar: opts.grammar })
     : mode === 'html'
-      ? buildPromptHtml({ level: opts.level, content: cleaned?.text ?? '', words: opts.words, grammar: opts.grammar })
+      ? buildPromptHtml({ content: cleaned?.text ?? '', words: opts.words, grammar: opts.grammar })
       : buildPrompt(opts);
 
   useEffect(() => { loadBuiltinLibrary().then(l => setBuiltinIds(l.map(t => t.id)), () => {}); }, []);
 
-  const check = () => { setResult(analyze(raw, builtinIds)); flash('save')(''); flash('fix')(''); };
+  // Modes « texte collé » et « HTML » : le niveau est calculé à partir du texte, pas choisi
+  const check = () => { setResult(analyze(raw, builtinIds, { autoLevel: mode !== 'generate' })); flash('save')(''); flash('fix')(''); };
   const text = result?.text;
   const ok = !!text && result.report.errors.length === 0;
   const replaces = ok && imported.some(t => t.id === text.id);
@@ -88,7 +89,7 @@ export function Import() {
         {mode === 'generate' && <p class="small muted">Complète les trous, copie le prompt, puis colle-le dans ton LLM (Claude, ChatGPT, Gemini…).</p>}
         {mode === 'existing' && <p class="small muted">Colle un texte japonais déjà écrit (article, nouvelle…). Le LLM le découpe en sections et paragraphes, ajoute les titres, le vocabulaire difficile, la grammaire et les traductions, sans changer le texte.</p>}
         {mode === 'html' && <p class="small muted">Copie le code HTML d'une page japonaise (clic droit sur la page › Afficher le code source, puis tout copier, ou l'inspecteur sur l'article). Le LLM garde le texte et les illustrations, retire le superflu (menus, pubs, liens…) et découpe l'article comme ci-dessus.</p>}
-        <div class="field">
+        {mode === 'generate' && <div class="field">
           <span>Niveau</span>
           <div class="seg" role="radiogroup" aria-label="Niveau">
             {LEVELS.map(l => (
@@ -96,7 +97,8 @@ export function Import() {
                 onClick={() => setOpts({ ...opts, level: l })}>{l}</button>
             ))}
           </div>
-        </div>
+        </div>}
+        {mode !== 'generate' && <p class="small muted">Le niveau JLPT est calculé automatiquement à l'import, d'après le vocabulaire et la grammaire du texte.</p>}
         {mode === 'generate' && <label class="field">
           <span>Sujet</span>
           <input type="text" value={opts.subject} placeholder="ex. un week-end à Kyoto, la solution d'un jeu, une recette…"
@@ -183,6 +185,7 @@ export function Import() {
                 {text.sections.reduce((n, s) => n + s.paragraphs.length, 0)} paragraphes · {Object.keys(text.vocab).length} mots · {Object.keys(text.grammar).length} points de grammaire
               </div>
             </div>
+            {result?.levelNote && <p class="muted small">{result.levelNote}</p>}
             <div class="actions">
               <button class="btn primary" onClick={add}>{replaces ? 'Remplacer le texte existant' : 'Ajouter à la bibliothèque'}</button>
             </div>

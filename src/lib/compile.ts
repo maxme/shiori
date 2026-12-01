@@ -145,6 +145,29 @@ export function validateText(t: Text, report: Report = { errors: [], warnings: [
   return report;
 }
 
+const JLPT_LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
+
+/**
+ * Niveau JLPT d'un texte d'après les étiquettes de ses fiches (vocabulaire « jlpt », grammaire « level »).
+ * Règle : le niveau le plus fréquent parmi les étiquettes ; en cas d'égalité, le plus difficile.
+ * Renvoie null s'il y a moins de 3 étiquettes (pas assez pour estimer).
+ */
+export function estimateLevel(t: Text): { level: string; tags: number } | null {
+  const counts = new Map<string, number>();
+  const add = (l?: string | null) => { if (l && JLPT_LEVELS.includes(l)) counts.set(l, (counts.get(l) ?? 0) + 1); };
+  Object.values(t.vocab ?? {}).forEach(v => add(v.jlpt));
+  Object.values(t.grammar ?? {}).forEach(g => add(g.level));
+  const tags = [...counts.values()].reduce((a, b) => a + b, 0);
+  if (tags < 3) return null;
+  let best = '', bestN = -1;
+  for (const l of JLPT_LEVELS) {
+    const n = counts.get(l) ?? 0;
+    // JLPT_LEVELS va du plus facile (N5) au plus difficile (N1) : « >= » garde le plus difficile en cas d'égalité
+    if (n > 0 && n >= bestN) { best = l; bestN = n; }
+  }
+  return { level: best, tags };
+}
+
 export function libraryEntry(text: Text): LibraryEntry {
   return {
     id: text.id, title: text.title, level: text.level, description: text.description,

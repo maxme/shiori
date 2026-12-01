@@ -1,4 +1,4 @@
-Tu vas préparer un texte japonais déjà écrit pour la lecture, pour un francophone qui apprend le japonais (niveau visé : JLPT {{NIVEAU}}). Le texte sera importé dans un lecteur qui affiche les furigana, rend les mots et la grammaire cliquables, fait apparaître la traduction française de chaque paragraphe et propose des questions de compréhension.
+Tu vas préparer un texte japonais déjà écrit pour la lecture, pour un francophone qui apprend le japonais. Le texte sera importé dans un lecteur qui affiche les furigana, rend les mots et la grammaire cliquables, fait apparaître la traduction française de chaque paragraphe et propose des questions de compréhension.
 
 Source du texte (le texte japonais d'origine doit rester tel quel, entre les lignes `<<<` et `>>>`) :
 
@@ -27,7 +27,7 @@ Réponds UNIQUEMENT avec un objet JSON valide, dans un seul bloc ```json, sans t
 {
   "id": "identifiant-court",              // minuscules, chiffres, tirets (ex. "article-onsen-01")
   "title": { "ja": "…", "fr": "…" },      // titre japonais court (sans balisage) et sa traduction
-  "level": "{{NIVEAU}}",
+  "level": "N4",                          // ton estimation du niveau du texte (N5 à N1), voir « Niveau »
   "description": "Une phrase en français qui résume le texte.",
   "source": { "label": "…", "url": "…" },  // optionnel : site ou article d'origine
   "vocab": {
@@ -78,14 +78,18 @@ Règles impératives (le lecteur refuse le texte sinon) :
 6. Les champs "word", "reading", "pattern" et les exemples de grammaire ne sont PAS balisés : texte japonais normal.
 7. Échappe correctement le JSON (guillemets doubles, pas de virgule finale, pas de commentaire). Un guillemet double à l'intérieur d'une chaîne doit être échappé.
 
+## Niveau
+
+Estime le niveau JLPT du texte (N5 à N1) d'après son vocabulaire et sa grammaire, et écris-le dans "level". Étiquette chaque fiche de vocabulaire ("jlpt") et chaque point de grammaire ("level") avec son niveau JLPT réel : l'application calcule le niveau du texte à partir de ces étiquettes. Sois précis plutôt que flatteur. Mets "jlpt": null pour un mot hors JLPT.
+
 ## Découpage et contenu attendu
 
 - Sections : découpe le texte d'origine en 2 à 6 sections selon son fil (épisodes, thèmes, moments). Chaque section a un titre court, en japonais, et sa traduction.
 - Paragraphes : garde les paragraphes du texte d'origine. Si un paragraphe fait plus de 4 phrases, coupe-le en sous-paragraphes au point le plus naturel (fin de phrase, changement de sujet). Chaque sous-paragraphe est une entrée de "paragraphs" avec sa traduction.
-- "vocab" : 15 à 30 fiches pour les mots utiles qui dépassent le niveau inférieur à {{NIVEAU}} (pour N4 : hors N5 ; pour N3 : hors N5/N4 ; pour N2 : hors N5 à N3 ; pour N1 : hors N5 à N2). "word" à la forme du dictionnaire, "reading" de ce mot, "fr" en quelques mots, "jlpt" = niveau du mot ("N3", "N2"…) ou null s'il est hors JLPT. Dans le texte, entoure chaque occurrence importante du mot avec `{…#id}`, même conjuguée (`{食[た]べました#taberu}`). Ne touche pas au reste.
-- "grammar" : 4 à 8 points de grammaire présents dans le texte, du niveau {{NIVEAU}} ou un peu au-dessus, qui sont utiles à apprendre. Entoure-les avec `{…@id}` (seulement la partie grammaticale et ce qui la porte, ex. `{行[い]っても@te-mo}`). Explication claire en français et 2 exemples courts, différents du texte.
+- "vocab" : 15 à 30 fiches pour les mots utiles qui dépassent le niveau inférieur à ton estimation (pour un texte N4 : hors N5 ; pour N3 : hors N5/N4 ; pour N2 : hors N5 à N3 ; pour N1 : hors N5 à N2). "word" à la forme du dictionnaire, "reading" de ce mot, "fr" en quelques mots, "jlpt" = niveau du mot ("N3", "N2"…) ou null s'il est hors JLPT. Dans le texte, entoure chaque occurrence importante du mot avec `{…#id}`, même conjuguée (`{食[た]べました#taberu}`). Ne touche pas au reste.
+- "grammar" : 4 à 8 points de grammaire présents dans le texte, de ton niveau estimé ou un peu au-dessus, qui sont utiles à apprendre. Entoure-les avec `{…@id}` (seulement la partie grammaticale et ce qui la porte, ex. `{行[い]っても@te-mo}`). Explication claire en français et 2 exemples courts, différents du texte.
 - "fr" de chaque paragraphe : traduction française fidèle et naturelle du passage exact.
-- "questions" : 3 à 5 questions de compréhension EN JAPONAIS, au niveau {{NIVEAU}}, sur le contenu du texte (qui, quoi, où, pourquoi, ce qui est vrai). On doit pouvoir y répondre en lisant le texte, sans la traduction. 3 ou 4 choix courts et plausibles par question, une seule bonne réponse ; "answer" est l'index de la bonne réponse dans "choices" (0 = premier choix). Varie la position de la bonne réponse. "fr" : traduction de la question puis courte explication, en citant le passage utile.
+- "questions" : 3 à 5 questions de compréhension EN JAPONAIS, au niveau estimé du texte, sur son contenu (qui, quoi, où, pourquoi, ce qui est vrai). On doit pouvoir y répondre en lisant le texte, sans la traduction. 3 ou 4 choix courts et plausibles par question, une seule bonne réponse ; "answer" est l'index de la bonne réponse dans "choices" (0 = premier choix). Varie la position de la bonne réponse. "fr" : traduction de la question puis courte explication, en citant le passage utile.
 - "id" : dérive-le du titre ou du sujet du texte, en rōmaji.
 
 Exemple de paragraphe correct (à partir d'une phrase d'origine « 船が壊れて、主人公は島の海岸に着きます。 ») :
