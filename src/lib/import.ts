@@ -28,7 +28,7 @@ const ILLUSTRATIONS_RULE = `## Illustrations (à conserver)
 La source contient peut-être des images qui illustrent le texte. Si c'est le cas, garde-les :
 - ne retiens que les images de l'article (pas les icônes, logos, publicités, boutons ni photos de profil) ;
 - ajoute chaque image dans "images" du paragraphe ou du sous-paragraphe qu'elle accompagne (le plus proche, celui qui la précède ou la suit) ;
-- "src" : l'URL absolue de l'image, en https, exactement telle qu'elle figure dans le HTML (attribut src ou data-src). Ne la modifie pas, ne la télécharge pas, n'en invente aucune. Si elle est relative ou en data: (image intégrée), omets cette image ;
+- "src" : l'adresse https de l'image, exactement telle qu'elle figure dans le texte fourni (dans ![…](adresse)). Ne la modifie pas, ne la télécharge pas, n'en invente aucune ;
 - "alt" : courte description de l'image ;
 - "fr" : courte légende en français ;
 - si la page n'a aucune image d'article, n'ajoute aucun champ "images".
@@ -43,15 +43,15 @@ export const buildPromptExisting = ({ level, text, words = '', grammar = '' }: E
   .replaceAll('{{ILLUSTRATIONS}}', '')
   .replaceAll('{{SOURCE}}', () => text.trim()); // en dernier, et sans interprétation des « $ » du texte
 
-/** Prompt pour du HTML copié d'une page : le LLM garde le texte et les illustrations, et retire le superflu */
-export const buildPromptHtml = ({ level, html, words = '', grammar = '' }: Omit<ExistingPromptOptions, 'text'> & { html: string }) => existingTemplate
+/** Prompt pour une page web copiée : `content` est déjà nettoyé (cleanHtml) : texte, titres « ## » et images « ![alt](url) » */
+export const buildPromptHtml = ({ level, content, words = '', grammar = '' }: Omit<ExistingPromptOptions, 'text'> & { content: string }) => existingTemplate
   .replaceAll('{{NIVEAU}}', level)
   .replaceAll('{{MOTS}}', words.trim() || 'au choix')
   .replaceAll('{{GRAMMAIRE}}', grammar.trim() || 'au choix, selon le niveau')
   .replaceAll('{{ILLUSTRATIONS}}', ILLUSTRATIONS_RULE)
-  .replaceAll('{{SOURCE}}', () => `Le texte ci-dessous est du HTML copié depuis une page web. Extrais-en l'article : son texte japonais et ses illustrations. Retire tout le reste (le « fluff ») : menus, navigation, fil d'Ariane, publicités, pieds de page, liens « à lire aussi » ou « articles liés », boutons de partage, commentaires, cookies, scripts et styles, balises sans contenu. Si le HTML ne contient aucun texte japonais, réponds seulement par une phrase en français qui le dit, sans JSON.
+  .replaceAll('{{SOURCE}}', () => `Le texte ci-dessous est l'article d'une page web, déjà nettoyé : les titres commencent par « ## », les images sont écrites ![description](adresse). Garde le texte japonais et les images (adresse telle quelle). S'il reste un morceau de menu, de publicité ou de lien hors article, retire-le.
 
-${html.trim()}`);
+${content.trim()}`);
 
 /** Exemple de texte complet au format JSON, valide (sert d'aide à la rédaction, vérifié par l'app) */
 export const EXAMPLE_TEXT = `{

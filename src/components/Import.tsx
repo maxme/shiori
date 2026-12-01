@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import { cleanHtml } from '../lib/clean-html';
 import { analyze, buildPrompt, buildPromptExisting, buildPromptHtml, correctionPrompt, EXAMPLE_TEXT, LENGTHS, removeImported, restoreBackup, saveImported, backupJson, useImported, type Analysis } from '../lib/import';
 import { loadBuiltinLibrary } from '../lib/text';
 import { download } from '../lib/download';
@@ -24,10 +25,12 @@ export function Import() {
   const [pageHtml, setPageHtml] = useState('');
   const flash = (k: keyof typeof msg) => (m: string) => setMsg(x => ({ ...x, [k]: m }));
   const needsInput = (mode === 'existing' && !existing.trim()) || (mode === 'html' && !pageHtml.trim());
+  // nettoyage du HTML une seule fois par collage (le document peut être très long)
+  const cleaned = useMemo(() => (mode === 'html' && pageHtml.trim() ? cleanHtml(pageHtml) : null), [mode, pageHtml]);
   const currentPrompt = mode === 'existing'
     ? buildPromptExisting({ level: opts.level, text: existing, words: opts.words, grammar: opts.grammar })
     : mode === 'html'
-      ? buildPromptHtml({ level: opts.level, html: pageHtml, words: opts.words, grammar: opts.grammar })
+      ? buildPromptHtml({ level: opts.level, content: cleaned?.text ?? '', words: opts.words, grammar: opts.grammar })
       : buildPrompt(opts);
 
   useEffect(() => { loadBuiltinLibrary().then(l => setBuiltinIds(l.map(t => t.id)), () => {}); }, []);
@@ -120,6 +123,9 @@ export function Import() {
               placeholder="Colle ici le HTML copié depuis la page (il peut être long)."
               onInput={e => setPageHtml((e.target as HTMLTextAreaElement).value)} />
           </label>
+        )}
+        {cleaned && (
+          <p class="small muted">Nettoyé avant envoi : {cleaned.before.toLocaleString('fr-FR')} → {cleaned.after.toLocaleString('fr-FR')} caractères, {cleaned.images} image(s) gardée(s).</p>
         )}
         <label class="field">
           <span>Mots à inclure <span class="muted small">(optionnel)</span></span>
