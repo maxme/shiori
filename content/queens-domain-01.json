@@ -1,0 +1,236 @@
+{
+ "id": "queens-domain-01",
+ "title": { "ja": "クイーンズ・ドメイン ①", "fr": "Queen's Domain — Du naufrage à l'Épée sacrée" },
+ "level": "N4",
+ "description": "Solution du début du jeu, jusqu'au boss du sanctuaire d'Endu.",
+ "source": { "label": "DigitalTQ — Endu Shrine (Part One) Walkthrough", "url": "https://www.digitaltq.com/game/queens-domain/endu-shrine-part-one-walkthrough" },
+ "vocab": {
+  "shujinkou":  { "word": "主人公", "reading": "しゅじんこう", "fr": "héros, personnage principal" },
+  "kaigan":     { "word": "海岸", "reading": "かいがん", "fr": "côte, rivage" },
+  "taichou":    { "word": "隊長", "reading": "たいちょう", "fr": "commandant, chef d'unité" },
+  "ken":        { "word": "剣", "reading": "けん", "fr": "épée" },
+  "seiken":     { "word": "聖剣", "reading": "せいけん", "fr": "épée sacrée" },
+  "yari":       { "word": "槍", "reading": "やり", "fr": "lance" },
+  "konbou":     { "word": "こん棒", "reading": "こんぼう", "fr": "massue, gourdin" },
+  "buki":       { "word": "武器", "reading": "ぶき", "fr": "arme" },
+  "soubi":      { "word": "装備する", "reading": "そうびする", "fr": "équiper" },
+  "heishi":     { "word": "兵士", "reading": "へいし", "fr": "soldat" },
+  "senshi":     { "word": "戦士", "reading": "せんし", "fr": "guerrier" },
+  "reibyou":    { "word": "霊廟", "reading": "れいびょう", "fr": "mausolée" },
+  "shinden":    { "word": "神殿", "reading": "しんでん", "fr": "temple, sanctuaire" },
+  "yakusou":    { "word": "薬草", "reading": "やくそう", "fr": "herbe médicinale" },
+  "takibi":     { "word": "たき火", "reading": "たきび", "fr": "feu de camp" },
+  "ido":        { "word": "井戸", "reading": "いど", "fr": "puits" },
+  "mon":        { "word": "門", "reading": "もん", "fr": "portail" },
+  "jidou":      { "word": "自動", "reading": "じどう", "fr": "automatique" },
+  "tairyoku":   { "word": "体力", "reading": "たいりょく", "fr": "points de vie, endurance" },
+  "kaifuku":    { "word": "回復する", "reading": "かいふくする", "fr": "récupérer, se rétablir" },
+  "teki":       { "word": "敵", "reading": "てき", "fr": "ennemi" },
+  "gake":       { "word": "崖", "reading": "がけ", "fr": "falaise" },
+  "ryougawa":   { "word": "両側", "reading": "りょうがわ", "fr": "les deux côtés" },
+  "tobioriru":  { "word": "飛び降りる", "reading": "とびおりる", "fr": "sauter (vers le bas)" },
+  "hane":       { "word": "羽", "reading": "はね", "fr": "ailes, plumes" },
+  "hirogeru":   { "word": "広げる", "reading": "ひろげる", "fr": "déployer, étendre" },
+  "kougeki":    { "word": "攻撃", "reading": "こうげき", "fr": "attaque" },
+  "utsu":       { "word": "撃つ", "reading": "うつ", "fr": "tirer (projectile)" },
+  "mushi":      { "word": "無視する", "reading": "むしする", "fr": "ignorer" },
+  "gaikotsu":   { "word": "骸骨", "reading": "がいこつ", "fr": "squelette" },
+  "kiku":       { "word": "効く", "reading": "きく", "fr": "être efficace, faire effet" },
+  "taosu":      { "word": "倒す", "reading": "たおす", "fr": "vaincre, abattre" },
+  "kibako":     { "word": "木箱", "reading": "きばこ", "fr": "caisse en bois" },
+  "takarabako": { "word": "宝箱", "reading": "たからばこ", "fr": "coffre au trésor" },
+  "tobira":     { "word": "扉", "reading": "とびら", "fr": "porte" },
+  "ana":        { "word": "穴", "reading": "あな", "fr": "trou" },
+  "tsuuro":     { "word": "通路", "reading": "つうろ", "fr": "couloir, passage" },
+  "omamori":    { "word": "お守り", "reading": "おまもり", "fr": "amulette, porte-bonheur" },
+  "inochi":     { "word": "命", "reading": "いのち", "fr": "vie" },
+  "doku":       { "word": "毒", "reading": "どく", "fr": "poison" },
+  "sabiru":     { "word": "さびる", "reading": "さびる", "fr": "rouiller (さびた = rouillé)" },
+  "mamorite":   { "word": "守り手", "reading": "まもりて", "fr": "gardien" },
+  "okimono":    { "word": "置物", "reading": "おきもの", "fr": "bibelot, figurine" },
+  "oku":        { "word": "奥", "reading": "おく", "fr": "le fond, l'intérieur" },
+  "idou":       { "word": "移動する", "reading": "いどうする", "fr": "se déplacer" }
+ },
+ "grammar": {
+  "to-cond": {
+   "pattern": "〜と", "level": "N4",
+   "fr": "Condition « automatique » : quand A se produit, B suit toujours ou naturellement. Forme neutre + と. On ne peut pas le faire suivre d'un ordre ou d'une demande.",
+   "examples": [
+    { "ja": "細い道を上ると、隊長がいます。", "fr": "Quand on monte le petit chemin, il y a le commandant." },
+    { "ja": "春になると、桜が咲きます。", "fr": "Quand vient le printemps, les cerisiers fleurissent." }
+   ]
+  },
+  "tara": {
+   "pattern": "〜たら", "level": "N4",
+   "fr": "« Si / une fois que A… ». Forme en た + ら. Contrairement à と, la suite peut être un ordre, un conseil ou une intention.",
+   "examples": [
+    { "ja": "敵が羽を広げたら、後ろへ下がってください。", "fr": "Quand l'ennemi déploie ses ailes, recule." },
+    { "ja": "駅に着いたら、電話してください。", "fr": "Quand tu arrives à la gare, appelle-moi." }
+   ]
+  },
+  "sou-hearsay": {
+   "pattern": "〜そうです（伝聞）", "level": "N4",
+   "fr": "Ouï-dire : « il paraît que… ». Forme neutre + そうです. On précise souvent la source avec 〜によると (« d'après… »). À ne pas confondre avec 〜そう (apparence) : 雨が降りそうです = « on dirait qu'il va pleuvoir ».",
+   "examples": [
+    { "ja": "隊長によると、兵士たちは帰ってこなかったそうです。", "fr": "D'après le commandant, les soldats ne sont pas revenus." },
+    { "ja": "天気予報によると、明日は雨だそうです。", "fr": "D'après la météo, il pleuvra demain." }
+   ]
+  },
+  "hou-ga-ii": {
+   "pattern": "〜たほうがいい", "level": "N4",
+   "fr": "Conseil : « tu ferais mieux de… ». Forme en た + ほうがいい (forme négative : 〜ないほうがいい).",
+   "examples": [
+    { "ja": "よくセーブしたほうがいいです。", "fr": "Tu ferais mieux de sauvegarder souvent." },
+    { "ja": "夜は一人で行かないほうがいいです。", "fr": "Mieux vaut ne pas y aller seul la nuit." }
+   ]
+  },
+  "te-oku": {
+   "pattern": "〜ておく", "level": "N4",
+   "fr": "Faire quelque chose à l'avance, en prévision. Forme en て + おく (à l'oral : 〜とく).",
+   "examples": [
+    { "ja": "薬草を取っておきましょう。", "fr": "Ramassons les herbes (pour plus tard)." },
+    { "ja": "旅行の前にホテルを予約しておきます。", "fr": "Je réserve l'hôtel avant le voyage." }
+   ]
+  },
+  "potential": {
+   "pattern": "Forme potentielle", "level": "N4",
+   "fr": "« Pouvoir ». Groupe 1 : う → える（もらう → もらえる）. Groupe 2 : る → られる（出る → 出られる）. する → できる.",
+   "examples": [
+    { "ja": "武器は三つまで装備できます。", "fr": "On peut équiper jusqu'à trois armes." },
+    { "ja": "セーブポイントの近くに出られます。", "fr": "On peut ressortir près du point de sauvegarde." }
+   ]
+  },
+  "nagara": {
+   "pattern": "〜ながら", "level": "N4",
+   "fr": "Deux actions simultanées faites par le même sujet. Radical en ます + ながら. L'action principale est à la fin.",
+   "examples": [
+    { "ja": "よけながらナイフを投げます。", "fr": "On lance des couteaux en esquivant." },
+    { "ja": "音楽を聞きながら勉強します。", "fr": "J'étudie en écoutant de la musique." }
+   ]
+  },
+  "te-kara": {
+   "pattern": "〜てから", "level": "N5–N4",
+   "fr": "« Après avoir fait A, (faire) B » — insiste sur l'ordre des actions. Forme en て + から.",
+   "examples": [
+    { "ja": "一匹ずつ倒してから、鍵を取ってください。", "fr": "Après les avoir vaincus un par un, prends la clé." }
+   ]
+  },
+  "ato-de": {
+   "pattern": "〜たあとで", "level": "N4",
+   "fr": "« Après A » — insiste sur le moment. Forme en た + あとで (ou nom + のあとで).",
+   "examples": [
+    { "ja": "敵がジャンプしたあとで切ってください。", "fr": "Frappe après que l'ennemi a sauté." },
+    { "ja": "授業のあとで、図書館に行きます。", "fr": "Après le cours, je vais à la bibliothèque." }
+   ]
+  },
+  "zutsu": {
+   "pattern": "〜ずつ", "level": "N4",
+   "fr": "Quantité + ずつ : « … à la fois », « … chacun ».",
+   "examples": [
+    { "ja": "一匹ずつ倒します。", "fr": "On les vainc un par un." },
+    { "ja": "毎日少しずつ漢字を覚えます。", "fr": "J'apprends les kanji un peu chaque jour." }
+   ]
+  },
+  "you-ni": {
+   "pattern": "〜ように（比喩）", "level": "N4",
+   "fr": "Comparaison : « comme (si)… ». Forme neutre / nom + の + ように.",
+   "examples": [
+    { "ja": "空を飛ぶように移動できます。", "fr": "On peut se déplacer comme si on volait." },
+    { "ja": "子どものように笑います。", "fr": "Il rit comme un enfant." }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": { "ja": "はじめに", "fr": "Introduction" },
+   "paragraphs": [
+    {
+     "ja": "船[ふね]が壊[こわ]れて、{主人公[しゅじんこう]#shujinkou}はネアシード島[とう]の{海岸[かいがん]#kaigan}に着[つ]きます。最初[さいしょ]は何[なに]も持[も]っていません。",
+     "fr": "Le bateau a fait naufrage et le héros échoue sur la côte de l'île de Neasied. Au départ, il n'a rien."
+    }
+   ]
+  },
+  {
+   "heading": { "ja": "１．{隊長[たいちょう]#taichou}に会[あ]う", "fr": "1. Rencontrer le commandant" },
+   "paragraphs": [
+    {
+     "ja": "右[みぎ]の岩[いわ]の上[うえ]に{薬草[やくそう]#yakusou}があるので、{取[と]っておきましょう@te-oku}。細[ほそ]い道[みち]を{上[のぼ]ると@to-cond}、{たき火[び]#takibi}のそばにエコンタ{隊長[たいちょう]#taichou}がいます。{隊長[たいちょう]#taichou}と話[はな]すと、「{さびた#sabiru}短[みじか]い{剣[けん]#ken}」が{もらえます@potential}。メニューで{剣[けん]#ken}を{装備[そうび]#soubi}してください。{武器[ぶき]#buki}は三[みっ]つまで{装備[そうび]#soubi}{できます@potential}。",
+     "fr": "Il y a des herbes sur le rocher à droite : ramasse-les. En montant le petit chemin, tu trouves le commandant Ekonta près d'un feu de camp. Quand tu lui parles, il te donne une « courte épée rouillée ». Équipe-la depuis le menu. Tu peux équiper jusqu'à trois armes."
+    },
+    {
+     "ja": "{隊長[たいちょう]#taichou}{によると@sou-hearsay}、お父[とう]さんとほかの{兵士[へいし]#heishi}たちはデインポ{霊廟[れいびょう]#reibyou}に入[はい]って、{帰[かえ]ってこなかったそうです@sou-hearsay}。",
+     "fr": "D'après le commandant, ton père et d'autres soldats sont entrés dans le mausolée de Deimpo et ne sont jamais revenus."
+    },
+    {
+     "ja": "{たき火[び]#takibi}の近[ちか]くと{井戸[いど]#ido}のそばにも{薬草[やくそう]#yakusou}があります。それから、木[き]の{門[もん]#mon}を{剣[けん]#ken}で何回[なんかい]もたたいて、壊[こわ]してください。{門[もん]#mon}の向[む]こうに最初[さいしょ]のセーブポイントがあります。{自動[じどう]#jidou}セーブがないので、よく{セーブしたほうがいいです@hou-ga-ii}。休[やす]むと{体力[たいりょく]#tairyoku}が全部[ぜんぶ]{回復[かいふく]#kaifuku}しますが、{敵[てき]#teki}もまた出[で]てきます。",
+     "fr": "Il y a aussi des herbes près du feu et à côté du puits. Ensuite, frappe plusieurs fois le portail en bois avec l'épée pour le casser. Derrière se trouve le premier point de sauvegarde. Il n'y a pas de sauvegarde automatique, donc sauvegarde souvent. Te reposer rend tous tes PV, mais les ennemis réapparaissent."
+    }
+   ]
+  },
+  {
+   "heading": { "ja": "２．投[な]げナイフを手[て]に入[い]れる", "fr": "2. Obtenir les couteaux de lancer" },
+   "paragraphs": [
+    {
+     "ja": "セーブポイントから坂[さか]を上[のぼ]って、{崖[がけ]#gake}まで行[い]きます。{崖[がけ]#gake}の{両側[りょうがわ]#ryougawa}に古[ふる]いコインがあります。{崖[がけ]#gake}から{飛[と]び降[お]りる#tobioriru}と、「サイトA」に着[つ]きます。ここには虫[むし]の{敵[てき]#teki}がいます。{敵[てき]#teki}が{羽[はね]#hane}を{広[ひろ]げたら#hirogeru@tara}、少[すこ]し後[うし]ろへ下[さ]がって、ためた{攻撃[こうげき]#kougeki}をしてください。",
+     "fr": "Depuis la sauvegarde, monte la pente jusqu'à la falaise. Il y a des pièces anciennes des deux côtés. Saute de la falaise pour arriver au « Site A », où il y a des insectes. Quand ils déploient leurs ailes, recule un peu puis fais une attaque chargée."
+    },
+    {
+     "ja": "木[き]の上[うえ]の「森[もり]の目[め]」はレーザーを{撃[う]ちます#utsu}が、今[いま]は{無視[むし]#mushi}して走[はし]りましょう。道[みち]が二[ふた]つに分[わ]かれているところで、左[ひだり]の道[みち]を選[えら]んで{海岸[かいがん]#kaigan}へ行[い]きます。{海岸[かいがん]#kaigan}の{敵[てき]#teki}は速[はや]いので、{敵[てき]#teki}が{ジャンプしたあとで@ato-de}切[き]ってください。",
+     "fr": "Les « Yeux de la forêt » dans les arbres tirent des lasers : ignore-les pour l'instant et cours. À l'embranchement, prends à gauche vers le rivage. Les ennemis du rivage sont rapides : frappe-les juste après leur saut."
+    },
+    {
+     "ja": "鍵[かぎ]がかかった{神殿[しんでん]#shinden}の前[まえ]を通[とお]って、水[みず]の中[なか]の小[ちい]さい島[しま]を二[ふた]つジャンプして渡[わた]ると、「ナイフのベルト」が見[み]つかります。投[な]げナイフが三本[さんぼん]{もらえます@potential}。",
+     "fr": "Passe devant le sanctuaire fermé à clé et saute sur les deux petites îles dans l'eau : tu y trouves la « ceinture à dagues ». Elle te donne trois couteaux de lancer."
+    }
+   ]
+  },
+  {
+   "heading": { "ja": "３．{神殿[しんでん]#shinden}の鍵[かぎ]を探[さが]す", "fr": "3. Trouver la clé du sanctuaire" },
+   "paragraphs": [
+    {
+     "ja": "サイトAに戻[もど]って、ナイフで「森[もり]の目[め]」を{倒[たお]しましょう#taosu}。{骸骨[がいこつ]#gaikotsu}の近[ちか]くのコインを{取[と]ると@to-cond}、{骸骨[がいこつ]#gaikotsu}の{戦士[せんし]#senshi}が出[で]てきます。{剣[けん]#ken}があまり{効[き]かない#kiku}ので、{敵[てき]#teki}が{攻撃[こうげき]#kougeki}した{あとで@ato-de}、ためた{攻撃[こうげき]#kougeki}をするといいです。{木箱[きばこ]#kibako}は何回[なんかい]もたたくと壊[こわ]れて、中[なか]にエリクサーやコインや{薬草[やくそう]#yakusou}が入[はい]っています。",
+     "fr": "Retourne au Site A et abats les « Yeux de la forêt » avec tes couteaux. Si tu prends la pièce près du squelette, un guerrier squelette apparaît. L'épée lui fait peu de dégâts : fais une attaque chargée juste après son attaque. Si tu frappes plusieurs fois la caisse en bois, elle se casse : elle contient un élixir, une pièce et des herbes."
+    },
+    {
+     "ja": "二[ふた]つの{たき火[び]#takibi}の間[あいだ]に小[ちい]さい入[い]り口[ぐち]がありますが、閉[し]まっています。{扉[とびら]#tobira}の前[まえ]の窓[まど]の{穴[あな]#ana}にナイフを投[な]げると、開[あ]きます。右[みぎ]の{扉[とびら]#tobira}から地下[ちか]へ入[はい]りましょう。",
+     "fr": "Entre les deux feux, il y a une petite entrée, mais elle est fermée. Lance un couteau dans le trou de la fenêtre devant la porte pour l'ouvrir. Entre sous terre par la porte de droite."
+    },
+    {
+     "ja": "{通路[つうろ]#tsuuro}の終[お]わりで左[ひだり]を見[み]ると、壁[かべ]に「森[もり]の目[め]」がたくさんあります。ナイフで{倒[たお]してください#taosu}。右[みぎ]の{宝箱[たからばこ]#takarabako}には「木[き]の{こん棒[ぼう]#konbou}」が入[はい]っています。重[おも]くて遅[おそ]いですが、{骸骨[がいこつ]#gaikotsu}によく{効[き]きます#kiku}。",
+     "fr": "Au bout du couloir, en regardant à gauche, tu vois beaucoup d'« Yeux de la forêt » sur le mur. Abats-les aux couteaux. Le coffre à droite contient la « massue en bois ». Elle est lourde et lente, mais très efficace contre les squelettes."
+    },
+    {
+     "ja": "左[ひだり]のトンネルを進[すす]むと、{敵[てき]#teki}がたくさんいる部屋[へや]に着[つ]きます。{一匹[いっぴき]ずつ@zutsu}{倒[たお]して#taosu}{から@te-kara}、「エンドゥ{神殿[しんでん]#shinden}の鍵[かぎ]」を取[と]ってください。左[ひだり]の{宝箱[たからばこ]#takarabako}には「{命[いのち]#inochi}の{お守[まも]り#omamori}」があります。そのあと、木[き]のエレベーターのハンドルをたたくと、上[うえ]に上[あ]がって、最初[さいしょ]のセーブポイントの近[ちか]くに{出[で]られます@potential}。",
+     "fr": "Avance dans le tunnel de gauche jusqu'à une salle pleine d'ennemis. Tue-les un par un, puis prends la « clé du sanctuaire d'Endu ». Le coffre de gauche contient l'« amulette de vie ». Ensuite, frappe la manivelle de l'ascenseur en bois : tu remontes et tu peux ressortir près du premier point de sauvegarde."
+    }
+   ]
+  },
+  {
+   "heading": { "ja": "４．{神殿[しんでん]#shinden}を開[あ]ける", "fr": "4. Ouvrir le sanctuaire" },
+   "paragraphs": [
+    {
+     "ja": "セーブポイントの上[うえ]の階段[かいだん]を上[のぼ]ると、{毒[どく]#doku}のあるムカデがいます。その近[ちか]くの{宝箱[たからばこ]#takarabako}に「{さびた#sabiru}{槍[やり]#yari}」が入[はい]っています。それから{海岸[かいがん]#kaigan}を歩[ある]いて{神殿[しんでん]#shinden}まで行[い]って、鍵[かぎ]を使[つか]いましょう。",
+     "fr": "Monte l'escalier au-dessus de la sauvegarde : il y a un mille-pattes venimeux. Le coffre tout près contient une « lance rouillée ». Puis longe la côte jusqu'au sanctuaire et utilise la clé."
+    }
+   ]
+  },
+  {
+   "heading": { "ja": "５．ボス：{神殿[しんでん]#shinden}の{守[まも]り手[て]#mamorite}", "fr": "5. Boss : le Gardien du sanctuaire" },
+   "paragraphs": [
+    {
+     "ja": "{薬草[やくそう]#yakusou}を四[よっ]つか五[いつ]つ持[も]って行[い]ってください。ボスは近[ちか]くで手[て]をふる{攻撃[こうげき]#kougeki}と、ためた強[つよ]い{攻撃[こうげき]#kougeki}をします。手[て]をふる{攻撃[こうげき]#kougeki}のすぐあとで切[き]って、{よけながら@nagara}ナイフを投[な]げるといいです。勝[か]つと「石[いし]のアヒルの{置物[おきもの]#okimono}」が{もらえます@potential}。",
+     "fr": "Prends 4 ou 5 herbes. Le boss fait un coup de griffe de près et une puissante attaque chargée. Frappe juste après le coup de griffe et lance des couteaux en esquivant. Si tu gagnes, tu reçois une « figurine de canard en pierre »."
+    }
+   ]
+  },
+  {
+   "heading": { "ja": "６．{聖剣[せいけん]#seiken}エンドゥ", "fr": "6. L'Épée sacrée Endu" },
+   "paragraphs": [
+    {
+     "ja": "{奥[おく]#oku}へ進[すす]むと、「{聖剣[せいけん]#seiken}エンドゥ」が見[み]つかります。この{剣[けん]#ken}を{装備[そうび]#soubi}すると、空[そら]を{飛[と]ぶように@you-ni}遠[とお]くまで{移動[いどう]#idou}{できます@potential}。最後[さいご]に、セーブポイントに戻[もど]って休[やす]んでください。古[ふる]いコインは、どのセーブポイントからでも「ウンバダの店[みせ]」で使[つか]えます。",
+     "fr": "En avançant au fond, tu trouves l'« Épée sacrée Endu ». Quand tu l'équipes, tu peux aller très loin comme si tu volais. Pour finir, retourne à la sauvegarde et repose-toi. Tu peux dépenser les pièces anciennes au « magasin d'Umbada » depuis n'importe quel point de sauvegarde."
+    }
+   ]
+  }
+ ]
+}

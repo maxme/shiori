@@ -1,0 +1,41 @@
+import { render } from 'preact';
+import { useEffect, useState } from 'preact/hooks';
+import { Library } from './components/Library';
+import { Reader } from './components/Reader';
+import { Words } from './components/Words';
+import { Settings } from './components/Settings';
+import { useSavedWords } from './lib/store';
+import './style.css';
+
+const useHash = () => {
+  const [h, setH] = useState(location.hash || '#/');
+  useEffect(() => {
+    const fn = () => { setH(location.hash || '#/'); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', fn);
+    return () => window.removeEventListener('hashchange', fn);
+  }, []);
+  return h;
+};
+
+function App() {
+  const hash = useHash();
+  const [words] = useSavedWords();
+  const text = hash.match(/^#\/t\/([\w-]+)/);
+  const page = text ? <Reader id={text[1]} />
+    : hash.startsWith('#/mots') ? <Words />
+    : hash.startsWith('#/reglages') ? <Settings />
+    : <Library />;
+  const tab = text || hash === '#/' ? 'lib' : hash.startsWith('#/mots') ? 'words' : 'settings';
+  return (
+    <>
+      <main>{page}</main>
+      <nav class="tabbar">
+        <a href="#/" class={tab === 'lib' ? 'on' : ''}><span>📚</span>Textes</a>
+        <a href="#/mots" class={tab === 'words' ? 'on' : ''}><span>★</span>Mes mots{words.length > 0 && <b class="count">{words.length}</b>}</a>
+        <a href="#/reglages" class={tab === 'settings' ? 'on' : ''}><span>⚙</span>Réglages</a>
+      </nav>
+    </>
+  );
+}
+
+render(<App />, document.getElementById('app')!);

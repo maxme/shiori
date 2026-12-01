@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Texte du lecteur japonais (format final, public/texts/*.json)",
+  "type": "object",
+  "required": ["id", "title", "level", "vocab", "grammar", "sections"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "$ref": "#/$defs/bilingual" },
+    "level": { "type": "string" },
+    "description": { "type": "string" },
+    "source": { "type": "object", "properties": { "label": { "type": "string" }, "url": { "type": "string" } } },
+    "vocab": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "required": ["word", "reading", "fr"],
+        "properties": {
+          "word": { "type": "string" }, "reading": { "type": "string" }, "fr": { "type": "string" },
+          "jlpt": { "type": ["string", "null"] }, "note": { "type": "string" }
+        }
+      }
+    },
+    "grammar": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "required": ["pattern", "fr"],
+        "properties": {
+          "pattern": { "type": "string" }, "level": { "type": "string" }, "fr": { "type": "string" },
+          "examples": { "type": "array", "items": { "$ref": "#/$defs/bilingual" } }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["heading", "paragraphs"],
+        "properties": {
+          "heading": { "type": "object", "required": ["ja", "fr"], "properties": { "ja": { "$ref": "#/$defs/segments" }, "fr": { "type": "string" } } },
+          "paragraphs": {
+            "type": "array",
+            "items": { "type": "object", "required": ["ja", "fr"], "properties": { "ja": { "$ref": "#/$defs/segments" }, "fr": { "type": "string" } } }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "bilingual": { "type": "object", "required": ["ja", "fr"], "properties": { "ja": { "type": "string" }, "fr": { "type": "string" } } },
+    "ruby": { "type": "object", "required": ["w", "r"], "properties": { "w": { "type": "string" }, "r": { "type": "string" } }, "additionalProperties": false },
+    "piece": { "oneOf": [{ "type": "string" }, { "$ref": "#/$defs/ruby" }] },
+    "link": {
+      "type": "object", "required": ["parts"],
+      "properties": { "v": { "type": "string" }, "g": { "type": "string" }, "parts": { "type": "array", "items": { "$ref": "#/$defs/piece" } } },
+      "additionalProperties": false
+    },
+    "segments": { "type": "array", "items": { "oneOf": [{ "$ref": "#/$defs/piece" }, { "$ref": "#/$defs/link" }] } }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "jp-reader",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run texts && vite",
+    "texts": "tsx scripts/build-texts.ts",
+    "validate": "tsx scripts/validate.ts",
+    "build": "npm run texts && npm run validate && tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "preact": "^11.2.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}

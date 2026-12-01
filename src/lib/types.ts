@@ -1,0 +1,56 @@
+// ===== Format final des textes (public/texts/*.json) =====
+
+/** Kanji (ou groupe de kanji) avec sa lecture → <ruby> */
+export interface Ruby { w: string; r: string }
+
+/** Morceau de phrase : texte brut ou kanji+lecture */
+export type Piece = string | Ruby;
+
+/** Groupe cliquable : lien vers une fiche de vocabulaire (v) et/ou de grammaire (g) */
+export interface Link { v?: string; g?: string; parts: Piece[] }
+
+export type Segment = Piece | Link;
+
+export interface Paragraph { ja: Segment[]; fr: string }
+
+export interface Section { heading: { ja: Segment[]; fr: string }; paragraphs: Paragraph[] }
+
+export interface VocabEntry {
+  word: string;        // forme du dictionnaire, ex. 飛び降りる
+  reading: string;     // ex. とびおりる
+  fr: string;
+  jlpt?: string | null; // "N3", "N2"… ou null si hors JLPT
+  note?: string;
+}
+
+export interface GrammarExample { ja: string; fr: string }
+
+export interface GrammarEntry {
+  pattern: string;     // ex. 〜と
+  level?: string;      // ex. N4
+  fr: string;          // explication
+  examples?: GrammarExample[];
+}
+
+export interface Text {
+  id: string;
+  title: { ja: string; fr: string };
+  level: string;
+  description?: string;
+  source?: { label: string; url: string };
+  vocab: Record<string, VocabEntry>;
+  grammar: Record<string, GrammarEntry>;
+  sections: Section[];
+}
+
+export interface LibraryEntry {
+  id: string;
+  title: { ja: string; fr: string };
+  level: string;
+  description?: string;
+  vocabCount: number;
+  paragraphCount: number;
+}
+
+export const isRuby = (s: Segment): s is Ruby => typeof s === 'object' && 'w' in s;
+export const isLink = (s: Segment): s is Link => typeof s === 'object' && 'parts' in s;

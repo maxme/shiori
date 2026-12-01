@@ -1,0 +1,2344 @@
+{
+ "id": "queens-domain-01",
+ "title": {
+  "ja": "クイーンズ・ドメイン ①",
+  "fr": "Queen's Domain — Du naufrage à l'Épée sacrée"
+ },
+ "level": "N4",
+ "description": "Solution du début du jeu, jusqu'au boss du sanctuaire d'Endu.",
+ "source": {
+  "label": "DigitalTQ — Endu Shrine (Part One) Walkthrough",
+  "url": "https://www.digitaltq.com/game/queens-domain/endu-shrine-part-one-walkthrough"
+ },
+ "vocab": {
+  "shujinkou": {
+   "word": "主人公",
+   "reading": "しゅじんこう",
+   "fr": "héros, personnage principal"
+  },
+  "kaigan": {
+   "word": "海岸",
+   "reading": "かいがん",
+   "fr": "côte, rivage"
+  },
+  "taichou": {
+   "word": "隊長",
+   "reading": "たいちょう",
+   "fr": "commandant, chef d'unité"
+  },
+  "ken": {
+   "word": "剣",
+   "reading": "けん",
+   "fr": "épée"
+  },
+  "seiken": {
+   "word": "聖剣",
+   "reading": "せいけん",
+   "fr": "épée sacrée"
+  },
+  "yari": {
+   "word": "槍",
+   "reading": "やり",
+   "fr": "lance"
+  },
+  "konbou": {
+   "word": "こん棒",
+   "reading": "こんぼう",
+   "fr": "massue, gourdin"
+  },
+  "buki": {
+   "word": "武器",
+   "reading": "ぶき",
+   "fr": "arme"
+  },
+  "soubi": {
+   "word": "装備する",
+   "reading": "そうびする",
+   "fr": "équiper"
+  },
+  "heishi": {
+   "word": "兵士",
+   "reading": "へいし",
+   "fr": "soldat"
+  },
+  "senshi": {
+   "word": "戦士",
+   "reading": "せんし",
+   "fr": "guerrier"
+  },
+  "reibyou": {
+   "word": "霊廟",
+   "reading": "れいびょう",
+   "fr": "mausolée"
+  },
+  "shinden": {
+   "word": "神殿",
+   "reading": "しんでん",
+   "fr": "temple, sanctuaire"
+  },
+  "yakusou": {
+   "word": "薬草",
+   "reading": "やくそう",
+   "fr": "herbe médicinale"
+  },
+  "takibi": {
+   "word": "たき火",
+   "reading": "たきび",
+   "fr": "feu de camp"
+  },
+  "ido": {
+   "word": "井戸",
+   "reading": "いど",
+   "fr": "puits"
+  },
+  "mon": {
+   "word": "門",
+   "reading": "もん",
+   "fr": "portail"
+  },
+  "jidou": {
+   "word": "自動",
+   "reading": "じどう",
+   "fr": "automatique"
+  },
+  "tairyoku": {
+   "word": "体力",
+   "reading": "たいりょく",
+   "fr": "points de vie, endurance"
+  },
+  "kaifuku": {
+   "word": "回復する",
+   "reading": "かいふくする",
+   "fr": "récupérer, se rétablir"
+  },
+  "teki": {
+   "word": "敵",
+   "reading": "てき",
+   "fr": "ennemi"
+  },
+  "gake": {
+   "word": "崖",
+   "reading": "がけ",
+   "fr": "falaise"
+  },
+  "ryougawa": {
+   "word": "両側",
+   "reading": "りょうがわ",
+   "fr": "les deux côtés"
+  },
+  "tobioriru": {
+   "word": "飛び降りる",
+   "reading": "とびおりる",
+   "fr": "sauter (vers le bas)"
+  },
+  "hane": {
+   "word": "羽",
+   "reading": "はね",
+   "fr": "ailes, plumes"
+  },
+  "hirogeru": {
+   "word": "広げる",
+   "reading": "ひろげる",
+   "fr": "déployer, étendre"
+  },
+  "kougeki": {
+   "word": "攻撃",
+   "reading": "こうげき",
+   "fr": "attaque"
+  },
+  "utsu": {
+   "word": "撃つ",
+   "reading": "うつ",
+   "fr": "tirer (projectile)"
+  },
+  "mushi": {
+   "word": "無視する",
+   "reading": "むしする",
+   "fr": "ignorer"
+  },
+  "gaikotsu": {
+   "word": "骸骨",
+   "reading": "がいこつ",
+   "fr": "squelette"
+  },
+  "kiku": {
+   "word": "効く",
+   "reading": "きく",
+   "fr": "être efficace, faire effet"
+  },
+  "taosu": {
+   "word": "倒す",
+   "reading": "たおす",
+   "fr": "vaincre, abattre"
+  },
+  "kibako": {
+   "word": "木箱",
+   "reading": "きばこ",
+   "fr": "caisse en bois"
+  },
+  "takarabako": {
+   "word": "宝箱",
+   "reading": "たからばこ",
+   "fr": "coffre au trésor"
+  },
+  "tobira": {
+   "word": "扉",
+   "reading": "とびら",
+   "fr": "porte"
+  },
+  "ana": {
+   "word": "穴",
+   "reading": "あな",
+   "fr": "trou"
+  },
+  "tsuuro": {
+   "word": "通路",
+   "reading": "つうろ",
+   "fr": "couloir, passage"
+  },
+  "omamori": {
+   "word": "お守り",
+   "reading": "おまもり",
+   "fr": "amulette, porte-bonheur"
+  },
+  "inochi": {
+   "word": "命",
+   "reading": "いのち",
+   "fr": "vie"
+  },
+  "doku": {
+   "word": "毒",
+   "reading": "どく",
+   "fr": "poison"
+  },
+  "sabiru": {
+   "word": "さびる",
+   "reading": "さびる",
+   "fr": "rouiller (さびた = rouillé)"
+  },
+  "mamorite": {
+   "word": "守り手",
+   "reading": "まもりて",
+   "fr": "gardien"
+  },
+  "okimono": {
+   "word": "置物",
+   "reading": "おきもの",
+   "fr": "bibelot, figurine"
+  },
+  "oku": {
+   "word": "奥",
+   "reading": "おく",
+   "fr": "le fond, l'intérieur"
+  },
+  "idou": {
+   "word": "移動する",
+   "reading": "いどうする",
+   "fr": "se déplacer"
+  }
+ },
+ "grammar": {
+  "to-cond": {
+   "pattern": "〜と",
+   "level": "N4",
+   "fr": "Condition « automatique » : quand A se produit, B suit toujours ou naturellement. Forme neutre + と. On ne peut pas le faire suivre d'un ordre ou d'une demande.",
+   "examples": [
+    {
+     "ja": "細い道を上ると、隊長がいます。",
+     "fr": "Quand on monte le petit chemin, il y a le commandant."
+    },
+    {
+     "ja": "春になると、桜が咲きます。",
+     "fr": "Quand vient le printemps, les cerisiers fleurissent."
+    }
+   ]
+  },
+  "tara": {
+   "pattern": "〜たら",
+   "level": "N4",
+   "fr": "« Si / une fois que A… ». Forme en た + ら. Contrairement à と, la suite peut être un ordre, un conseil ou une intention.",
+   "examples": [
+    {
+     "ja": "敵が羽を広げたら、後ろへ下がってください。",
+     "fr": "Quand l'ennemi déploie ses ailes, recule."
+    },
+    {
+     "ja": "駅に着いたら、電話してください。",
+     "fr": "Quand tu arrives à la gare, appelle-moi."
+    }
+   ]
+  },
+  "sou-hearsay": {
+   "pattern": "〜そうです（伝聞）",
+   "level": "N4",
+   "fr": "Ouï-dire : « il paraît que… ». Forme neutre + そうです. On précise souvent la source avec 〜によると (« d'après… »). À ne pas confondre avec 〜そう (apparence) : 雨が降りそうです = « on dirait qu'il va pleuvoir ».",
+   "examples": [
+    {
+     "ja": "隊長によると、兵士たちは帰ってこなかったそうです。",
+     "fr": "D'après le commandant, les soldats ne sont pas revenus."
+    },
+    {
+     "ja": "天気予報によると、明日は雨だそうです。",
+     "fr": "D'après la météo, il pleuvra demain."
+    }
+   ]
+  },
+  "hou-ga-ii": {
+   "pattern": "〜たほうがいい",
+   "level": "N4",
+   "fr": "Conseil : « tu ferais mieux de… ». Forme en た + ほうがいい (forme négative : 〜ないほうがいい).",
+   "examples": [
+    {
+     "ja": "よくセーブしたほうがいいです。",
+     "fr": "Tu ferais mieux de sauvegarder souvent."
+    },
+    {
+     "ja": "夜は一人で行かないほうがいいです。",
+     "fr": "Mieux vaut ne pas y aller seul la nuit."
+    }
+   ]
+  },
+  "te-oku": {
+   "pattern": "〜ておく",
+   "level": "N4",
+   "fr": "Faire quelque chose à l'avance, en prévision. Forme en て + おく (à l'oral : 〜とく).",
+   "examples": [
+    {
+     "ja": "薬草を取っておきましょう。",
+     "fr": "Ramassons les herbes (pour plus tard)."
+    },
+    {
+     "ja": "旅行の前にホテルを予約しておきます。",
+     "fr": "Je réserve l'hôtel avant le voyage."
+    }
+   ]
+  },
+  "potential": {
+   "pattern": "Forme potentielle",
+   "level": "N4",
+   "fr": "« Pouvoir ». Groupe 1 : う → える（もらう → もらえる）. Groupe 2 : る → られる（出る → 出られる）. する → できる.",
+   "examples": [
+    {
+     "ja": "武器は三つまで装備できます。",
+     "fr": "On peut équiper jusqu'à trois armes."
+    },
+    {
+     "ja": "セーブポイントの近くに出られます。",
+     "fr": "On peut ressortir près du point de sauvegarde."
+    }
+   ]
+  },
+  "nagara": {
+   "pattern": "〜ながら",
+   "level": "N4",
+   "fr": "Deux actions simultanées faites par le même sujet. Radical en ます + ながら. L'action principale est à la fin.",
+   "examples": [
+    {
+     "ja": "よけながらナイフを投げます。",
+     "fr": "On lance des couteaux en esquivant."
+    },
+    {
+     "ja": "音楽を聞きながら勉強します。",
+     "fr": "J'étudie en écoutant de la musique."
+    }
+   ]
+  },
+  "te-kara": {
+   "pattern": "〜てから",
+   "level": "N5–N4",
+   "fr": "« Après avoir fait A, (faire) B » — insiste sur l'ordre des actions. Forme en て + から.",
+   "examples": [
+    {
+     "ja": "一匹ずつ倒してから、鍵を取ってください。",
+     "fr": "Après les avoir vaincus un par un, prends la clé."
+    }
+   ]
+  },
+  "ato-de": {
+   "pattern": "〜たあとで",
+   "level": "N4",
+   "fr": "« Après A » — insiste sur le moment. Forme en た + あとで (ou nom + のあとで).",
+   "examples": [
+    {
+     "ja": "敵がジャンプしたあとで切ってください。",
+     "fr": "Frappe après que l'ennemi a sauté."
+    },
+    {
+     "ja": "授業のあとで、図書館に行きます。",
+     "fr": "Après le cours, je vais à la bibliothèque."
+    }
+   ]
+  },
+  "zutsu": {
+   "pattern": "〜ずつ",
+   "level": "N4",
+   "fr": "Quantité + ずつ : « … à la fois », « … chacun ».",
+   "examples": [
+    {
+     "ja": "一匹ずつ倒します。",
+     "fr": "On les vainc un par un."
+    },
+    {
+     "ja": "毎日少しずつ漢字を覚えます。",
+     "fr": "J'apprends les kanji un peu chaque jour."
+    }
+   ]
+  },
+  "you-ni": {
+   "pattern": "〜ように（比喩）",
+   "level": "N4",
+   "fr": "Comparaison : « comme (si)… ». Forme neutre / nom + の + ように.",
+   "examples": [
+    {
+     "ja": "空を飛ぶように移動できます。",
+     "fr": "On peut se déplacer comme si on volait."
+    },
+    {
+     "ja": "子どものように笑います。",
+     "fr": "Il rit comme un enfant."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": [
+     "はじめに"
+    ],
+    "fr": "Introduction"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "船",
+       "r": "ふね"
+      },
+      "が",
+      {
+       "w": "壊",
+       "r": "こわ"
+      },
+      "れて、",
+      {
+       "parts": [
+        {
+         "w": "主人公",
+         "r": "しゅじんこう"
+        }
+       ],
+       "v": "shujinkou"
+      },
+      "はネアシード",
+      {
+       "w": "島",
+       "r": "とう"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "海岸",
+         "r": "かいがん"
+        }
+       ],
+       "v": "kaigan"
+      },
+      "に",
+      {
+       "w": "着",
+       "r": "つ"
+      },
+      "きます。",
+      {
+       "w": "最初",
+       "r": "さいしょ"
+      },
+      "は",
+      {
+       "w": "何",
+       "r": "なに"
+      },
+      "も",
+      {
+       "w": "持",
+       "r": "も"
+      },
+      "っていません。"
+     ],
+     "fr": "Le bateau a fait naufrage et le héros échoue sur la côte de l'île de Neasied. Au départ, il n'a rien."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     "１．",
+     {
+      "parts": [
+       {
+        "w": "隊長",
+        "r": "たいちょう"
+       }
+      ],
+      "v": "taichou"
+     },
+     "に",
+     {
+      "w": "会",
+      "r": "あ"
+     },
+     "う"
+    ],
+    "fr": "1. Rencontrer le commandant"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "右",
+       "r": "みぎ"
+      },
+      "の",
+      {
+       "w": "岩",
+       "r": "いわ"
+      },
+      "の",
+      {
+       "w": "上",
+       "r": "うえ"
+      },
+      "に",
+      {
+       "parts": [
+        {
+         "w": "薬草",
+         "r": "やくそう"
+        }
+       ],
+       "v": "yakusou"
+      },
+      "があるので、",
+      {
+       "parts": [
+        {
+         "w": "取",
+         "r": "と"
+        },
+        "っておきましょう"
+       ],
+       "g": "te-oku"
+      },
+      "。",
+      {
+       "w": "細",
+       "r": "ほそ"
+      },
+      "い",
+      {
+       "w": "道",
+       "r": "みち"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "上",
+         "r": "のぼ"
+        },
+        "ると"
+       ],
+       "g": "to-cond"
+      },
+      "、",
+      {
+       "parts": [
+        "たき",
+        {
+         "w": "火",
+         "r": "び"
+        }
+       ],
+       "v": "takibi"
+      },
+      "のそばにエコンタ",
+      {
+       "parts": [
+        {
+         "w": "隊長",
+         "r": "たいちょう"
+        }
+       ],
+       "v": "taichou"
+      },
+      "がいます。",
+      {
+       "parts": [
+        {
+         "w": "隊長",
+         "r": "たいちょう"
+        }
+       ],
+       "v": "taichou"
+      },
+      "と",
+      {
+       "w": "話",
+       "r": "はな"
+      },
+      "すと、「",
+      {
+       "parts": [
+        "さびた"
+       ],
+       "v": "sabiru"
+      },
+      {
+       "w": "短",
+       "r": "みじか"
+      },
+      "い",
+      {
+       "parts": [
+        {
+         "w": "剣",
+         "r": "けん"
+        }
+       ],
+       "v": "ken"
+      },
+      "」が",
+      {
+       "parts": [
+        "もらえます"
+       ],
+       "g": "potential"
+      },
+      "。メニューで",
+      {
+       "parts": [
+        {
+         "w": "剣",
+         "r": "けん"
+        }
+       ],
+       "v": "ken"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "装備",
+         "r": "そうび"
+        }
+       ],
+       "v": "soubi"
+      },
+      "してください。",
+      {
+       "parts": [
+        {
+         "w": "武器",
+         "r": "ぶき"
+        }
+       ],
+       "v": "buki"
+      },
+      "は",
+      {
+       "w": "三",
+       "r": "みっ"
+      },
+      "つまで",
+      {
+       "parts": [
+        {
+         "w": "装備",
+         "r": "そうび"
+        }
+       ],
+       "v": "soubi"
+      },
+      {
+       "parts": [
+        "できます"
+       ],
+       "g": "potential"
+      },
+      "。"
+     ],
+     "fr": "Il y a des herbes sur le rocher à droite : ramasse-les. En montant le petit chemin, tu trouves le commandant Ekonta près d'un feu de camp. Quand tu lui parles, il te donne une « courte épée rouillée ». Équipe-la depuis le menu. Tu peux équiper jusqu'à trois armes."
+    },
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "隊長",
+         "r": "たいちょう"
+        }
+       ],
+       "v": "taichou"
+      },
+      {
+       "parts": [
+        "によると"
+       ],
+       "g": "sou-hearsay"
+      },
+      "、お",
+      {
+       "w": "父",
+       "r": "とう"
+      },
+      "さんとほかの",
+      {
+       "parts": [
+        {
+         "w": "兵士",
+         "r": "へいし"
+        }
+       ],
+       "v": "heishi"
+      },
+      "たちはデインポ",
+      {
+       "parts": [
+        {
+         "w": "霊廟",
+         "r": "れいびょう"
+        }
+       ],
+       "v": "reibyou"
+      },
+      "に",
+      {
+       "w": "入",
+       "r": "はい"
+      },
+      "って、",
+      {
+       "parts": [
+        {
+         "w": "帰",
+         "r": "かえ"
+        },
+        "ってこなかったそうです"
+       ],
+       "g": "sou-hearsay"
+      },
+      "。"
+     ],
+     "fr": "D'après le commandant, ton père et d'autres soldats sont entrés dans le mausolée de Deimpo et ne sont jamais revenus."
+    },
+    {
+     "ja": [
+      {
+       "parts": [
+        "たき",
+        {
+         "w": "火",
+         "r": "び"
+        }
+       ],
+       "v": "takibi"
+      },
+      "の",
+      {
+       "w": "近",
+       "r": "ちか"
+      },
+      "くと",
+      {
+       "parts": [
+        {
+         "w": "井戸",
+         "r": "いど"
+        }
+       ],
+       "v": "ido"
+      },
+      "のそばにも",
+      {
+       "parts": [
+        {
+         "w": "薬草",
+         "r": "やくそう"
+        }
+       ],
+       "v": "yakusou"
+      },
+      "があります。それから、",
+      {
+       "w": "木",
+       "r": "き"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "門",
+         "r": "もん"
+        }
+       ],
+       "v": "mon"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "剣",
+         "r": "けん"
+        }
+       ],
+       "v": "ken"
+      },
+      "で",
+      {
+       "w": "何回",
+       "r": "なんかい"
+      },
+      "もたたいて、",
+      {
+       "w": "壊",
+       "r": "こわ"
+      },
+      "してください。",
+      {
+       "parts": [
+        {
+         "w": "門",
+         "r": "もん"
+        }
+       ],
+       "v": "mon"
+      },
+      "の",
+      {
+       "w": "向",
+       "r": "む"
+      },
+      "こうに",
+      {
+       "w": "最初",
+       "r": "さいしょ"
+      },
+      "のセーブポイントがあります。",
+      {
+       "parts": [
+        {
+         "w": "自動",
+         "r": "じどう"
+        }
+       ],
+       "v": "jidou"
+      },
+      "セーブがないので、よく",
+      {
+       "parts": [
+        "セーブしたほうがいいです"
+       ],
+       "g": "hou-ga-ii"
+      },
+      "。",
+      {
+       "w": "休",
+       "r": "やす"
+      },
+      "むと",
+      {
+       "parts": [
+        {
+         "w": "体力",
+         "r": "たいりょく"
+        }
+       ],
+       "v": "tairyoku"
+      },
+      "が",
+      {
+       "w": "全部",
+       "r": "ぜんぶ"
+      },
+      {
+       "parts": [
+        {
+         "w": "回復",
+         "r": "かいふく"
+        }
+       ],
+       "v": "kaifuku"
+      },
+      "しますが、",
+      {
+       "parts": [
+        {
+         "w": "敵",
+         "r": "てき"
+        }
+       ],
+       "v": "teki"
+      },
+      "もまた",
+      {
+       "w": "出",
+       "r": "で"
+      },
+      "てきます。"
+     ],
+     "fr": "Il y a aussi des herbes près du feu et à côté du puits. Ensuite, frappe plusieurs fois le portail en bois avec l'épée pour le casser. Derrière se trouve le premier point de sauvegarde. Il n'y a pas de sauvegarde automatique, donc sauvegarde souvent. Te reposer rend tous tes PV, mais les ennemis réapparaissent."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     "２．",
+     {
+      "w": "投",
+      "r": "な"
+     },
+     "げナイフを",
+     {
+      "w": "手",
+      "r": "て"
+     },
+     "に",
+     {
+      "w": "入",
+      "r": "い"
+     },
+     "れる"
+    ],
+    "fr": "2. Obtenir les couteaux de lancer"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      "セーブポイントから",
+      {
+       "w": "坂",
+       "r": "さか"
+      },
+      "を",
+      {
+       "w": "上",
+       "r": "のぼ"
+      },
+      "って、",
+      {
+       "parts": [
+        {
+         "w": "崖",
+         "r": "がけ"
+        }
+       ],
+       "v": "gake"
+      },
+      "まで",
+      {
+       "w": "行",
+       "r": "い"
+      },
+      "きます。",
+      {
+       "parts": [
+        {
+         "w": "崖",
+         "r": "がけ"
+        }
+       ],
+       "v": "gake"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "両側",
+         "r": "りょうがわ"
+        }
+       ],
+       "v": "ryougawa"
+      },
+      "に",
+      {
+       "w": "古",
+       "r": "ふる"
+      },
+      "いコインがあります。",
+      {
+       "parts": [
+        {
+         "w": "崖",
+         "r": "がけ"
+        }
+       ],
+       "v": "gake"
+      },
+      "から",
+      {
+       "parts": [
+        {
+         "w": "飛",
+         "r": "と"
+        },
+        "び",
+        {
+         "w": "降",
+         "r": "お"
+        },
+        "りる"
+       ],
+       "v": "tobioriru"
+      },
+      "と、「サイトA」に",
+      {
+       "w": "着",
+       "r": "つ"
+      },
+      "きます。ここには",
+      {
+       "w": "虫",
+       "r": "むし"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "敵",
+         "r": "てき"
+        }
+       ],
+       "v": "teki"
+      },
+      "がいます。",
+      {
+       "parts": [
+        {
+         "w": "敵",
+         "r": "てき"
+        }
+       ],
+       "v": "teki"
+      },
+      "が",
+      {
+       "parts": [
+        {
+         "w": "羽",
+         "r": "はね"
+        }
+       ],
+       "v": "hane"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "広",
+         "r": "ひろ"
+        },
+        "げたら"
+       ],
+       "v": "hirogeru",
+       "g": "tara"
+      },
+      "、",
+      {
+       "w": "少",
+       "r": "すこ"
+      },
+      "し",
+      {
+       "w": "後",
+       "r": "うし"
+      },
+      "ろへ",
+      {
+       "w": "下",
+       "r": "さ"
+      },
+      "がって、ためた",
+      {
+       "parts": [
+        {
+         "w": "攻撃",
+         "r": "こうげき"
+        }
+       ],
+       "v": "kougeki"
+      },
+      "をしてください。"
+     ],
+     "fr": "Depuis la sauvegarde, monte la pente jusqu'à la falaise. Il y a des pièces anciennes des deux côtés. Saute de la falaise pour arriver au « Site A », où il y a des insectes. Quand ils déploient leurs ailes, recule un peu puis fais une attaque chargée."
+    },
+    {
+     "ja": [
+      {
+       "w": "木",
+       "r": "き"
+      },
+      "の",
+      {
+       "w": "上",
+       "r": "うえ"
+      },
+      "の「",
+      {
+       "w": "森",
+       "r": "もり"
+      },
+      "の",
+      {
+       "w": "目",
+       "r": "め"
+      },
+      "」はレーザーを",
+      {
+       "parts": [
+        {
+         "w": "撃",
+         "r": "う"
+        },
+        "ちます"
+       ],
+       "v": "utsu"
+      },
+      "が、",
+      {
+       "w": "今",
+       "r": "いま"
+      },
+      "は",
+      {
+       "parts": [
+        {
+         "w": "無視",
+         "r": "むし"
+        }
+       ],
+       "v": "mushi"
+      },
+      "して",
+      {
+       "w": "走",
+       "r": "はし"
+      },
+      "りましょう。",
+      {
+       "w": "道",
+       "r": "みち"
+      },
+      "が",
+      {
+       "w": "二",
+       "r": "ふた"
+      },
+      "つに",
+      {
+       "w": "分",
+       "r": "わ"
+      },
+      "かれているところで、",
+      {
+       "w": "左",
+       "r": "ひだり"
+      },
+      "の",
+      {
+       "w": "道",
+       "r": "みち"
+      },
+      "を",
+      {
+       "w": "選",
+       "r": "えら"
+      },
+      "んで",
+      {
+       "parts": [
+        {
+         "w": "海岸",
+         "r": "かいがん"
+        }
+       ],
+       "v": "kaigan"
+      },
+      "へ",
+      {
+       "w": "行",
+       "r": "い"
+      },
+      "きます。",
+      {
+       "parts": [
+        {
+         "w": "海岸",
+         "r": "かいがん"
+        }
+       ],
+       "v": "kaigan"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "敵",
+         "r": "てき"
+        }
+       ],
+       "v": "teki"
+      },
+      "は",
+      {
+       "w": "速",
+       "r": "はや"
+      },
+      "いので、",
+      {
+       "parts": [
+        {
+         "w": "敵",
+         "r": "てき"
+        }
+       ],
+       "v": "teki"
+      },
+      "が",
+      {
+       "parts": [
+        "ジャンプしたあとで"
+       ],
+       "g": "ato-de"
+      },
+      {
+       "w": "切",
+       "r": "き"
+      },
+      "ってください。"
+     ],
+     "fr": "Les « Yeux de la forêt » dans les arbres tirent des lasers : ignore-les pour l'instant et cours. À l'embranchement, prends à gauche vers le rivage. Les ennemis du rivage sont rapides : frappe-les juste après leur saut."
+    },
+    {
+     "ja": [
+      {
+       "w": "鍵",
+       "r": "かぎ"
+      },
+      "がかかった",
+      {
+       "parts": [
+        {
+         "w": "神殿",
+         "r": "しんでん"
+        }
+       ],
+       "v": "shinden"
+      },
+      "の",
+      {
+       "w": "前",
+       "r": "まえ"
+      },
+      "を",
+      {
+       "w": "通",
+       "r": "とお"
+      },
+      "って、",
+      {
+       "w": "水",
+       "r": "みず"
+      },
+      "の",
+      {
+       "w": "中",
+       "r": "なか"
+      },
+      "の",
+      {
+       "w": "小",
+       "r": "ちい"
+      },
+      "さい",
+      {
+       "w": "島",
+       "r": "しま"
+      },
+      "を",
+      {
+       "w": "二",
+       "r": "ふた"
+      },
+      "つジャンプして",
+      {
+       "w": "渡",
+       "r": "わた"
+      },
+      "ると、「ナイフのベルト」が",
+      {
+       "w": "見",
+       "r": "み"
+      },
+      "つかります。",
+      {
+       "w": "投",
+       "r": "な"
+      },
+      "げナイフが",
+      {
+       "w": "三本",
+       "r": "さんぼん"
+      },
+      {
+       "parts": [
+        "もらえます"
+       ],
+       "g": "potential"
+      },
+      "。"
+     ],
+     "fr": "Passe devant le sanctuaire fermé à clé et saute sur les deux petites îles dans l'eau : tu y trouves la « ceinture à dagues ». Elle te donne trois couteaux de lancer."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     "３．",
+     {
+      "parts": [
+       {
+        "w": "神殿",
+        "r": "しんでん"
+       }
+      ],
+      "v": "shinden"
+     },
+     "の",
+     {
+      "w": "鍵",
+      "r": "かぎ"
+     },
+     "を",
+     {
+      "w": "探",
+      "r": "さが"
+     },
+     "す"
+    ],
+    "fr": "3. Trouver la clé du sanctuaire"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      "サイトAに",
+      {
+       "w": "戻",
+       "r": "もど"
+      },
+      "って、ナイフで「",
+      {
+       "w": "森",
+       "r": "もり"
+      },
+      "の",
+      {
+       "w": "目",
+       "r": "め"
+      },
+      "」を",
+      {
+       "parts": [
+        {
+         "w": "倒",
+         "r": "たお"
+        },
+        "しましょう"
+       ],
+       "v": "taosu"
+      },
+      "。",
+      {
+       "parts": [
+        {
+         "w": "骸骨",
+         "r": "がいこつ"
+        }
+       ],
+       "v": "gaikotsu"
+      },
+      "の",
+      {
+       "w": "近",
+       "r": "ちか"
+      },
+      "くのコインを",
+      {
+       "parts": [
+        {
+         "w": "取",
+         "r": "と"
+        },
+        "ると"
+       ],
+       "g": "to-cond"
+      },
+      "、",
+      {
+       "parts": [
+        {
+         "w": "骸骨",
+         "r": "がいこつ"
+        }
+       ],
+       "v": "gaikotsu"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "戦士",
+         "r": "せんし"
+        }
+       ],
+       "v": "senshi"
+      },
+      "が",
+      {
+       "w": "出",
+       "r": "で"
+      },
+      "てきます。",
+      {
+       "parts": [
+        {
+         "w": "剣",
+         "r": "けん"
+        }
+       ],
+       "v": "ken"
+      },
+      "があまり",
+      {
+       "parts": [
+        {
+         "w": "効",
+         "r": "き"
+        },
+        "かない"
+       ],
+       "v": "kiku"
+      },
+      "ので、",
+      {
+       "parts": [
+        {
+         "w": "敵",
+         "r": "てき"
+        }
+       ],
+       "v": "teki"
+      },
+      "が",
+      {
+       "parts": [
+        {
+         "w": "攻撃",
+         "r": "こうげき"
+        }
+       ],
+       "v": "kougeki"
+      },
+      "した",
+      {
+       "parts": [
+        "あとで"
+       ],
+       "g": "ato-de"
+      },
+      "、ためた",
+      {
+       "parts": [
+        {
+         "w": "攻撃",
+         "r": "こうげき"
+        }
+       ],
+       "v": "kougeki"
+      },
+      "をするといいです。",
+      {
+       "parts": [
+        {
+         "w": "木箱",
+         "r": "きばこ"
+        }
+       ],
+       "v": "kibako"
+      },
+      "は",
+      {
+       "w": "何回",
+       "r": "なんかい"
+      },
+      "もたたくと",
+      {
+       "w": "壊",
+       "r": "こわ"
+      },
+      "れて、",
+      {
+       "w": "中",
+       "r": "なか"
+      },
+      "にエリクサーやコインや",
+      {
+       "parts": [
+        {
+         "w": "薬草",
+         "r": "やくそう"
+        }
+       ],
+       "v": "yakusou"
+      },
+      "が",
+      {
+       "w": "入",
+       "r": "はい"
+      },
+      "っています。"
+     ],
+     "fr": "Retourne au Site A et abats les « Yeux de la forêt » avec tes couteaux. Si tu prends la pièce près du squelette, un guerrier squelette apparaît. L'épée lui fait peu de dégâts : fais une attaque chargée juste après son attaque. Si tu frappes plusieurs fois la caisse en bois, elle se casse : elle contient un élixir, une pièce et des herbes."
+    },
+    {
+     "ja": [
+      {
+       "w": "二",
+       "r": "ふた"
+      },
+      "つの",
+      {
+       "parts": [
+        "たき",
+        {
+         "w": "火",
+         "r": "び"
+        }
+       ],
+       "v": "takibi"
+      },
+      "の",
+      {
+       "w": "間",
+       "r": "あいだ"
+      },
+      "に",
+      {
+       "w": "小",
+       "r": "ちい"
+      },
+      "さい",
+      {
+       "w": "入",
+       "r": "い"
+      },
+      "り",
+      {
+       "w": "口",
+       "r": "ぐち"
+      },
+      "がありますが、",
+      {
+       "w": "閉",
+       "r": "し"
+      },
+      "まっています。",
+      {
+       "parts": [
+        {
+         "w": "扉",
+         "r": "とびら"
+        }
+       ],
+       "v": "tobira"
+      },
+      "の",
+      {
+       "w": "前",
+       "r": "まえ"
+      },
+      "の",
+      {
+       "w": "窓",
+       "r": "まど"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "穴",
+         "r": "あな"
+        }
+       ],
+       "v": "ana"
+      },
+      "にナイフを",
+      {
+       "w": "投",
+       "r": "な"
+      },
+      "げると、",
+      {
+       "w": "開",
+       "r": "あ"
+      },
+      "きます。",
+      {
+       "w": "右",
+       "r": "みぎ"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "扉",
+         "r": "とびら"
+        }
+       ],
+       "v": "tobira"
+      },
+      "から",
+      {
+       "w": "地下",
+       "r": "ちか"
+      },
+      "へ",
+      {
+       "w": "入",
+       "r": "はい"
+      },
+      "りましょう。"
+     ],
+     "fr": "Entre les deux feux, il y a une petite entrée, mais elle est fermée. Lance un couteau dans le trou de la fenêtre devant la porte pour l'ouvrir. Entre sous terre par la porte de droite."
+    },
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "通路",
+         "r": "つうろ"
+        }
+       ],
+       "v": "tsuuro"
+      },
+      "の",
+      {
+       "w": "終",
+       "r": "お"
+      },
+      "わりで",
+      {
+       "w": "左",
+       "r": "ひだり"
+      },
+      "を",
+      {
+       "w": "見",
+       "r": "み"
+      },
+      "ると、",
+      {
+       "w": "壁",
+       "r": "かべ"
+      },
+      "に「",
+      {
+       "w": "森",
+       "r": "もり"
+      },
+      "の",
+      {
+       "w": "目",
+       "r": "め"
+      },
+      "」がたくさんあります。ナイフで",
+      {
+       "parts": [
+        {
+         "w": "倒",
+         "r": "たお"
+        },
+        "してください"
+       ],
+       "v": "taosu"
+      },
+      "。",
+      {
+       "w": "右",
+       "r": "みぎ"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "宝箱",
+         "r": "たからばこ"
+        }
+       ],
+       "v": "takarabako"
+      },
+      "には「",
+      {
+       "w": "木",
+       "r": "き"
+      },
+      "の",
+      {
+       "parts": [
+        "こん",
+        {
+         "w": "棒",
+         "r": "ぼう"
+        }
+       ],
+       "v": "konbou"
+      },
+      "」が",
+      {
+       "w": "入",
+       "r": "はい"
+      },
+      "っています。",
+      {
+       "w": "重",
+       "r": "おも"
+      },
+      "くて",
+      {
+       "w": "遅",
+       "r": "おそ"
+      },
+      "いですが、",
+      {
+       "parts": [
+        {
+         "w": "骸骨",
+         "r": "がいこつ"
+        }
+       ],
+       "v": "gaikotsu"
+      },
+      "によく",
+      {
+       "parts": [
+        {
+         "w": "効",
+         "r": "き"
+        },
+        "きます"
+       ],
+       "v": "kiku"
+      },
+      "。"
+     ],
+     "fr": "Au bout du couloir, en regardant à gauche, tu vois beaucoup d'« Yeux de la forêt » sur le mur. Abats-les aux couteaux. Le coffre à droite contient la « massue en bois ». Elle est lourde et lente, mais très efficace contre les squelettes."
+    },
+    {
+     "ja": [
+      {
+       "w": "左",
+       "r": "ひだり"
+      },
+      "のトンネルを",
+      {
+       "w": "進",
+       "r": "すす"
+      },
+      "むと、",
+      {
+       "parts": [
+        {
+         "w": "敵",
+         "r": "てき"
+        }
+       ],
+       "v": "teki"
+      },
+      "がたくさんいる",
+      {
+       "w": "部屋",
+       "r": "へや"
+      },
+      "に",
+      {
+       "w": "着",
+       "r": "つ"
+      },
+      "きます。",
+      {
+       "parts": [
+        {
+         "w": "一匹",
+         "r": "いっぴき"
+        },
+        "ずつ"
+       ],
+       "g": "zutsu"
+      },
+      {
+       "parts": [
+        {
+         "w": "倒",
+         "r": "たお"
+        },
+        "して"
+       ],
+       "v": "taosu"
+      },
+      {
+       "parts": [
+        "から"
+       ],
+       "g": "te-kara"
+      },
+      "、「エンドゥ",
+      {
+       "parts": [
+        {
+         "w": "神殿",
+         "r": "しんでん"
+        }
+       ],
+       "v": "shinden"
+      },
+      "の",
+      {
+       "w": "鍵",
+       "r": "かぎ"
+      },
+      "」を",
+      {
+       "w": "取",
+       "r": "と"
+      },
+      "ってください。",
+      {
+       "w": "左",
+       "r": "ひだり"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "宝箱",
+         "r": "たからばこ"
+        }
+       ],
+       "v": "takarabako"
+      },
+      "には「",
+      {
+       "parts": [
+        {
+         "w": "命",
+         "r": "いのち"
+        }
+       ],
+       "v": "inochi"
+      },
+      "の",
+      {
+       "parts": [
+        "お",
+        {
+         "w": "守",
+         "r": "まも"
+        },
+        "り"
+       ],
+       "v": "omamori"
+      },
+      "」があります。そのあと、",
+      {
+       "w": "木",
+       "r": "き"
+      },
+      "のエレベーターのハンドルをたたくと、",
+      {
+       "w": "上",
+       "r": "うえ"
+      },
+      "に",
+      {
+       "w": "上",
+       "r": "あ"
+      },
+      "がって、",
+      {
+       "w": "最初",
+       "r": "さいしょ"
+      },
+      "のセーブポイントの",
+      {
+       "w": "近",
+       "r": "ちか"
+      },
+      "くに",
+      {
+       "parts": [
+        {
+         "w": "出",
+         "r": "で"
+        },
+        "られます"
+       ],
+       "g": "potential"
+      },
+      "。"
+     ],
+     "fr": "Avance dans le tunnel de gauche jusqu'à une salle pleine d'ennemis. Tue-les un par un, puis prends la « clé du sanctuaire d'Endu ». Le coffre de gauche contient l'« amulette de vie ». Ensuite, frappe la manivelle de l'ascenseur en bois : tu remontes et tu peux ressortir près du premier point de sauvegarde."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     "４．",
+     {
+      "parts": [
+       {
+        "w": "神殿",
+        "r": "しんでん"
+       }
+      ],
+      "v": "shinden"
+     },
+     "を",
+     {
+      "w": "開",
+      "r": "あ"
+     },
+     "ける"
+    ],
+    "fr": "4. Ouvrir le sanctuaire"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      "セーブポイントの",
+      {
+       "w": "上",
+       "r": "うえ"
+      },
+      "の",
+      {
+       "w": "階段",
+       "r": "かいだん"
+      },
+      "を",
+      {
+       "w": "上",
+       "r": "のぼ"
+      },
+      "ると、",
+      {
+       "parts": [
+        {
+         "w": "毒",
+         "r": "どく"
+        }
+       ],
+       "v": "doku"
+      },
+      "のあるムカデがいます。その",
+      {
+       "w": "近",
+       "r": "ちか"
+      },
+      "くの",
+      {
+       "parts": [
+        {
+         "w": "宝箱",
+         "r": "たからばこ"
+        }
+       ],
+       "v": "takarabako"
+      },
+      "に「",
+      {
+       "parts": [
+        "さびた"
+       ],
+       "v": "sabiru"
+      },
+      {
+       "parts": [
+        {
+         "w": "槍",
+         "r": "やり"
+        }
+       ],
+       "v": "yari"
+      },
+      "」が",
+      {
+       "w": "入",
+       "r": "はい"
+      },
+      "っています。それから",
+      {
+       "parts": [
+        {
+         "w": "海岸",
+         "r": "かいがん"
+        }
+       ],
+       "v": "kaigan"
+      },
+      "を",
+      {
+       "w": "歩",
+       "r": "ある"
+      },
+      "いて",
+      {
+       "parts": [
+        {
+         "w": "神殿",
+         "r": "しんでん"
+        }
+       ],
+       "v": "shinden"
+      },
+      "まで",
+      {
+       "w": "行",
+       "r": "い"
+      },
+      "って、",
+      {
+       "w": "鍵",
+       "r": "かぎ"
+      },
+      "を",
+      {
+       "w": "使",
+       "r": "つか"
+      },
+      "いましょう。"
+     ],
+     "fr": "Monte l'escalier au-dessus de la sauvegarde : il y a un mille-pattes venimeux. Le coffre tout près contient une « lance rouillée ». Puis longe la côte jusqu'au sanctuaire et utilise la clé."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     "５．ボス：",
+     {
+      "parts": [
+       {
+        "w": "神殿",
+        "r": "しんでん"
+       }
+      ],
+      "v": "shinden"
+     },
+     "の",
+     {
+      "parts": [
+       {
+        "w": "守",
+        "r": "まも"
+       },
+       "り",
+       {
+        "w": "手",
+        "r": "て"
+       }
+      ],
+      "v": "mamorite"
+     }
+    ],
+    "fr": "5. Boss : le Gardien du sanctuaire"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "薬草",
+         "r": "やくそう"
+        }
+       ],
+       "v": "yakusou"
+      },
+      "を",
+      {
+       "w": "四",
+       "r": "よっ"
+      },
+      "つか",
+      {
+       "w": "五",
+       "r": "いつ"
+      },
+      "つ",
+      {
+       "w": "持",
+       "r": "も"
+      },
+      "って",
+      {
+       "w": "行",
+       "r": "い"
+      },
+      "ってください。ボスは",
+      {
+       "w": "近",
+       "r": "ちか"
+      },
+      "くで",
+      {
+       "w": "手",
+       "r": "て"
+      },
+      "をふる",
+      {
+       "parts": [
+        {
+         "w": "攻撃",
+         "r": "こうげき"
+        }
+       ],
+       "v": "kougeki"
+      },
+      "と、ためた",
+      {
+       "w": "強",
+       "r": "つよ"
+      },
+      "い",
+      {
+       "parts": [
+        {
+         "w": "攻撃",
+         "r": "こうげき"
+        }
+       ],
+       "v": "kougeki"
+      },
+      "をします。",
+      {
+       "w": "手",
+       "r": "て"
+      },
+      "をふる",
+      {
+       "parts": [
+        {
+         "w": "攻撃",
+         "r": "こうげき"
+        }
+       ],
+       "v": "kougeki"
+      },
+      "のすぐあとで",
+      {
+       "w": "切",
+       "r": "き"
+      },
+      "って、",
+      {
+       "parts": [
+        "よけながら"
+       ],
+       "g": "nagara"
+      },
+      "ナイフを",
+      {
+       "w": "投",
+       "r": "な"
+      },
+      "げるといいです。",
+      {
+       "w": "勝",
+       "r": "か"
+      },
+      "つと「",
+      {
+       "w": "石",
+       "r": "いし"
+      },
+      "のアヒルの",
+      {
+       "parts": [
+        {
+         "w": "置物",
+         "r": "おきもの"
+        }
+       ],
+       "v": "okimono"
+      },
+      "」が",
+      {
+       "parts": [
+        "もらえます"
+       ],
+       "g": "potential"
+      },
+      "。"
+     ],
+     "fr": "Prends 4 ou 5 herbes. Le boss fait un coup de griffe de près et une puissante attaque chargée. Frappe juste après le coup de griffe et lance des couteaux en esquivant. Si tu gagnes, tu reçois une « figurine de canard en pierre »."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     "６．",
+     {
+      "parts": [
+       {
+        "w": "聖剣",
+        "r": "せいけん"
+       }
+      ],
+      "v": "seiken"
+     },
+     "エンドゥ"
+    ],
+    "fr": "6. L'Épée sacrée Endu"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "奥",
+         "r": "おく"
+        }
+       ],
+       "v": "oku"
+      },
+      "へ",
+      {
+       "w": "進",
+       "r": "すす"
+      },
+      "むと、「",
+      {
+       "parts": [
+        {
+         "w": "聖剣",
+         "r": "せいけん"
+        }
+       ],
+       "v": "seiken"
+      },
+      "エンドゥ」が",
+      {
+       "w": "見",
+       "r": "み"
+      },
+      "つかります。この",
+      {
+       "parts": [
+        {
+         "w": "剣",
+         "r": "けん"
+        }
+       ],
+       "v": "ken"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "装備",
+         "r": "そうび"
+        }
+       ],
+       "v": "soubi"
+      },
+      "すると、",
+      {
+       "w": "空",
+       "r": "そら"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "飛",
+         "r": "と"
+        },
+        "ぶように"
+       ],
+       "g": "you-ni"
+      },
+      {
+       "w": "遠",
+       "r": "とお"
+      },
+      "くまで",
+      {
+       "parts": [
+        {
+         "w": "移動",
+         "r": "いどう"
+        }
+       ],
+       "v": "idou"
+      },
+      {
+       "parts": [
+        "できます"
+       ],
+       "g": "potential"
+      },
+      "。",
+      {
+       "w": "最後",
+       "r": "さいご"
+      },
+      "に、セーブポイントに",
+      {
+       "w": "戻",
+       "r": "もど"
+      },
+      "って",
+      {
+       "w": "休",
+       "r": "やす"
+      },
+      "んでください。",
+      {
+       "w": "古",
+       "r": "ふる"
+      },
+      "いコインは、どのセーブポイントからでも「ウンバダの",
+      {
+       "w": "店",
+       "r": "みせ"
+      },
+      "」で",
+      {
+       "w": "使",
+       "r": "つか"
+      },
+      "えます。"
+     ],
+     "fr": "En avançant au fond, tu trouves l'« Épée sacrée Endu ». Quand tu l'équipes, tu peux aller très loin comme si tu volais. Pour finir, retourne à la sauvegarde et repose-toi. Tu peux dépenser les pièces anciennes au « magasin d'Umbada » depuis n'importe quel point de sauvegarde."
+    }
+   ]
+  }
+ ]
+}
