@@ -45,9 +45,9 @@ export function Account() {
           </p>
           <div class="actions">
             <button class="btn primary" disabled={sync.status === 'syncing'} onClick={() => void syncNow()}>Synchroniser maintenant</button>
-            <button class="btn" onClick={logout}>Se déconnecter</button>
+            <button class="btn" onClick={() => void logout()}>Se déconnecter</button>
           </div>
-          <p class="muted small">Tes textes importés, tes mots, ta progression et tes réglages sont synchronisés entre tes appareils. Se déconnecter laisse les données sur cet appareil.</p>
+          <p class="muted small">Tes textes importés, tes mots, ta progression et tes réglages sont liés à ton compte et synchronisés entre tes appareils. Se déconnecter les retire de cet appareil : ils restent dans ton compte.</p>
         </>
       ) : (
         <form onSubmit={connect}>

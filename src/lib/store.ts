@@ -57,6 +57,17 @@ export function setFromRemote(key: string, raw: string, t: number): void {
   listeners.get(key)?.forEach(fn => fn());
 }
 
+/** Efface une clé locale sans la renvoyer à la synchro (déconnexion : les données restent sur le compte) */
+export function clearKey(key: string): void {
+  try {
+    localStorage.removeItem('jpr:' + key);
+    const times = readTimes();
+    delete times[key];
+    localStorage.setItem(TIMES_KEY, JSON.stringify(times));
+  } catch { /* stockage indisponible */ }
+  listeners.get(key)?.forEach(fn => fn());
+}
+
 export function useStored<T>(key: string, fallback: T): [T, (v: T) => void] {
   const [value, setValue] = useState<T>(() => get(key, fallback));
   useEffect(() => {

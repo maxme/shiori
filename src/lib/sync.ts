@@ -6,7 +6,7 @@
  * Fusion : clé par clé, la version la plus récente gagne.
  */
 import { useEffect, useState } from 'preact/hooks';
-import { getRaw, getTime, onLocalChange, setFromRemote } from './store';
+import { clearKey, getRaw, getTime, onLocalChange, setFromRemote } from './store';
 
 const BASE = ((import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_PB_URL ?? '').replace(/\/$/, '');
 const COLLECTION = 'shiori_sync';
@@ -121,10 +121,23 @@ export async function register(email: string, password: string): Promise<void> {
   await login(email, password);
 }
 
-/** Déconnexion : les données restent sur cet appareil. */
-export function logout(): void {
+/**
+ * Déconnexion. Les données sont d'abord envoyées au compte, puis effacées de l'appareil :
+ * un autre compte ne doit jamais hériter des textes importés ou de la progression de celui-ci.
+ * Si la synchro échoue, l'utilisateur doit confirmer (les données non envoyées seraient perdues).
+ * Renvoie false si la déconnexion a été annulée.
+ */
+export async function logout(): Promise<boolean> {
+  if (state.session) {
+    await syncNow();
+    if (state.status === 'error' && !window.confirm(
+      "Les données n'ont pas pu être envoyées à ton compte. Les déconnecter maintenant les effacera de cet appareil. Continuer ?",
+    )) return false;
+    for (const key of SYNC_KEYS) clearKey(key);
+  }
   saveSession(null);
   update({ session: null, status: 'idle', error: '', lastSync: 0 });
+  return true;
 }
 
 // ===== Synchro =====
