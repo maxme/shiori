@@ -214,7 +214,7 @@ export function Reader({ id }: { id: string }) {
                 <div class="word" lang="ja">{vocab.word}</div>
                 <div class="reading" lang="ja">{vocab.reading}</div>
               </div>
-              <span class="badge">{vocab.jlpt ?? 'hors N5/N4'}</span>
+              <span class="badge">{vocab.jlpt ?? 'hors JLPT'}</span>
             </div>
             <p class="meaning">{vocab.fr}</p>
             {vocab.note && <p class="muted">{vocab.note}</p>}
