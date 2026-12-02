@@ -33,22 +33,6 @@
 }
 
 /* ---------- Palettes Sanzo Wada (fond neutre, couleurs aux accents, clair et sombre) ---------- */
-:root[data-palette="wada-313"]:not([data-theme="dark"]) {
-    --bg: #F5F5F5; --paper: #FFFFFF; --head: #F5F5F5; --ink: #1F1F1F; --muted: #5E5E5E; --line: #E2E2E2; --accent: #9E3B3B; --accent-soft: #F3E3E2; --accent-line: #E2E2E2; --grammar: #4F6B5A; --grammar-soft: #E6EDE9; --on-accent: #FFFFFF; --on-grammar: #FFFFFF;
-    --lvl-n5: #4F7A5C; --lvl-n4: #5B7A4F; --lvl-n3: #4F6B5A; --lvl-n2: #9E3B3B; --lvl-n1: #6B4D7A;
-}
-:root[data-palette="wada-313"][data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #151515; --paper: #1E1E1E; --head: #151515; --ink: #EDEDED; --muted: #A3A3A3; --line: #333333; --accent: #D98A84; --accent-soft: #3A2A29; --accent-line: #333333; --grammar: #9CBFAE; --grammar-soft: #26332D; --on-accent: #151515; --on-grammar: #151515;
-    --lvl-n5: #9CC7AB; --lvl-n4: #B5C98E; --lvl-n3: #9CBFAE; --lvl-n2: #D98A84; --lvl-n1: #B9A0C9;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-palette="wada-313"]:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #151515; --paper: #1E1E1E; --head: #151515; --ink: #EDEDED; --muted: #A3A3A3; --line: #333333; --accent: #D98A84; --accent-soft: #3A2A29; --accent-line: #333333; --grammar: #9CBFAE; --grammar-soft: #26332D; --on-accent: #151515; --on-grammar: #151515;
-    --lvl-n5: #9CC7AB; --lvl-n4: #B5C98E; --lvl-n3: #9CBFAE; --lvl-n2: #D98A84; --lvl-n1: #B9A0C9;
-  }
-}
 :root[data-palette="wada-309"]:not([data-theme="dark"]) {
     --bg: #F5F5F5; --paper: #FFFFFF; --head: #F5F5F5; --ink: #1F1F1F; --muted: #5E5E5E; --line: #E2E2E2; --accent: #3E5A7A; --accent-soft: #E4EAF2; --accent-line: #E2E2E2; --grammar: #8A5C34; --grammar-soft: #F1E9DF; --on-accent: #FFFFFF; --on-grammar: #FFFFFF;
     --lvl-n5: #4F7A8A; --lvl-n4: #3E5A7A; --lvl-n3: #5C6B80; --lvl-n2: #8A5C34; --lvl-n1: #6B4D7A;
@@ -79,22 +63,6 @@
     color-scheme: dark;
     --bg: #151515; --paper: #1E1E1E; --head: #151515; --ink: #EDEDED; --muted: #A3A3A3; --line: #333333; --accent: #9FC4A6; --accent-soft: #27362A; --accent-line: #333333; --grammar: #9CBFC6; --grammar-soft: #26353A; --on-accent: #151515; --on-grammar: #151515;
     --lvl-n5: #B5D49A; --lvl-n4: #9FC4A6; --lvl-n3: #9CBFC6; --lvl-n2: #D4B67E; --lvl-n1: #B9A0C9;
-  }
-}
-:root[data-palette="wada-316"]:not([data-theme="dark"]) {
-    --bg: #F5F5F5; --paper: #FFFFFF; --head: #F5F5F5; --ink: #1F1F1F; --muted: #5E5E5E; --line: #E2E2E2; --accent: #6B4D7A; --accent-soft: #EEE7F2; --accent-line: #E2E2E2; --grammar: #8A5A52; --grammar-soft: #F3E8E6; --on-accent: #FFFFFF; --on-grammar: #FFFFFF;
-    --lvl-n5: #4F7A5C; --lvl-n4: #5E6E7A; --lvl-n3: #4F5E7A; --lvl-n2: #8A5A52; --lvl-n1: #6B4D7A;
-}
-:root[data-palette="wada-316"][data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #151515; --paper: #1E1E1E; --head: #151515; --ink: #EDEDED; --muted: #A3A3A3; --line: #333333; --accent: #B9A0C9; --accent-soft: #33283B; --accent-line: #333333; --grammar: #CBA39C; --grammar-soft: #3A2C2A; --on-accent: #151515; --on-grammar: #151515;
-    --lvl-n5: #9CC7AB; --lvl-n4: #A6B6C4; --lvl-n3: #9AAAD0; --lvl-n2: #CBA39C; --lvl-n1: #B9A0C9;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-palette="wada-316"]:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #151515; --paper: #1E1E1E; --head: #151515; --ink: #EDEDED; --muted: #A3A3A3; --line: #333333; --accent: #B9A0C9; --accent-soft: #33283B; --accent-line: #333333; --grammar: #CBA39C; --grammar-soft: #3A2C2A; --on-accent: #151515; --on-grammar: #151515;
-    --lvl-n5: #9CC7AB; --lvl-n4: #A6B6C4; --lvl-n3: #9AAAD0; --lvl-n2: #CBA39C; --lvl-n1: #B9A0C9;
   }
 }
 
@@ -679,3 +647,9 @@ body {
 /* Réglages : panneaux légers, intitulés en petites capitales */
 .panel h2 { font: 600 .74rem/1.4 var(--ui-font); text-transform: uppercase; letter-spacing: .18em; color: var(--muted); }
 @media (min-width: 760px) { .page .panel { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 4px 0 14px; } }
+
+/* Sélecteur de couleurs : trois thèmes sur une ligne */
+.palettes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.palette-opt { align-items: stretch; }
+.palette-opt { padding: 10px 8px; }
+.palette-opt > span:last-child { font: 500 .9rem/1.2 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
