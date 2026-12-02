@@ -15,36 +15,58 @@ export function Library() {
   const isDark = settings.theme === 'dark' || (settings.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
   useEffect(() => { loadLibrary().then(setList, e => setError(String(e.message ?? e))); }, []);
 
-  const mine = list?.filter(t => t.imported) ?? [];
-  const builtin = list?.filter(t => !t.imported) ?? [];
+  // « Lu » = le texte a été marqué comme lu dans le lecteur (bouton « Marquer comme lu »)
+  const isRead = (t: LibraryEntry) => readTexts.includes(t.id);
+  const mine = list?.filter(t => t.imported && !isRead(t)) ?? [];
+  const builtin = list?.filter(t => !t.imported && !isRead(t)) ?? [];
+  const done = list?.filter(isRead) ?? [];
 
   const renderList = (items: LibraryEntry[]) => (
     <ul class="library">
       {items.map(t => {
-        const read = readTexts.includes(t.id);
-        const pos = !read && positions[t.id];
+        const pos = positions[t.id];
         const pct = pos ? Math.round(((pos.p + 1) / Math.max(pos.total, 1)) * 100) : 0;
         const q = quiz[t.id];
         return (
         <li key={t.id}>
           <a href={`#t-${t.id}`} class="lib-card">
-            <div class="lib-top">
-              <span lang="ja" class="lib-ja">{t.title.ja}</span>
-              <span class="badge">{t.level}</span>
+            <div class="lib-head">
+              <div class="lib-titles">
+                <span lang="ja" class="lib-ja">{t.title.ja}</span>
+                <span class="lib-fr">{t.title.fr}</span>
+              </div>
+              <span class={`lvl lvl-${t.level.toLowerCase()}`} title={`Niveau JLPT ${t.level}`}>{t.level}</span>
             </div>
-            <div class="lib-fr">{t.title.fr}</div>
-            {t.description && <div class="muted small">{t.description}</div>}
-            <div class="muted small">
-              {t.paragraphCount} paragraphes · {t.vocabCount} mots
-              {t.questionCount ? <span> · {q ? `quiz ${q.score}/${q.total}` : `${t.questionCount} questions`}</span> : null}
-              {read && <span class="read-tag"> · ✓ lu</span>}
-              {pos && <span class="status-tag"> · en cours, {pct}{"\u00a0"}%</span>}
-            </div>
-            {pos && <div class="progress" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>}
+            {t.description && <p class="lib-desc">{t.description}</p>}
+            <ul class="lib-meta">
+              <li>{t.paragraphCount} paragraphes</li>
+              <li>{t.vocabCount} mots</li>
+              {t.questionCount ? <li>{q ? `quiz ${q.score}/${q.total}` : `${t.questionCount} questions`}</li> : null}
+            </ul>
+            {pos && (
+              <div class="lib-progress">
+                <div class="lib-bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+                <span class="lib-pct">en cours · {pct} %</span>
+              </div>
+            )}
           </a>
         </li>
         );
       })}
+    </ul>
+  );
+
+  // Textes déjà lus : grisés, titre seul
+  const renderDone = (items: LibraryEntry[]) => (
+    <ul class="library library-done">
+      {items.map(t => (
+        <li key={t.id}>
+          <a href={`#t-${t.id}`} class="lib-card lib-card-done">
+            <span lang="ja" class="lib-ja">{t.title.ja}</span>
+            <span class="lib-fr">{t.title.fr}</span>
+          </a>
+        </li>
+      ))}
     </ul>
   );
 
@@ -60,15 +82,21 @@ export function Library() {
       {error && <p class="error">{error}</p>}
       {!list && !error && <p class="muted">Chargement…</p>}
       {mine.length > 0 && (
-        <section>
-          <h2>Mes textes <span class="muted small">{sync.session ? 'liés à ton compte' : 'sur cet appareil'}</span></h2>
+        <section class="lib-section">
+          <h2>Mes textes <span class="lib-count">{mine.length}</span> <span class="lib-hint">{sync.session ? 'liés à ton compte' : 'sur cet appareil'}</span></h2>
           {renderList(mine)}
         </section>
       )}
       {builtin.length > 0 && (
-        <section>
-          <h2>Bibliothèque <span class="muted small">textes intégrés</span></h2>
+        <section class="lib-section">
+          <h2>Bibliothèque <span class="lib-count">{builtin.length}</span> <span class="lib-hint">textes intégrés</span></h2>
           {renderList(builtin)}
+        </section>
+      )}
+      {done.length > 0 && (
+        <section class="lib-section">
+          <h2>Déjà lu <span class="lib-count">{done.length}</span> <span class="lib-hint">{done.length > 1 ? 'textes' : 'texte'}</span></h2>
+          {renderDone(done)}
         </section>
       )}
     </div>

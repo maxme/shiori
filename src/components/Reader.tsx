@@ -197,6 +197,14 @@ export function Reader({ id }: { id: string }) {
         <button class={`btn ${isRead ? '' : 'primary'}`} onClick={() => {
           if (isRead) { setReadTexts(readTexts.filter(r => r !== text.id)); return; }
           setReadTexts([...readTexts, text.id]);
+          // texte lu : tous les paragraphes sont aussi validés (ceux pas encore validés sont comptés dans les stats)
+          const allParas = text.sections.flatMap(s => s.paragraphs);
+          const missing = allParas.map((_, i) => i).filter(i => !doneSet.has(i));
+          if (missing.length) {
+            setValidated({ ...validated, [text.id]: allParas.map((_, i) => i) });
+            missing.forEach(i => recordCheck((allParas[i]?.ja ?? []).flatMap(seg =>
+              (typeof seg === 'object' && 'g' in seg && seg.g) ? [text.grammar[seg.g]?.pattern ?? seg.g] : [])));
+          }
           // texte terminé : la prochaine ouverture repart du début
           const { [text.id]: _, ...rest } = positions;
           setPositions(rest);
@@ -214,7 +222,7 @@ export function Reader({ id }: { id: string }) {
                 <div class="word" lang="ja">{vocab.word}</div>
                 <div class="reading" lang="ja">{vocab.reading}</div>
               </div>
-              <span class="badge">{vocab.jlpt ?? 'hors N5/N4'}</span>
+              <span class="badge">{vocab.jlpt ?? 'hors JLPT'}</span>
             </div>
             <p class="meaning">{vocab.fr}</p>
             {vocab.note && <p class="muted">{vocab.note}</p>}
@@ -277,6 +285,13 @@ function Paragraph({ index, p, mode, known, sel, onSelect, forceReveal, speaking
       <p lang="ja" class="ja">
         <JaText segs={p.ja} mode={mode} known={known} onSelect={onSelect} active={sel} loc={`p${index}`} />
       </p>
+      {p.images?.map((im, k) => (
+        <figure class="illus" key={k}>
+          <img src={im.src} alt={im.alt} loading="lazy" referrerPolicy="no-referrer"
+            onError={e => { (e.currentTarget as HTMLElement).style.display = 'none'; }} />
+          {im.fr && shown && <figcaption class="small muted">{im.fr}</figcaption>}
+        </figure>
+      ))}
       <div class="para-actions">
         {onSpeak && (
           <button class={`tr-btn ${speaking ? 'on' : ''}`} onClick={onSpeak}

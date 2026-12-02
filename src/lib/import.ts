@@ -3,7 +3,8 @@
  * demande de correction, stockage dans le navigateur.
  */
 import promptTemplate from '../../docs/prompt-llm.md?raw';
-import { checkSourceShape, compileText, validateText, libraryEntry, ID_RE, type Report, type SourceText } from './compile';
+import existingTemplate from '../../docs/prompt-llm-texte-existant.md?raw';
+import { checkSourceShape, compileText, validateText, estimateLevel, libraryEntry, ID_RE, type Report, type SourceText } from './compile';
 import type { LibraryEntry, Text } from './types';
 import { get, set, useStored } from './store';
 
@@ -18,6 +19,38 @@ export const buildPrompt = ({ level, subject, length, words = '', grammar = '' }
   .replaceAll('{{LONGUEUR}}', length)
   .replaceAll('{{MOTS}}', words.trim() || 'au choix')
   .replaceAll('{{GRAMMAIRE}}', grammar.trim() || 'au choix, selon le niveau');
+
+/** Pas de niveau ici : pour un texte existant, le LLM estime lui-même le niveau (le niveau est calculé à l'import) */
+export interface ExistingPromptOptions { text: string; words?: string; grammar?: string }
+
+/** Prompt pour un texte japonais déjà écrit (collé par l'utilisateur) : le LLM le découpe et le balise, sans le réécrire */
+const ILLUSTRATIONS_RULE = `## Illustrations (à conserver)
+
+La source contient peut-être des images qui illustrent le texte. Si c'est le cas, garde-les :
+- ne retiens que les images de l'article (pas les icônes, logos, publicités, boutons ni photos de profil) ;
+- ajoute chaque image dans "images" du paragraphe ou du sous-paragraphe qu'elle accompagne (le plus proche, celui qui la précède ou la suit) ;
+- "src" : l'adresse https de l'image, exactement telle qu'elle figure dans le texte fourni (dans ![…](adresse)). Ne la modifie pas, ne la télécharge pas, n'en invente aucune ;
+- "alt" : courte description de l'image ;
+- "fr" : courte légende en français ;
+- si la page n'a aucune image d'article, n'ajoute aucun champ "images".
+
+Ajoute aussi "source" au niveau racine si le HTML le permet (nom du site ou de l'article, et l'URL donnée par la balise canonical ou og:url).`;
+
+/** Prompt pour un texte collé : le LLM le découpe et le balise, sans le réécrire */
+export const buildPromptExisting = ({ text, words = '', grammar = '' }: ExistingPromptOptions) => existingTemplate
+  .replaceAll('{{MOTS}}', words.trim() || 'au choix')
+  .replaceAll('{{GRAMMAIRE}}', grammar.trim() || 'au choix, selon le niveau')
+  .replaceAll('{{ILLUSTRATIONS}}', '')
+  .replaceAll('{{SOURCE}}', () => text.trim()); // en dernier, et sans interprétation des « $ » du texte
+
+/** Prompt pour une page web copiée : `content` est déjà nettoyé (cleanHtml) : texte, titres « ## » et images « ![alt](url) » */
+export const buildPromptHtml = ({ content, words = '', grammar = '' }: Omit<ExistingPromptOptions, 'text'> & { content: string }) => existingTemplate
+  .replaceAll('{{MOTS}}', words.trim() || 'au choix')
+  .replaceAll('{{GRAMMAIRE}}', grammar.trim() || 'au choix, selon le niveau')
+  .replaceAll('{{ILLUSTRATIONS}}', ILLUSTRATIONS_RULE)
+  .replaceAll('{{SOURCE}}', () => `Le texte ci-dessous est l'article d'une page web, déjà nettoyé : les titres commencent par « ## », les images sont écrites ![description](adresse). Garde le texte japonais et les images (adresse telle quelle). S'il reste un morceau de menu, de publicité ou de lien hors article, retire-le.
+
+${content.trim()}`);
 
 /** Exemple de texte complet au format JSON, valide (sert d'aide à la rédaction, vérifié par l'app) */
 export const EXAMPLE_TEXT = `{
@@ -65,7 +98,7 @@ export const EXAMPLE_TEXT = `{
 `;
 
 // ===== Lecture de la réponse =====
-export interface Analysis { text?: Text; report: Report }
+export interface Analysis { text?: Text; report: Report; levelNote?: string }
 
 /** Extrait l'objet JSON d'une réponse de LLM (bloc ```json, texte autour, virgules finales…) */
 export function extractJson(raw: string): { value?: unknown; error?: string } {
@@ -109,7 +142,7 @@ function normalize(src: SourceText, warn: (m: string) => void) {
 }
 
 /** Analyse complète d'une réponse collée. `builtinIds` : ids des textes intégrés. */
-export function analyze(raw: string, builtinIds: string[] = []): Analysis {
+export function analyze(raw: string, builtinIds: string[] = [], { autoLevel = false }: { autoLevel?: boolean } = {}): Analysis {
   const report: Report = { errors: [], warnings: [] };
   const { value, error } = extractJson(raw);
   if (error) { report.errors.push(error); return { report }; }
@@ -125,7 +158,16 @@ export function analyze(raw: string, builtinIds: string[] = []): Analysis {
   }
   const text = compileText(src, report);
   validateText(text, report);
-  return { text, report };
+  if (!autoLevel) return { text, report };
+  // Niveau calculé à partir des étiquettes JLPT, s'il y en a assez ; sinon celui proposé par le LLM
+  const est = estimateLevel(text);
+  if (!est) return { text, report, levelNote: `Niveau proposé par le LLM : ${text.level} (trop peu d'étiquettes JLPT pour le calculer).` };
+  const proposed = text.level;
+  text.level = est.level;
+  return {
+    text, report,
+    levelNote: `Niveau calculé à partir de ${est.tags} étiquettes JLPT (vocabulaire et grammaire)${proposed !== est.level ? ` ; le LLM proposait ${proposed}` : ''}.`,
+  };
 }
 
 /** Message à recoller au LLM pour qu'il corrige sa réponse */

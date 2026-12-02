@@ -11,7 +11,10 @@ export interface Link { v?: string; g?: string; parts: Piece[] }
 
 export type Segment = Piece | Link;
 
-export interface Paragraph { ja: Segment[]; fr: string }
+/** Illustration d'un texte importé depuis une page web (optionnelle) */
+export interface Illustration { src: string; alt: string; fr?: string }
+
+export interface Paragraph { ja: Segment[]; fr: string; images?: Illustration[] }
 
 export interface Section { heading: { ja: Segment[]; fr: string }; paragraphs: Paragraph[] }
 

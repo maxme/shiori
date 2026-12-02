@@ -37,7 +37,8 @@
           "heading": { "type": "object", "required": ["ja", "fr"], "properties": { "ja": { "$ref": "#/$defs/segments" }, "fr": { "type": "string" } } },
           "paragraphs": {
             "type": "array",
-            "items": { "type": "object", "required": ["ja", "fr"], "properties": { "ja": { "$ref": "#/$defs/segments" }, "fr": { "type": "string" } } }
+            "items": { "type": "object", "required": ["ja", "fr"], "properties": { "ja": { "$ref": "#/$defs/segments" }, "fr": { "type": "string" },
+              "images": { "type": "array", "items": { "type": "object", "required": ["src", "alt"], "properties": { "src": { "type": "string", "pattern": "^https://" }, "alt": { "type": "string" }, "fr": { "type": "string" } } } } } }
           }
         }
       }
