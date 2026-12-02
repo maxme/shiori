@@ -82,13 +82,13 @@ export function useStored<T>(key: string, fallback: T): [T, (v: T) => void] {
 // ===== Réglages =====
 export type FuriganaMode = 'all' | 'vocab' | 'unknown' | 'hover' | 'vocab-hover' | 'none';
 export type Theme = 'auto' | 'light' | 'dark';
-export type Palette = 'classic' | 'wada-241' | 'wada-343' | 'wada-345' | 'wada-348';
+export type Palette = 'classic' | 'wada-313' | 'wada-309' | 'wada-306' | 'wada-316';
 export const PALETTES: { id: Palette; label: string; title: string; colors: string[] }[] = [
   { id: 'classic', label: 'Classique', title: 'Couleurs d\'origine', colors: ['#b8432f', '#2f6f8f', '#3f8a5a', '#7a3e9d'] },
-  { id: 'wada-241', label: 'Vermillon', title: 'Sanzo Wada n° 241', colors: ['#DB3815', '#FFF3B2', '#D0B16C', '#527177'] },
-  { id: 'wada-343', label: 'Sienne', title: 'Sanzo Wada n° 343', colors: ['#B65115', '#EFDBA5', '#6C6037', '#00486C'] },
-  { id: 'wada-345', label: 'Russet', title: 'Sanzo Wada n° 345', colors: ['#833121', '#C8E7E9', '#68C3BE', '#614498'] },
-  { id: 'wada-348', label: 'Mousse', title: 'Sanzo Wada n° 348', colors: ['#CED19B', '#39793C', '#253121', '#520E45'] },
+  { id: 'wada-313', label: 'Rouge', title: 'Sanzo Wada n° 313', colors: ['#CD002D', '#FFF100', '#00873A', '#191110'] },
+  { id: 'wada-309', label: 'Bleu', title: 'Sanzo Wada n° 309', colors: ['#F2A84B', '#F18F44', '#373F68', '#00486C'] },
+  { id: 'wada-306', label: 'Vert', title: 'Sanzo Wada n° 306', colors: ['#F9EE28', '#009087', '#008E5C', '#C8E7E9'] },
+  { id: 'wada-316', label: 'Violet', title: 'Sanzo Wada n° 316', colors: ['#8C1D19', '#008E5C', '#443580', '#551C68'] },
 ];
 
 export interface Settings {
