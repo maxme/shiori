@@ -178,6 +178,12 @@ export function Stats() {
     return [...total.entries()].sort((a, b) => b[1] - a[1]).slice(0, GRAM_ROWS);
   }, [days]);
   const gramOf = (k: string, g: string) => days[k]?.gram?.[g] ?? 0;
+  // Colonnes du tableau : les 7 derniers jours où il y a des données de grammaire
+  // (sinon les colonnes restaient vides dès que la lecture datait de plus d'une semaine)
+  const gramDays = useMemo(() => {
+    const withData = Object.keys(days).filter(k => Object.keys(days[k]?.gram ?? {}).length > 0).sort();
+    return withData.slice(-7);
+  }, [days]);
 
   // ----- Avancement par niveau -----
   const levels = useMemo(() => {
@@ -271,7 +277,7 @@ export function Stats() {
               <thead>
                 <tr>
                   <th>Point</th>
-                  {last7.map(k => <th key={k} class={k === todayKey ? 'today' : ''}>{dayNum(k)}</th>)}
+                  {gramDays.map(k => <th key={k} class={k === todayKey ? 'today' : ''} title={k}>{dayNum(k)}</th>)}
                   <th>Total</th>
                 </tr>
               </thead>
@@ -279,7 +285,7 @@ export function Stats() {
                 {gramRows.map(([g, total]) => (
                   <tr key={g}>
                     <th scope="row" lang="ja">{g}</th>
-                    {last7.map(k => {
+                    {gramDays.map(k => {
                       const n = gramOf(k, g);
                       return <td key={k} class={n ? 'hit' : ''} style={n ? { '--heat': Math.min(1, 0.25 + n * 0.25) } : undefined}>{n || ''}</td>;
                     })}
