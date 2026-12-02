@@ -56,14 +56,17 @@ function DayBars({ days, value, fmt, unit }: {
 /** Où l'entrée apparaît : un lien par texte, qui ouvre le lecteur au paragraphe */
 function Spots({ spots, titles }: { spots: Spot[]; titles: Map<string, string> }) {
   if (!spots.length) return null;
+  // Les 5 dernières apparitions (dans l'ordre de lecture des textes, la plus récente en premier)
+  const recent = spots.slice(-5).reverse();
   return (
     <ul class="spots">
-      {spots.map(sp => (
+      {recent.map(sp => (
         <li key={`${sp.textId}-${sp.p}`}>
           <a href={`#t-${sp.textId}/p${sp.p}`} lang="ja">{titles.get(sp.textId) ?? sp.textId}</a>
           <span class="muted small"> ¶{sp.p + 1}</span>
         </li>
       ))}
+      {spots.length > 5 && <li class="muted small">+ {spots.length - 5} autre(s)</li>}
     </ul>
   );
 }
