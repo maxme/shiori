@@ -4,8 +4,8 @@ let voice: SpeechSynthesisVoice | null | undefined;
 function jaVoice(): SpeechSynthesisVoice | null {
   if (voice !== undefined && voice !== null) return voice;
   const voices = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith('ja'));
-  // privilégie les voix « naturelles » / Google / Kyoko / Otoya si présentes
-  voice = voices.find(v => /natural|google|kyoko|otoya|nanami/i.test(v.name)) ?? voices[0] ?? null;
+  // privilégie une voix premium / enhanced / améliorée, sinon la première voix japonaise
+  voice = voices.find(v => /premium|enhanced|améliorée/i.test(v.name)) ?? voices[0] ?? null;
   return voice;
 }
 
