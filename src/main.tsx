@@ -52,8 +52,9 @@ function App() {
     loadFont(f);
     document.documentElement.style.setProperty('--ja-font', fontStack(f));
   }, [settings.jaFont]);
-  const text = hash.match(/^#t-([\w-]+)/);
-  const page = text ? <Reader id={text[1]} />
+  // #t-<id> ouvre un texte ; #t-<id>/p<n> l'ouvre au paragraphe n (index 0 pour le premier)
+  const text = hash.match(/^#t-([\w-]+)(?:\/p(\d+))?$/);
+  const page = text ? <Reader key={hash} id={text[1]} para={text[2] !== undefined ? Number(text[2]) : undefined} />
     : hash === '#reglages' ? <Settings />
     : hash === '#importer' ? <Import />
     : hash === '#stats' ? <Stats />

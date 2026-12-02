@@ -18,7 +18,7 @@ const MODES: { id: FuriganaMode; label: string }[] = [
   { id: 'none', label: 'Aucun' },
 ];
 
-export function Reader({ id }: { id: string }) {
+export function Reader({ id, para }: { id: string; para?: number }) {
   const [text, setText] = useState<Text | null>(null);
   const [error, setError] = useState('');
   const [settings, setSettings] = useSettings();
@@ -44,7 +44,13 @@ export function Reader({ id }: { id: string }) {
     const saved = get<Record<string, Position>>('positions', {})[text.id];
     let hideTimer = 0;
     let frame = requestAnimationFrame(() => {
-      if (saved && saved.p > 0 && saved.p < total) {
+      if (para !== undefined && para >= 0 && para < total) {
+        // Lien depuis les statistiques : on va au paragraphe demandé et on le met en évidence
+        scrollToPara(para, 'instant');
+        const el = document.querySelector<HTMLElement>(`.para[data-p="${para}"]`);
+        el?.classList.add('flash');
+        window.setTimeout(() => el?.classList.remove('flash'), 2600);
+      } else if (saved && saved.p > 0 && saved.p < total) {
         scrollToPara(saved.p, 'instant');
         setResumed(saved.p);
         hideTimer = window.setTimeout(() => setResumed(null), 8000);

@@ -4,7 +4,7 @@ import { loadLibrary, loadText } from '../lib/text';
 import { useReadTexts, usePositions, useValidated, useQuizResults } from '../lib/store';
 import { useWanikani, knownKanji } from '../lib/wanikani';
 import { getImported } from '../lib/import';
-import { useActivity, computeDictionaries, dayKey, type DictEntry } from '../lib/activity';
+import { useActivity, computeDictionaries, dayKey, type DictEntry, type Spot } from '../lib/activity';
 
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 const DICT_LIMIT = 300;
@@ -53,8 +53,23 @@ function DayBars({ days, value, fmt, unit }: {
   );
 }
 
+/** Où l'entrée apparaît : un lien par texte, qui ouvre le lecteur au paragraphe */
+function Spots({ spots, titles }: { spots: Spot[]; titles: Map<string, string> }) {
+  if (!spots.length) return null;
+  return (
+    <ul class="spots">
+      {spots.map(sp => (
+        <li key={`${sp.textId}-${sp.p}`}>
+          <a href={`#t-${sp.textId}/p${sp.p}`} lang="ja">{titles.get(sp.textId) ?? sp.textId}</a>
+          <span class="muted small"> ¶{sp.p + 1}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Une case par kanji, teinte selon le nombre de lectures ; toucher une case affiche le détail */
-function KanjiHeatmap({ entries, known }: { entries: DictEntry[]; known: Set<string> }) {
+function KanjiHeatmap({ entries, known, titles }: { entries: DictEntry[]; known: Set<string>; titles: Map<string, string> }) {
   const [sel, setSel] = useState<string | null>(null);
   const max = Math.max(1, ...entries.map(e => e.count));
   const picked = entries.find(e => e.key === sel) ?? null;
@@ -85,6 +100,9 @@ function KanjiHeatmap({ entries, known }: { entries: DictEntry[]; known: Set<str
           {known.has(picked.label) ? ' · connu (WaniKani)' : ''}
           <a class="kakehashi-link" href={kakehashiUrl(picked.label)} target="_blank" rel="noopener">Ouvrir avec Kakehashi ↗</a>
         </p>
+      ) : null}
+      {picked ? (
+        <Spots spots={picked.spots} titles={titles} />
       ) : (
         <p class="muted small">Touche une case pour le détail.</p>
       )}
@@ -104,6 +122,7 @@ export function Stats() {
   const [wk] = useWanikani();
   const [dictTab, setDictTab] = useState<'vocab' | 'grammar' | 'kanji'>('vocab');
   const [showAll, setShowAll] = useState(false);
+  const [openKey, setOpenKey] = useState<string | null>(null);
 
   useEffect(() => { loadLibrary().then(setLib, e => setError(String(e.message ?? e))); }, []);
 
@@ -295,7 +314,7 @@ export function Stats() {
         <div class="tabs" role="tablist">
           {DICT_TABS.map(([id, label]) => (
             <button key={id} role="tab" aria-selected={dictTab === id} class={dictTab === id ? 'on' : ''}
-              onClick={() => { setDictTab(id); setShowAll(false); }}>
+              onClick={() => { setDictTab(id); setShowAll(false); setOpenKey(null); }}>
               {label}<span class="count">{dicts[id].length}</span>
             </button>
           ))}
@@ -303,18 +322,24 @@ export function Stats() {
         {dictList.length === 0 ? (
           <p class="muted">Rien encore : coche un paragraphe « lu » dans un texte.</p>
         ) : dictTab === 'kanji' ? (
-          <KanjiHeatmap entries={shown} known={known} />
+          <KanjiHeatmap entries={shown} known={known} titles={titles} />
         ) : (
           <ul class="rows dict">
-            {shown.map(e => (
-              <li key={e.key}>
-                <span class="grow">
-                  <b lang="ja">{e.label}</b>
-                  {e.sub && <span class="muted small sub"> {e.sub}</span>}
-                </span>
-                <span class="pill strong" title={`${e.texts} texte(s)`}>×{e.count}</span>
-              </li>
-            ))}
+            {shown.map(e => {
+              const open = openKey === e.key;
+              return (
+                <li key={e.key} class={open ? 'open' : ''}>
+                  <button type="button" class="row-btn" aria-expanded={open} onClick={() => setOpenKey(open ? null : e.key)}>
+                    <span class="grow">
+                      <b lang="ja">{e.label}</b>
+                      {e.sub && <span class="muted small sub"> {e.sub}</span>}
+                    </span>
+                    <span class="pill strong" title={`${e.texts} texte(s)`}>×{e.count}</span>
+                  </button>
+                  {open && <Spots spots={e.spots} titles={titles} />}
+                </li>
+              );
+            })}
           </ul>
         )}
         {dictList.length > DICT_LIMIT && !showAll && (
