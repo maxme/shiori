@@ -84,7 +84,7 @@ Estime le niveau JLPT du texte (N5 à N1) d'après son vocabulaire et sa grammai
 
 ## Découpage et contenu attendu
 
-- Sections : découpe le texte d'origine en 2 à 6 sections selon son fil (épisodes, thèmes, moments). Chaque section a un titre court, en japonais, et sa traduction.
+- Sections : découpe le texte d'origine en autant de sections que son fil le demande (épisodes, thèmes, moments). Chaque section a un titre court, en japonais, et sa traduction.
 - Paragraphes : garde les paragraphes du texte d'origine. Si un paragraphe fait plus de 4 phrases, coupe-le en sous-paragraphes au point le plus naturel (fin de phrase, changement de sujet). Chaque sous-paragraphe est une entrée de "paragraphs" avec sa traduction.
 - "vocab" : 15 à 30 fiches pour les mots utiles qui dépassent le niveau inférieur à ton estimation (pour un texte N4 : hors N5 ; pour N3 : hors N5/N4 ; pour N2 : hors N5 à N3 ; pour N1 : hors N5 à N2). "word" à la forme du dictionnaire, "reading" de ce mot, "fr" en quelques mots, "jlpt" = niveau du mot ("N3", "N2"…) ou null s'il est hors JLPT. Dans le texte, entoure chaque occurrence importante du mot avec `{…#id}`, même conjuguée (`{食[た]べました#taberu}`). Ne touche pas au reste.
 - "grammar" : 4 à 8 points de grammaire présents dans le texte, de ton niveau estimé ou un peu au-dessus, qui sont utiles à apprendre. Entoure-les avec `{…@id}` (seulement la partie grammaticale et ce qui la porte, ex. `{行[い]っても@te-mo}`). Explication claire en français et 2 exemples courts, différents du texte.
