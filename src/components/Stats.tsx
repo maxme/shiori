@@ -181,8 +181,9 @@ export function Stats() {
   // Colonnes du tableau : les 7 derniers jours où il y a des données de grammaire
   // (sinon les colonnes restaient vides dès que la lecture datait de plus d'une semaine)
   const gramDays = useMemo(() => {
-    const withData = Object.keys(days).filter(k => Object.keys(days[k]?.gram ?? {}).length > 0).sort();
-    return withData.slice(-7);
+    // aujourd'hui est toujours une colonne (vide s'il n'y a encore rien), même sans coche grammaticale
+    const withData = Object.keys(days).filter(k => Object.keys(days[k]?.gram ?? {}).length > 0);
+    return [...new Set([...withData, todayKey])].sort().slice(-7);
   }, [days]);
 
   // ----- Avancement par niveau -----
