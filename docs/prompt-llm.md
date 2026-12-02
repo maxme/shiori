@@ -66,7 +66,7 @@ Règles impératives (le lecteur refuse le texte sinon) :
 ## Contenu attendu
 
 - Japonais naturel, au niveau {{NIVEAU}} : grammaire du niveau et des niveaux inférieurs, phrases de longueur raisonnable, style poli (です・ます) sauf si le sujet demande autre chose.
-- 2 à 5 sections, chacune avec un titre court et 1 à 4 paragraphes de 1 à 4 phrases.
+- Le nombre de sections est libre : découpe comme le fil du texte le demande. Chaque section a un titre court et 1 à 4 paragraphes de 1 à 4 phrases.
 - "vocab" : 15 à 30 fiches pour les mots utiles qui dépassent le niveau inférieur (pour N4 : hors N5 ; pour N3 : hors N5/N4 ; pour N2 : hors N5 à N3 ; pour N1 : hors N5 à N2). "word" à la forme du dictionnaire, "reading" de ce mot, "fr" en quelques mots, "jlpt" = niveau du mot ("N3", "N2"…) ou null s'il est hors JLPT. Dans le texte, entoure chaque occurrence importante du mot avec `{…#id}`, même conjuguée (`{食[た]べました#taberu}`).
 - "grammar" : 4 à 8 points du niveau {{NIVEAU}} réellement présents dans le texte, entourés avec `{…@id}` (seulement la partie grammaticale et ce qui la porte, ex. `{行[い]っても@te-mo}`). Explication claire en français et 2 exemples courts différents du texte.
 - "fr" de chaque paragraphe : traduction française fidèle et naturelle.
