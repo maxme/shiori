@@ -8,7 +8,6 @@ import { useActivity, computeDictionaries, dayKey, type DictEntry, type Spot } f
 
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 const DICT_LIMIT = 300;
-const GRAM_ROWS = 15;
 /** Kakehashi (dictionnaire) : recherche d'un kanji par son paramètre ?k= */
 const kakehashiUrl = (kanji: string) => `https://menhiru.com/japanese/kakehashi/search?k=${encodeURIComponent(kanji)}`;
 
@@ -171,21 +170,6 @@ export function Stats() {
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }, [days]);
 
-  // ----- Grammaire par jour : paragraphes lus contenant chaque point -----
-  const gramRows = useMemo(() => {
-    const total = new Map<string, number>();
-    for (const d of Object.values(days)) for (const [g, n] of Object.entries(d.gram ?? {})) total.set(g, (total.get(g) ?? 0) + n);
-    return [...total.entries()].sort((a, b) => b[1] - a[1]).slice(0, GRAM_ROWS);
-  }, [days]);
-  const gramOf = (k: string, g: string) => days[k]?.gram?.[g] ?? 0;
-  // Colonnes du tableau : les 7 derniers jours où il y a des données de grammaire
-  // (sinon les colonnes restaient vides dès que la lecture datait de plus d'une semaine)
-  const gramDays = useMemo(() => {
-    // aujourd'hui est toujours une colonne (vide s'il n'y a encore rien), même sans coche grammaticale
-    const withData = Object.keys(days).filter(k => Object.keys(days[k]?.gram ?? {}).length > 0);
-    return [...new Set([...withData, todayKey])].sort().slice(-7);
-  }, [days]);
-
   // ----- Avancement par niveau -----
   const levels = useMemo(() => {
     const present = new Set(lib?.map(t => t.level) ?? []);
@@ -265,38 +249,6 @@ export function Stats() {
       <section class="panel">
         <h2>Paragraphes lus par jour</h2>
         <DayBars days={last14} value={checksOf} fmt={v => `${v}`} unit="paragraphes sur 14 jours" />
-      </section>
-
-      <section class="panel">
-        <h2>Grammaire par jour</h2>
-        <p class="muted small">Paragraphes lus contenant chaque point, jour par jour.</p>
-        {gramRows.length === 0 ? (
-          <p class="muted">Coche un paragraphe « lu » pour voir les points de grammaire ici.</p>
-        ) : (
-          <div class="gram-wrap">
-            <table class="gram">
-              <thead>
-                <tr>
-                  <th>Point</th>
-                  {gramDays.map(k => <th key={k} class={k === todayKey ? 'today' : ''} title={k}>{dayNum(k)}</th>)}
-                  <th>Total</th>
-                </tr>
-              </thead>
-              <tbody>
-                {gramRows.map(([g, total]) => (
-                  <tr key={g}>
-                    <th scope="row" lang="ja">{g}</th>
-                    {gramDays.map(k => {
-                      const n = gramOf(k, g);
-                      return <td key={k} class={n ? 'hit' : ''} style={n ? { '--heat': Math.min(1, 0.25 + n * 0.25) } : undefined}>{n || ''}</td>;
-                    })}
-                    <td class="tot">{total}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
       </section>
 
       <section class="panel">
