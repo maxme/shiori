@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { LibraryEntry } from '../lib/types';
 import { loadLibrary } from '../lib/text';
-import { useReadTexts, useSettings, usePositions, useQuizResults } from '../lib/store';
+import { useReadTexts, useSettings, usePositions, useQuizResults, useValidated } from '../lib/store';
 import { useSync } from '../lib/sync';
 
 export function Library() {
@@ -10,6 +10,7 @@ export function Library() {
   const [readTexts] = useReadTexts();
   const [positions] = usePositions();
   const [quiz] = useQuizResults();
+  const [validated] = useValidated();
   const [settings, setSettings] = useSettings();
   const sync = useSync();
   const isDark = settings.theme === 'dark' || (settings.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
@@ -25,7 +26,12 @@ export function Library() {
     <ul class="library">
       {items.map(t => {
         const pos = positions[t.id];
-        const pct = pos ? Math.round(((pos.p + 1) / Math.max(pos.total, 1)) * 100) : 0;
+        // Progression : la plus avancée entre la position de lecture et les paragraphes validés (✓),
+        // pour qu'elle ne disparaisse pas quand on remonte en haut du texte
+        const posPct = pos ? Math.round(((pos.p + 1) / Math.max(pos.total, 1)) * 100) : 0;
+        const nVal = validated[t.id]?.length ?? 0;
+        const valPct = nVal ? Math.round((nVal / Math.max(t.paragraphCount, 1)) * 100) : 0;
+        const pct = Math.min(100, Math.max(posPct, valPct));
         const q = quiz[t.id];
         return (
         <li key={t.id}>
@@ -43,7 +49,7 @@ export function Library() {
               <li>{t.vocabCount} mots</li>
               {t.questionCount ? <li>{q ? `quiz ${q.score}/${q.total}` : `${t.questionCount} questions`}</li> : null}
             </ul>
-            {pos && (
+            {pct > 0 && (
               <div class="lib-progress">
                 <div class="lib-bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
                 <span class="lib-pct">en cours · {pct} %</span>
