@@ -8,7 +8,8 @@ import { Import } from './components/Import';
 import { Stats } from './components/Stats';
 import { useSettings } from './lib/store';
 import { useSync, resetToken } from './lib/sync';
-import { fontDef, fontStack, loadFont } from './lib/fonts';
+import { fontDef, fontStack, loadFont, loadUiFonts } from './lib/fonts';
+loadUiFonts();
 import { initSync } from './lib/sync';
 import './style.css';
 
@@ -28,9 +29,9 @@ type Tab = 'lib' | 'stats' | 'settings';
 function Tabs({ tab, className }: { tab: Tab; className: string }) {
   return (
     <nav class={className} aria-label="Navigation">
-      <a href="#" class={tab === 'lib' ? 'on' : ''}><span>📚</span>Textes</a>
-      <a href="#stats" class={tab === 'stats' ? 'on' : ''}><span>📊</span>Stats</a>
-      <a href="#reglages" class={tab === 'settings' ? 'on' : ''}><span>⚙</span>Réglages</a>
+      <a href="#" class={tab === 'lib' ? 'on' : ''}><span lang="ja" aria-hidden="true">本</span>Textes</a>
+      <a href="#stats" class={tab === 'stats' ? 'on' : ''}><span lang="ja" aria-hidden="true">記</span>Stats</a>
+      <a href="#reglages" class={tab === 'settings' ? 'on' : ''}><span lang="ja" aria-hidden="true">設</span>Réglages</a>
     </nav>
   );
 }

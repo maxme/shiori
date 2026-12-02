@@ -581,28 +581,103 @@ a.grow:hover { color: var(--accent); }
 .back-link { margin: 0 0 6px; font-size: .9rem; }
 .more:hover, .back-link:hover { text-decoration: underline; }
 
-/* ---------- Personnalité (typographie, marges, grain de papier, filets) ----------
-   Inspiré de : Craig Mod, « A Simpler Page » (marges généreuses, longueur de ligne maîtrisée) ;
-   Octavo et Kami (surfaces papier pour la lecture longue, CJK) ; Readwise Reader (réglages typographiques). */
+/* ---------- Style éditorial (bunko) ----------
+   Références : Craig Mod « A Simpler Page » (page comme objet, marges), les bunko japonais
+   (sommaire numéroté, sceau hanko, filets), les thèmes papier Octavo / Kami pour le CJK. */
+:root { --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
 body {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.page { max-width: 680px; padding: 24px 22px 40px; }
 ::selection { background: var(--accent-soft); color: var(--ink); }
-.app-head h1, .reader-head h1 {
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  font-weight: 600; letter-spacing: .01em;
+
+/* Marque : 栞 dans un sceau */
+.topbar .brand { gap: 10px; font: 600 1.2rem/1 var(--serif); letter-spacing: .01em; }
+.topbar .brand span {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 5px;
+  background: var(--accent); color: var(--on-accent); font: 600 1rem/1 var(--ja-font);
 }
-.app-head h1::after {
-  content: ""; display: block; width: 36px; height: 1px; margin-top: 10px; background: var(--muted); opacity: .6;
+.tabs-top a span, .tabbar a span { font-family: var(--ja-font); font-weight: 600; }
+.tabbar a span { font-size: 1.25rem; }
+
+/* La page comme une feuille de papier (grand écran) */
+@media (min-width: 760px) {
+  .page {
+    max-width: 760px; margin: 28px auto 56px; padding: 44px 64px 56px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 4px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 18px 48px -22px rgb(0 0 0 / .22);
+  }
+  .page.reader { padding-top: 20px; }
+  .page .reader-bar { background: var(--paper); }
 }
-.reader-head h1 { letter-spacing: .005em; }
-.subtitle { letter-spacing: .02em; }
-.panel { border-top: 3px double var(--line); }
-.panel h2 {
-  font: 600 .72rem/1.2 var(--ui-font); text-transform: uppercase; letter-spacing: .16em; color: var(--muted);
-  margin: 14px 0 8px;
+
+/* En-têtes de page : titre serif et double filet */
+.app-head { padding-bottom: 18px; border-bottom: 3px double var(--ink); margin-bottom: 6px; }
+.app-head h1 { display: flex; align-items: baseline; gap: 12px; font: 500 2.15rem/1.1 var(--serif); letter-spacing: -.01em; margin: 4px 0 10px; }
+.app-head h1 [lang="ja"] { font-family: var(--ja-font); font-weight: 400; font-size: .9em; color: var(--accent); }
+.app-head > p { font: italic 400 1.08rem/1.5 var(--serif); margin: 0; }
+
+/* Sommaire : intertitres en petites capitales prolongés d'un filet */
+.lib-section h2 {
+  display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 8px;
+  font: 600 .74rem/1.4 var(--ui-font); text-transform: uppercase; letter-spacing: .18em; color: var(--muted);
 }
-.badge { letter-spacing: .04em; }
-.lib-card { box-shadow: 0 1px 0 var(--line); }
-.tabbar a.on { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.lib-section h2::after { content: ""; flex: 1 1 40px; height: 1px; background: var(--line); }
+.lib-section .lib-count { margin: 0; padding: 0; background: none; font: 400 .95rem/1 var(--serif); letter-spacing: 0; color: var(--ink); }
+.lib-hint { font: italic 400 .9rem/1.4 var(--serif); text-transform: none; letter-spacing: 0; }
+.library { gap: 0; counter-reset: toc; margin-top: 6px; }
+.library > li { counter-increment: toc; }
+.lib-card {
+  position: relative; background: transparent; border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0; box-shadow: none; padding: 20px 4px 20px 56px; transition: background .2s;
+}
+.lib-card::before {
+  content: counter(toc, decimal-leading-zero); position: absolute; left: 4px; top: 20px;
+  font: 400 1.7rem/1 var(--serif); color: var(--muted); font-variant-numeric: lining-nums;
+}
+.lib-card:hover { border-color: var(--line); background: color-mix(in srgb, var(--accent-soft) 40%, transparent); }
+.lib-card:active { transform: none; }
+.lib-ja { font-size: 1.45rem; line-height: 1.35; }
+.lib-fr { font: italic 500 1.02rem/1.35 var(--serif); color: var(--muted); }
+.lib-desc { font-size: .9rem; }
+.lib-meta { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; }
+.lib-bar { height: 2px; }
+.library-done .lib-card-done { padding: 12px 4px 12px 56px; }
+.library-done .lib-card::before { top: 12px; font-size: 1.1rem; }
+
+/* Niveau JLPT : sceau hanko */
+.lvl {
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  font: 600 .8rem/1 var(--serif); letter-spacing: .03em; color: var(--lvl); background: transparent;
+  border: 1.5px solid var(--lvl); border-radius: 6px; transform: rotate(-6deg);
+  box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px color-mix(in srgb, var(--lvl) 45%, transparent);
+}
+
+/* Badge de niveau dans le lecteur : même sceau */
+.reader-head .badge {
+  display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 6px; margin-right: 6px;
+  font: 600 .78rem/1 var(--serif); color: var(--accent); background: transparent;
+  border: 1.5px solid var(--accent); border-radius: 6px; transform: rotate(-6deg);
+  box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Bouton d'import : pastille serif */
+.import-btn { border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); font: italic 500 1rem var(--serif); background: transparent; }
+.import-btn:hover { background: var(--ink); color: var(--paper); }
+
+/* Lecteur : texte sur la page, sans cadres */
+.reader-head { margin: 10px 0 22px; padding-bottom: 18px; border-bottom: 3px double var(--line); }
+.reader-head h1 { font-family: var(--ja-font); font-weight: 600; font-size: 1.9rem; line-height: 1.4; letter-spacing: .04em; }
+.reader section > h2 { margin: 36px 0 14px; padding-left: 14px; border-left: 3px solid var(--accent); }
+.reader section > h2 .ja { font-weight: 600; letter-spacing: .03em; }
+.reader .para { background: transparent; border: 0; border-radius: 0; padding: 2px 0 4px; margin: 0 0 20px; }
+.reader .para .ja { line-height: 2.2; }
+.reader .para-actions { opacity: .55; transition: opacity .2s; }
+.reader .para:hover .para-actions, .reader .para:focus-within .para-actions, .reader .para.done .para-actions { opacity: 1; }
+.reader .para.speaking { box-shadow: none; background: color-mix(in srgb, var(--accent-soft) 55%, transparent); border-radius: 8px; }
+.reader .para.done { border-color: transparent; }
+
+.app-head + .panel { border-top: 0; }
+
+/* Réglages : panneaux légers, intitulés en petites capitales */
+.panel h2 { font: 600 .74rem/1.4 var(--ui-font); text-transform: uppercase; letter-spacing: .18em; color: var(--muted); }
+@media (min-width: 760px) { .page .panel { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 4px 0 14px; } }

@@ -24,6 +24,11 @@ function addLink(id: string, href: string) {
   document.head.appendChild(l);
 }
 
+/** Serif latine éditoriale pour les titres (Newsreader) ; repli sur les serifs système hors ligne */
+export function loadUiFonts() {
+  addLink('font-ui-serif', 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap');
+}
+
 /** Charge la police complète (sous-ensembles unicode-range : seuls les caractères affichés sont téléchargés) */
 export function loadFont(f: FontDef) {
   addLink('font-' + f.id, `https://fonts.googleapis.com/css2?family=${f.css}&display=swap`);
