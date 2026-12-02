@@ -640,7 +640,9 @@ body {
 .lib-fr { font: italic 500 1.02rem/1.35 var(--serif); color: var(--muted); }
 .lib-desc { font-size: .9rem; }
 .lib-meta { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; }
-.lib-bar { height: 2px; }
+.lib-progress { margin-top: 12px; }
+.lib-bar { height: 4px; background: color-mix(in srgb, var(--line) 80%, transparent); }
+.lib-pct { font: italic 600 .85rem/1 var(--serif); letter-spacing: .01em; }
 .library-done .lib-card-done { padding: 12px 4px 12px 56px; }
 .library-done .lib-card::before { top: 12px; font-size: 1.1rem; }
 
@@ -669,12 +671,8 @@ body {
 .reader-head h1 { font-family: var(--ja-font); font-weight: 600; font-size: 1.9rem; line-height: 1.4; letter-spacing: .04em; }
 .reader section > h2 { margin: 36px 0 14px; padding-left: 14px; border-left: 3px solid var(--accent); }
 .reader section > h2 .ja { font-weight: 600; letter-spacing: .03em; }
-.reader .para { background: transparent; border: 0; border-radius: 0; padding: 2px 0 4px; margin: 0 0 20px; }
-.reader .para .ja { line-height: 2.2; }
-.reader .para-actions { opacity: .55; transition: opacity .2s; }
-.reader .para:hover .para-actions, .reader .para:focus-within .para-actions, .reader .para.done .para-actions { opacity: 1; }
-.reader .para.speaking { box-shadow: none; background: color-mix(in srgb, var(--accent-soft) 55%, transparent); border-radius: 8px; }
-.reader .para.done { border-color: transparent; }
+.reader .para { border-radius: 10px; padding: 14px 18px 10px; margin: 0 0 14px; box-shadow: 0 1px 0 var(--line); }
+.reader .para .ja { line-height: 2.1; }
 
 .app-head + .panel { border-top: 0; }
 
