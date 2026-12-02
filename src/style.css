@@ -580,3 +580,29 @@ a.grow:hover { color: var(--accent); }
 .more, .back-link { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 600; text-decoration: none; }
 .back-link { margin: 0 0 6px; font-size: .9rem; }
 .more:hover, .back-link:hover { text-decoration: underline; }
+
+/* ---------- Personnalité (typographie, marges, grain de papier, filets) ----------
+   Inspiré de : Craig Mod, « A Simpler Page » (marges généreuses, longueur de ligne maîtrisée) ;
+   Octavo et Kami (surfaces papier pour la lecture longue, CJK) ; Readwise Reader (réglages typographiques). */
+body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.page { max-width: 680px; padding: 24px 22px 40px; }
+::selection { background: var(--accent-soft); color: var(--ink); }
+.app-head h1, .reader-head h1 {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 600; letter-spacing: .01em;
+}
+.app-head h1::after {
+  content: ""; display: block; width: 36px; height: 1px; margin-top: 10px; background: var(--muted); opacity: .6;
+}
+.reader-head h1 { letter-spacing: .005em; }
+.subtitle { letter-spacing: .02em; }
+.panel { border-top: 3px double var(--line); }
+.panel h2 {
+  font: 600 .72rem/1.2 var(--ui-font); text-transform: uppercase; letter-spacing: .16em; color: var(--muted);
+  margin: 14px 0 8px;
+}
+.badge { letter-spacing: .04em; }
+.lib-card { box-shadow: 0 1px 0 var(--line); }
+.tabbar a.on { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
