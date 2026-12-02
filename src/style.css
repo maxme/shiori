@@ -505,3 +505,6 @@ a.grow:hover { color: var(--accent); }
 @keyframes para-flash { 0%, 30% { background: var(--accent-soft); } 100% { background: transparent; } }
 .grammar-badge { background: var(--grammar-soft); color: var(--grammar); }
 .para.flash { animation: para-flash 2.6s ease-out; border-radius: 8px; }
+.more, .back-link { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.back-link { margin: 0 0 6px; font-size: .9rem; }
+.more:hover, .back-link:hover { text-decoration: underline; }

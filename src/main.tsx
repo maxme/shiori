@@ -58,8 +58,10 @@ function App() {
     : hash === '#reglages' ? <Settings />
     : hash === '#importer' ? <Import />
     : hash === '#stats' ? <Stats />
+    : hash === '#stats/mots' ? <Stats view="words" />
+    : hash === '#stats/grammaire' ? <Stats view="grammar" />
     : <Library />;
-  const tab: Tab = !text && hash === '#reglages' ? 'settings' : !text && hash === '#stats' ? 'stats' : 'lib';
+  const tab: Tab = !text && hash === '#reglages' ? 'settings' : !text && hash.startsWith('#stats') ? 'stats' : 'lib';
   const who = sync.session ? sync.session.email.split('@')[0] : '';
   return (
     <div class={`app ${text ? 'in-reader' : ''}`}>

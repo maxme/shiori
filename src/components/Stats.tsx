@@ -7,7 +7,7 @@ import { getImported } from '../lib/import';
 import { useActivity, computeDictionaries, dayKey, type DictEntry, type Spot } from '../lib/activity';
 
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
-const DICT_LIMIT = 300;
+const HOME_TOP = 10;
 /** Kakehashi (dictionnaire) : recherche d'un kanji par son paramètre ?k= */
 const kakehashiUrl = (kanji: string) => `https://menhiru.com/japanese/kakehashi/search?k=${encodeURIComponent(kanji)}`;
 
@@ -49,6 +49,34 @@ function DayBars({ days, value, fmt, unit }: {
         })}
       </div>
     </div>
+  );
+}
+
+/** Liste repliable : chaque ligne déplie les paragraphes où l'entrée apparaît */
+function DictList({ entries, total, openKey, setOpenKey, tag, titles }: {
+  entries: DictEntry[]; total: number; openKey: string | null;
+  setOpenKey: (k: string | null) => void; tag: string; titles: Map<string, string>;
+}) {
+  if (total === 0) return <p class="muted">Rien encore : coche un paragraphe « lu » dans un texte.</p>;
+  return (
+    <ul class="rows dict">
+      {entries.map(e => {
+        const key = `${tag}:${e.key}`;
+        const open = openKey === key;
+        return (
+          <li key={key} class={open ? 'open' : ''}>
+            <button type="button" class="row-btn" aria-expanded={open} onClick={() => setOpenKey(open ? null : key)}>
+              <span class="grow">
+                <b lang="ja">{e.label}</b>
+                {e.sub && <span class="muted small sub"> {e.sub}</span>}
+              </span>
+              <span class="pill strong" title={`${e.texts} texte(s)`}>×{e.count}</span>
+            </button>
+            {open && <Spots spots={e.spots} titles={titles} />}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -112,7 +140,9 @@ function KanjiHeatmap({ entries, known, titles }: { entries: DictEntry[]; known:
   );
 }
 
-export function Stats() {
+export type StatsView = 'home' | 'words' | 'grammar';
+
+export function Stats({ view = 'home' }: { view?: StatsView }) {
   const [lib, setLib] = useState<LibraryEntry[] | null>(null);
   const [error, setError] = useState('');
   const [texts, setTexts] = useState<Text[]>([]);
@@ -122,8 +152,6 @@ export function Stats() {
   const [positions] = usePositions();
   const [quiz] = useQuizResults();
   const [wk] = useWanikani();
-  const [dictTab, setDictTab] = useState<'vocab' | 'grammar' | 'kanji'>('vocab');
-  const [showAll, setShowAll] = useState(false);
   const [openKey, setOpenKey] = useState<string | null>(null);
 
   useEffect(() => { loadLibrary().then(setLib, e => setError(String(e.message ?? e))); }, []);
@@ -213,14 +241,12 @@ export function Stats() {
   if (error) return <div class="page"><p class="error">{error}</p></div>;
   if (!lib) return <div class="page"><p class="muted">Chargement…</p></div>;
 
-  const dictList: DictEntry[] = dicts[dictTab];
-  const shown = showAll ? dictList : dictList.slice(0, DICT_LIMIT);
-  const DICT_TABS = [['vocab', 'Mots'], ['grammar', 'Grammaire'], ['kanji', 'Kanji']] as const;
 
   return (
     <div class="page stats">
       <header class="stats-head">
-        <h1>Statistiques</h1>
+        {view !== 'home' && <a class="back-link" href="#stats">← Statistiques</a>}
+        <h1>{view === 'home' ? 'Statistiques' : view === 'words' ? 'Tous les mots' : 'Toute la grammaire'}</h1>
         <p class="muted small">D'après tes paragraphes cochés « lu » et ton temps de lecture estimé.</p>
       </header>
 
@@ -270,47 +296,50 @@ export function Stats() {
         )}
       </section>
 
-      <section class="panel">
-        <h2>Dictionnaires</h2>
-        <p class="muted small">Nombre de fois lu, dans les paragraphes cochés.</p>
-        <div class="tabs" role="tablist">
-          {DICT_TABS.map(([id, label]) => (
-            <button key={id} role="tab" aria-selected={dictTab === id} class={dictTab === id ? 'on' : ''}
-              onClick={() => { setDictTab(id); setShowAll(false); setOpenKey(null); }}>
-              {label}<span class="count">{dicts[id].length}</span>
-            </button>
-          ))}
-        </div>
-        {dictList.length === 0 ? (
-          <p class="muted">Rien encore : coche un paragraphe « lu » dans un texte.</p>
-        ) : dictTab === 'kanji' ? (
-          <KanjiHeatmap entries={shown} known={known} titles={titles} />
-        ) : (
-          <ul class="rows dict">
-            {shown.map(e => {
-              const open = openKey === e.key;
-              return (
-                <li key={e.key} class={open ? 'open' : ''}>
-                  <button type="button" class="row-btn" aria-expanded={open} onClick={() => setOpenKey(open ? null : e.key)}>
-                    <span class="grow">
-                      <b lang="ja">{e.label}</b>
-                      {e.sub && <span class="muted small sub"> {e.sub}</span>}
-                    </span>
-                    <span class="pill strong" title={`${e.texts} texte(s)`}>×{e.count}</span>
-                  </button>
-                  {open && <Spots spots={e.spots} titles={titles} />}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        {dictList.length > DICT_LIMIT && !showAll && (
-          <button class="link-btn" onClick={() => setShowAll(true)}>Afficher tout ({dictList.length})</button>
-        )}
-        {dictTab === 'kanji' && kanjiKnownPct !== null && (
-          <p class="muted small">{kanjiKnownPct} % de ces kanji sont connus selon WaniKani.</p>
-        )}
-      </section>
+      {view === 'home' && (
+        <section class="panel">
+          <h2>Kanji</h2>
+          <p class="muted small">Une case par kanji, plus elle est foncée, plus tu l'as lu. Touche une case pour le détail.</p>
+          {dicts.kanji.length === 0 ? (
+            <p class="muted">Rien encore : coche un paragraphe « lu » dans un texte.</p>
+          ) : (
+            <KanjiHeatmap entries={dicts.kanji} known={known} titles={titles} />
+          )}
+          {kanjiKnownPct !== null && (
+            <p class="muted small">{kanjiKnownPct} % de ces kanji sont connus selon WaniKani.</p>
+          )}
+        </section>
+      )}
+
+      {(view === 'home' || view === 'words') && (
+        <section class="panel">
+          <h2>{view === 'words' ? 'Tous les mots' : 'Mots'}</h2>
+          <p class="muted small">Nombre de fois lu, dans les paragraphes cochés. Touche une ligne pour voir où il apparaît.</p>
+          <DictList
+            entries={view === 'words' ? dicts.vocab : dicts.vocab.slice(0, HOME_TOP)}
+            total={dicts.vocab.length}
+            openKey={openKey} setOpenKey={setOpenKey} tag="v" titles={titles}
+          />
+          {view === 'home' && dicts.vocab.length > HOME_TOP && (
+            <a class="more" href="#stats/mots">Tous les mots ({dicts.vocab.length}) →</a>
+          )}
+        </section>
+      )}
+
+      {(view === 'home' || view === 'grammar') && (
+        <section class="panel">
+          <h2>{view === 'grammar' ? 'Toute la grammaire' : 'Grammaire'}</h2>
+          <p class="muted small">Nombre de fois lu, dans les paragraphes cochés. Touche une ligne pour voir où elle apparaît.</p>
+          <DictList
+            entries={view === 'grammar' ? dicts.grammar : dicts.grammar.slice(0, HOME_TOP)}
+            total={dicts.grammar.length}
+            openKey={openKey} setOpenKey={setOpenKey} tag="g" titles={titles}
+          />
+          {view === 'home' && dicts.grammar.length > HOME_TOP && (
+            <a class="more" href="#stats/grammaire">Toute la grammaire ({dicts.grammar.length}) →</a>
+          )}
+        </section>
+      )}
 
       <section class="panel">
         <h2>Quiz</h2>
