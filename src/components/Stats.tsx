@@ -9,8 +9,8 @@ import { useActivity, computeDictionaries, dayKey, type DictEntry } from '../lib
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 const DICT_LIMIT = 300;
 const GRAM_ROWS = 15;
-/** Kakehashi (dictionnaire) : pas de lien profond vers un kanji, on ouvre l'accueil */
-const KAKEHASHI_URL = 'https://menhiru.com/japanese/kakehashi/';
+/** Kakehashi (dictionnaire) : recherche d'un kanji par son paramètre ?k= */
+const kakehashiUrl = (kanji: string) => `https://menhiru.com/japanese/kakehashi/search?k=${encodeURIComponent(kanji)}`;
 
 const fmtMin = (m: number) => {
   const r = Math.round(m);
@@ -83,7 +83,7 @@ function KanjiHeatmap({ entries, known }: { entries: DictEntry[]; known: Set<str
         <p class="heat-detail" lang="ja">
           <b>{picked.label}</b> lu <b>×{picked.count}</b> dans {picked.texts} texte(s)
           {known.has(picked.label) ? ' · connu (WaniKani)' : ''}
-          <a class="kakehashi-link" href={KAKEHASHI_URL} target="_blank" rel="noopener">Ouvrir avec Kakehashi ↗</a>
+          <a class="kakehashi-link" href={kakehashiUrl(picked.label)} target="_blank" rel="noopener">Ouvrir avec Kakehashi ↗</a>
         </p>
       ) : (
         <p class="muted small">Touche une case pour le détail.</p>
