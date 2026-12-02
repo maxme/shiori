@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { useSettings, DEFAULT_SETTINGS, type FuriganaMode, type Theme } from '../lib/store';
+import { useSettings, DEFAULT_SETTINGS, PALETTES, type FuriganaMode, type Theme } from '../lib/store';
 import { useWanikani, syncWanikani, knownKanji, EMPTY_WK } from '../lib/wanikani';
 import { speak, ttsAvailable } from '../lib/tts';
 import { FONTS, fontDef, fontStack, loadPreview } from '../lib/fonts';
@@ -38,6 +38,18 @@ export function Settings() {
             {([['auto', 'Auto'], ['light', '☀ Clair'], ['dark', '☾ Sombre']] as [Theme, string][]).map(([v, l]) => (
               <button key={v} role="radio" aria-checked={(s.theme ?? 'auto') === v} class={(s.theme ?? 'auto') === v ? 'on' : ''}
                 onClick={() => setS({ ...s, theme: v })}>{l}</button>
+            ))}
+          </div>
+        </div>
+        <div class="field">
+          <span>Couleurs</span>
+          <div class="palettes" role="radiogroup" aria-label="Couleurs">
+            {PALETTES.map(p => (
+              <button key={p.id} role="radio" title={p.title} aria-checked={(s.palette ?? 'classic') === p.id}
+                class={`palette-opt${(s.palette ?? 'classic') === p.id ? ' on' : ''}`} onClick={() => setS({ ...s, palette: p.id })}>
+                <span class="swatch" aria-hidden="true">{p.colors.map(c => <i key={c} style={{ background: c }} />)}</span>
+                <span>{p.label}</span>
+              </button>
             ))}
           </div>
         </div>
