@@ -1,0 +1,711 @@
+{
+ "id": "gateau-de-trop",
+ "title": {
+  "ja": "ケーキの誘惑",
+  "fr": "Le gâteau de trop"
+ },
+ "level": "N4",
+ "description": "Quelqu'un décide de manger sainement, mais finit par avaler tout le gâteau d'un collègue.",
+ "vocab": {
+  "kenkou": {
+   "word": "健康",
+   "reading": "けんこう",
+   "fr": "santé",
+   "jlpt": "N3"
+  },
+  "taijuu": {
+   "word": "体重",
+   "reading": "たいじゅう",
+   "fr": "poids (du corps)",
+   "jlpt": "N3"
+  },
+  "doryou": {
+   "word": "同僚",
+   "reading": "どうりょう",
+   "fr": "collègue",
+   "jlpt": "N2"
+  },
+  "keeki": {
+   "word": "ケーキ",
+   "reading": "けーき",
+   "fr": "gâteau",
+   "jlpt": null
+  }
+ },
+ "grammar": {
+  "koto-ni-suru": {
+   "pattern": "〜ことにする",
+   "level": "N4",
+   "fr": "Décision personnelle : « décider de… ». Verbe (dictionnaire ou ない) + ことにする ; au passé, la décision est prise.",
+   "examples": [
+    {
+     "ja": "来年、日本語を勉強することにしました。",
+     "fr": "J'ai décidé d'étudier le japonais l'an prochain."
+    },
+    {
+     "ja": "毎晩、早く寝ることにしています。",
+     "fr": "Je me suis fixé de me coucher tôt chaque soir."
+    }
+   ]
+  },
+  "teshimau": {
+   "pattern": "〜てしまう",
+   "level": "N4",
+   "fr": "Action achevée, souvent involontaire ou regrettable : « avoir (malheureusement) fait… ». Verbe en て + しまう ; à l'oral, on dit souvent 〜ちゃう / 〜じゃう.",
+   "examples": [
+    {
+     "ja": "全部食べてしまいました。",
+     "fr": "J'ai tout mangé (et c'est dommage)."
+    },
+    {
+     "ja": "財布を落としてしまいました。",
+     "fr": "J'ai malheureusement laissé tomber mon portefeuille."
+    }
+   ]
+  },
+  "tara": {
+   "pattern": "〜たら",
+   "level": "N4",
+   "fr": "« Quand / une fois que A… ». Forme en た + ら. Contrairement à と, la suite peut être un ordre, un conseil ou une intention.",
+   "examples": [
+    {
+     "ja": "お金が入ったら、旅行に行きます。",
+     "fr": "Quand j'aurai reçu de l'argent, j'irai en voyage."
+    },
+    {
+     "ja": "食べ終わったら、教えてください。",
+     "fr": "Quand tu auras fini de manger, dis-le-moi, s'il te plaît."
+    }
+   ]
+  },
+  "nagara": {
+   "pattern": "〜ながら",
+   "level": "N4",
+   "fr": "Deux actions en même temps : « tout en faisant… ». Verbe (forme ます sans ます) + ながら ; la seconde action est souvent la principale.",
+   "examples": [
+    {
+     "ja": "音楽を聞きながら勉強します。",
+     "fr": "J'étudie tout en écoutant de la musique."
+    },
+    {
+     "ja": "笑いながら話しました。",
+     "fr": "Il a parlé en riant."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": [
+     "ダイエットの",
+     {
+      "w": "決心",
+      "r": "けっしん"
+     }
+    ],
+    "fr": "La résolution"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "来月",
+       "r": "らいげつ"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "健康",
+         "r": "けんこう"
+        }
+       ],
+       "v": "kenkou"
+      },
+      {
+       "w": "診断",
+       "r": "しんだん"
+      },
+      "の",
+      {
+       "w": "前",
+       "r": "まえ"
+      },
+      "に、",
+      {
+       "parts": [
+        {
+         "w": "体重",
+         "r": "たいじゅう"
+        }
+       ],
+       "v": "taijuu"
+      },
+      "を",
+      {
+       "w": "減",
+       "r": "へ"
+      },
+      "らそうと",
+      {
+       "w": "決",
+       "r": "き"
+      },
+      "めました。"
+     ],
+     "fr": "Avant le bilan de santé du mois prochain, j'ai décidé de perdre un peu de poids."
+    },
+    {
+     "ja": [
+      "そこで、",
+      {
+       "w": "毎晩",
+       "r": "まいばん"
+      },
+      {
+       "w": "夕食",
+       "r": "ゆうしょく"
+      },
+      "のあとに、",
+      {
+       "w": "甘",
+       "r": "あま"
+      },
+      "いものは",
+      {
+       "parts": [
+        {
+         "w": "食",
+         "r": "た"
+        },
+        "べないことにしました"
+       ],
+       "g": "koto-ni-suru"
+      },
+      "。"
+     ],
+     "fr": "Alors, chaque soir après le dîner, j'ai décidé de ne plus manger de sucreries."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     "ケーキが",
+     {
+      "w": "消",
+      "r": "き"
+     },
+     "えた"
+    ],
+    "fr": "Le gâteau a disparu"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      "ところが、",
+      {
+       "parts": [
+        {
+         "w": "同僚",
+         "r": "どうりょう"
+        }
+       ],
+       "v": "doryou"
+      },
+      "の",
+      {
+       "w": "誕生日",
+       "r": "たんじょうび"
+      },
+      "に、",
+      {
+       "w": "大",
+       "r": "おお"
+      },
+      "きな",
+      {
+       "parts": [
+        "ケーキ"
+       ],
+       "v": "keeki"
+      },
+      "が",
+      {
+       "w": "会社",
+       "r": "かいしゃ"
+      },
+      "に",
+      {
+       "w": "届",
+       "r": "とど"
+      },
+      "きました。"
+     ],
+     "fr": "Mais, pour l'anniversaire d'un collègue, un grand gâteau est arrivé au bureau."
+    },
+    {
+     "ja": [
+      "「",
+      {
+       "w": "一",
+       "r": "ひと"
+      },
+      {
+       "w": "切",
+       "r": "きれ"
+      },
+      "だけ」と",
+      {
+       "w": "思",
+       "r": "おも"
+      },
+      "って",
+      {
+       "w": "食",
+       "r": "た"
+      },
+      "べ",
+      {
+       "parts": [
+        {
+         "w": "始",
+         "r": "はじ"
+        },
+        "めたら"
+       ],
+       "g": "tara"
+      },
+      "、",
+      {
+       "w": "手",
+       "r": "て"
+      },
+      "が",
+      {
+       "w": "止",
+       "r": "と"
+      },
+      "まりませんでした。"
+     ],
+     "fr": "« Juste un petit morceau », me suis-je dit. Mais une fois que j'ai commencé à manger, je n'ai plus pu m'arrêter."
+    },
+    {
+     "ja": [
+      {
+       "w": "気",
+       "r": "き"
+      },
+      "がつくと、",
+      {
+       "parts": [
+        "ケーキ"
+       ],
+       "v": "keeki"
+      },
+      "は",
+      {
+       "w": "全部",
+       "r": "ぜんぶ"
+      },
+      {
+       "parts": [
+        {
+         "w": "食",
+         "r": "た"
+        },
+        "べてしまっていました"
+       ],
+       "g": "teshimau"
+      },
+      "。"
+     ],
+     "fr": "Quand je m'en suis aperçu, j'avais déjà mangé tout le gâteau."
+    },
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "同僚",
+         "r": "どうりょう"
+        }
+       ],
+       "v": "doryou"
+      },
+      "たちは",
+      {
+       "parts": [
+        {
+         "w": "笑",
+         "r": "わら"
+        },
+        "いながら"
+       ],
+       "g": "nagara"
+      },
+      "、「また",
+      {
+       "w": "明日",
+       "r": "あした"
+      },
+      {
+       "w": "買",
+       "r": "か"
+      },
+      "ってこよう」と",
+      {
+       "w": "言",
+       "r": "い"
+      },
+      "いました。"
+     ],
+     "fr": "Mes collègues ont ri et ont dit : « On en rachètera demain ! »"
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "次",
+      "r": "つぎ"
+     },
+     "の",
+     {
+      "w": "日",
+      "r": "ひ"
+     },
+     "の",
+     {
+      "w": "朝",
+      "r": "あさ"
+     }
+    ],
+    "fr": "Le lendemain matin"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "次",
+       "r": "つぎ"
+      },
+      "の",
+      {
+       "w": "朝",
+       "r": "あさ"
+      },
+      "、",
+      {
+       "w": "体重計",
+       "r": "たいじゅうけい"
+      },
+      "に",
+      {
+       "w": "乗",
+       "r": "の"
+      },
+      "りました。",
+      {
+       "parts": [
+        {
+         "w": "体重",
+         "r": "たいじゅう"
+        }
+       ],
+       "v": "taijuu"
+      },
+      "が",
+      {
+       "w": "一",
+       "r": "いち"
+      },
+      "キロ",
+      {
+       "parts": [
+        {
+         "w": "増",
+         "r": "ふ"
+        },
+        "えてしまいました"
+       ],
+       "g": "teshimau"
+      },
+      "。"
+     ],
+     "fr": "Le lendemain matin, je suis monté sur la balance. Mon poids avait augmenté d'un kilo."
+    },
+    {
+     "ja": [
+      "それ",
+      {
+       "w": "以来",
+       "r": "いらい"
+      },
+      "、",
+      {
+       "parts": [
+        "ケーキ"
+       ],
+       "v": "keeki"
+      },
+      "は",
+      {
+       "parts": [
+        {
+         "w": "買",
+         "r": "か"
+        },
+        "わないことにしています"
+       ],
+       "g": "koto-ni-suru"
+      },
+      "。"
+     ],
+     "fr": "Depuis, je me suis fixé de ne plus acheter de gâteaux."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": [
+    {
+     "w": "健康",
+     "r": "けんこう"
+    },
+    {
+     "w": "診断",
+     "r": "しんだん"
+    },
+    "の",
+    {
+     "w": "前",
+     "r": "まえ"
+    },
+    "に、",
+    {
+     "w": "何",
+     "r": "なに"
+    },
+    "を",
+    {
+     "w": "決",
+     "r": "き"
+    },
+    "めましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "体重",
+      "r": "たいじゅう"
+     },
+     "を",
+     {
+      "w": "減",
+      "r": "へ"
+     },
+     "らすこと"
+    ],
+    [
+     {
+      "w": "毎朝",
+      "r": "まいあさ"
+     },
+     {
+      "w": "走",
+      "r": "はし"
+     },
+     "ること"
+    ],
+    [
+     {
+      "w": "会社",
+      "r": "かいしゃ"
+     },
+     "を",
+     {
+      "w": "休",
+      "r": "やす"
+     },
+     "むこと"
+    ]
+   ],
+   "answer": 0,
+   "fr": "Qu'a-t-il décidé avant le bilan de santé ? De perdre du poids : « 体重を減らそうと決めました »."
+  },
+  {
+   "q": [
+    {
+     "w": "同僚",
+     "r": "どうりょう"
+    },
+    "の",
+    {
+     "w": "誕生日",
+     "r": "たんじょうび"
+    },
+    "に、",
+    {
+     "w": "何",
+     "r": "なに"
+    },
+    "が",
+    {
+     "w": "会社",
+     "r": "かいしゃ"
+    },
+    "に",
+    {
+     "w": "届",
+     "r": "とど"
+    },
+    "きましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "新",
+      "r": "あたら"
+     },
+     "しい",
+     {
+      "w": "本",
+      "r": "ほん"
+     }
+    ],
+    [
+     {
+      "w": "花",
+      "r": "はな"
+     },
+     "の",
+     {
+      "w": "鉢",
+      "r": "はち"
+     }
+    ],
+    [
+     {
+      "w": "大",
+      "r": "おお"
+     },
+     "きなケーキ"
+    ]
+   ],
+   "answer": 2,
+   "fr": "Qu'est-ce qui est arrivé au bureau pour l'anniversaire ? Un grand gâteau : « 大きなケーキが会社に届きました »."
+  },
+  {
+   "q": [
+    "ケーキはどうなりましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "少",
+      "r": "すこ"
+     },
+     "しだけ",
+     {
+      "w": "残",
+      "r": "のこ"
+     },
+     "りました"
+    ],
+    [
+     {
+      "w": "全部",
+      "r": "ぜんぶ"
+     },
+     {
+      "w": "食",
+      "r": "た"
+     },
+     "べてしまいました"
+    ],
+    [
+     {
+      "w": "次",
+      "r": "つぎ"
+     },
+     "の",
+     {
+      "w": "日",
+      "r": "ひ"
+     },
+     "まで",
+     {
+      "w": "冷蔵庫",
+      "r": "れいぞうこ"
+     },
+     "に",
+     {
+      "w": "入",
+      "r": "い"
+     },
+     "れました"
+    ]
+   ],
+   "answer": 1,
+   "fr": "Qu'est-il arrivé au gâteau ? Il a été entièrement mangé : « 全部食べてしまいました »."
+  },
+  {
+   "q": [
+    {
+     "w": "次",
+     "r": "つぎ"
+    },
+    "の",
+    {
+     "w": "朝",
+     "r": "あさ"
+    },
+    "、",
+    {
+     "w": "体重",
+     "r": "たいじゅう"
+    },
+    "はどうなりましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "変",
+      "r": "か"
+     },
+     "わりませんでした"
+    ],
+    [
+     {
+      "w": "一",
+      "r": "いち"
+     },
+     "キロ",
+     {
+      "w": "減",
+      "r": "へ"
+     },
+     "りました"
+    ],
+    [
+     {
+      "w": "一",
+      "r": "いち"
+     },
+     "キロ",
+     {
+      "w": "増",
+      "r": "ふ"
+     },
+     "えました"
+    ]
+   ],
+   "answer": 2,
+   "fr": "Et le poids le lendemain matin ? Il a augmenté d'un kilo : « 一キロ増えてしまいました »."
+  }
+ ]
+}

@@ -1,5 +1,17 @@
 [
  {
+  "id": "gateau-de-trop",
+  "title": {
+   "ja": "ケーキの誘惑",
+   "fr": "Le gâteau de trop"
+  },
+  "level": "N4",
+  "description": "Quelqu'un décide de manger sainement, mais finit par avaler tout le gâteau d'un collègue.",
+  "vocabCount": 4,
+  "paragraphCount": 8,
+  "questionCount": 4
+ },
+ {
   "id": "kyoto-weekend-01",
   "title": {
    "ja": "京都で過ごした週末",
@@ -21,6 +33,18 @@
   "description": "Solution du début du jeu, jusqu'au boss du sanctuaire d'Endu.",
   "vocabCount": 45,
   "paragraphCount": 14,
+  "questionCount": 4
+ },
+ {
+  "id": "wasuremono-ichinichi",
+  "title": {
+   "ja": "忘れ物の一日",
+   "fr": "Une journée d'oublis"
+  },
+  "level": "N4",
+  "description": "Un employé oublie son portefeuille un matin de retard, puis enchaîne les petits ennuis avant de tirer une leçon de sa journée.",
+  "vocabCount": 11,
+  "paragraphCount": 8,
   "questionCount": 4
  },
  {

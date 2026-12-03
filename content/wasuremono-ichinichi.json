@@ -1,0 +1,239 @@
+{
+ "id": "wasuremono-ichinichi",
+ "title": {
+  "ja": "忘れ物の一日",
+  "fr": "Une journée d'oublis"
+ },
+ "level": "N4",
+ "description": "Un employé oublie son portefeuille un matin de retard, puis enchaîne les petits ennuis avant de tirer une leçon de sa journée.",
+ "vocab": {
+  "wasuremono": {
+   "word": "忘れ物",
+   "reading": "わすれもの",
+   "fr": "objet oublié",
+   "jlpt": "N4"
+  },
+  "saifu": {
+   "word": "財布",
+   "reading": "さいふ",
+   "fr": "portefeuille",
+   "jlpt": "N4"
+  },
+  "nebou": {
+   "word": "寝坊",
+   "reading": "ねぼう",
+   "fr": "dormir trop longtemps, se réveiller en retard",
+   "jlpt": "N2"
+  },
+  "chikoku": {
+   "word": "遅刻",
+   "reading": "ちこく",
+   "fr": "retard (arriver en retard)",
+   "jlpt": "N3"
+  },
+  "joushi": {
+   "word": "上司",
+   "reading": "じょうし",
+   "fr": "supérieur hiérarchique",
+   "jlpt": "N2"
+  },
+  "doryou": {
+   "word": "同僚",
+   "reading": "どうりょう",
+   "fr": "collègue",
+   "jlpt": "N2"
+  },
+  "ayamaru": {
+   "word": "謝る",
+   "reading": "あやまる",
+   "fr": "s'excuser",
+   "jlpt": "N3"
+  },
+  "kasu": {
+   "word": "貸す",
+   "reading": "かす",
+   "fr": "prêter",
+   "jlpt": "N4"
+  },
+  "kigatsuku": {
+   "word": "気がつく",
+   "reading": "きがつく",
+   "fr": "remarquer, s'apercevoir",
+   "jlpt": "N3"
+  },
+  "kiwotsukeru": {
+   "word": "気をつける",
+   "reading": "きをつける",
+   "fr": "faire attention",
+   "jlpt": "N4"
+  },
+  "tashikameru": {
+   "word": "確かめる",
+   "reading": "たしかめる",
+   "fr": "vérifier, s'assurer",
+   "jlpt": "N3"
+  }
+ },
+ "grammar": {
+  "teshimau": {
+   "pattern": "〜てしまう",
+   "level": "N4",
+   "fr": "Action achevée, souvent involontaire ou regrettable : « avoir (malheureusement) fait… ». Verbe en て + しまう ; à l'oral, on dit souvent 〜ちゃう / 〜じゃう.",
+   "examples": [
+    {
+     "ja": "財布を忘れてしまいました。",
+     "fr": "J'ai malheureusement oublié mon portefeuille."
+    },
+    {
+     "ja": "電車に乗り遅れてしまった。",
+     "fr": "J'ai raté le train (et c'est fâcheux)."
+    }
+   ]
+  },
+  "tara": {
+   "pattern": "〜たら",
+   "level": "N4",
+   "fr": "« Quand / une fois que A… ». Forme en た + ら. Contrairement à と, la suite peut être un ordre, un conseil ou une intention.",
+   "examples": [
+    {
+     "ja": "駅に着いたら、電話します。",
+     "fr": "Quand j'arrive à la gare, je t'appelle."
+    },
+    {
+     "ja": "雨が止んだら、出かけましょう。",
+     "fr": "Quand la pluie s'arrêtera, sortons."
+    }
+   ]
+  },
+  "you-to-suru": {
+   "pattern": "〜ようとする",
+   "level": "N4",
+   "fr": "« Être sur le point de faire », « s'apprêter à faire ». Forme volontaire (〜よう) + とする ; souvent au passé avec とき ou たら.",
+   "examples": [
+    {
+     "ja": "出かけようとしたとき、電話が鳴りました。",
+     "fr": "Au moment où j'allais sortir, le téléphone a sonné."
+    },
+    {
+     "ja": "ドアを開けようとしたら、鍵がかかっていました。",
+     "fr": "Quand j'ai voulu ouvrir la porte, elle était fermée à clé."
+    }
+   ]
+  },
+  "koto-ni-suru": {
+   "pattern": "〜ことにする",
+   "level": "N4",
+   "fr": "Décision personnelle : « décider de… ». Verbe (dictionnaire ou ない) + ことにする ; au passé, la décision est prise.",
+   "examples": [
+    {
+     "ja": "明日から早く寝ることにしました。",
+     "fr": "J'ai décidé de me coucher tôt à partir de demain."
+    },
+    {
+     "ja": "週末は映画を見ることにしています。",
+     "fr": "Je me suis fixé de regarder un film le week-end."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": "朝[あさ]、急[いそ]いで出[で]る",
+    "fr": "Le matin, partir en vitesse"
+   },
+   "paragraphs": [
+    {
+     "ja": "今朝[けさ]、{寝坊[ねぼう]#nebou}して急[いそ]いで家[いえ]を出[で]ました。{財布[さいふ]#saifu}を机[つくえ]の上[うえ]に置[お]いたまま、{忘[わす]れてしまいました@teshimau}。",
+     "fr": "Ce matin, je me suis levé en retard et je suis parti en vitesse. J'ai laissé mon portefeuille sur le bureau, et je l'ai oublié."
+    },
+    {
+     "ja": "駅[えき]に着[つ]いて、電車[でんしゃ]に{乗[の]ろうとした@you-to-suru}とき、{財布[さいふ]#saifu}がないことに{気[き]がつきました#kigatsuku}。",
+     "fr": "Arrivé à la gare, au moment de monter dans le train, je me suis aperçu que mon portefeuille n'était pas là."
+    },
+    {
+     "ja": "家[いえ]に{戻[もど]ったら@tara}、{財布[さいふ]#saifu}はまだ机[つくえ]の上[うえ]にありました。",
+     "fr": "Quand je suis rentré chez moi, le portefeuille était toujours sur le bureau."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "会社[かいしゃ]での一日[いちにち]",
+    "fr": "Une journée au bureau"
+   },
+   "paragraphs": [
+    {
+     "ja": "結局[けっきょく]、会社[かいしゃ]に着[つ]いたのは九時[くじ]を過[す]ぎていました。{遅刻[ちこく]#chikoku}{してしまいました@teshimau}。",
+     "fr": "Finalement, il était plus de neuf heures quand je suis arrivé au bureau. J'étais en retard."
+    },
+    {
+     "ja": "{上司[じょうし]#joushi}に{謝[あやま]ったら#ayamaru@tara}、「次[つぎ]から{気[き]をつけて#kiwotsukeru}ください」と言[い]われました。",
+     "fr": "Quand je me suis excusé auprès de mon supérieur, il m'a dit : « Fais attention la prochaine fois. »"
+    },
+    {
+     "ja": "昼[ひる]ご飯[はん]を食[た]べるお金[かね]がなかったので、{同僚[どうりょう]#doryou}に{お金[かね]を貸[か]して#kasu}もらいました。",
+     "fr": "Comme je n'avais pas d'argent pour déjeuner, un collègue m'a prêté de l'argent."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "夜[よる]に思[おも]ったこと",
+    "fr": "Ce que j'ai pensé le soir"
+   },
+   "paragraphs": [
+    {
+     "ja": "夜[よる]、{財布[さいふ]#saifu}を見[み]ながら、{忘[わす]れ物[もの]#wasuremono}の多[おお]い一日[いちにち]だったと思[おも]いました。",
+     "fr": "Le soir, en regardant mon portefeuille, je me suis dit que c'était une journée pleine d'oublis."
+    },
+    {
+     "ja": "明日[あした]から、出[で]かける前[まえ]に{財布[さいふ]#saifu}を{確[たし]かめる#tashikameru}{ことにしました@koto-ni-suru}。",
+     "fr": "À partir de demain, avant de sortir, je décide de vérifier mon portefeuille."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "朝[あさ]、財布[さいふ]はどこにありましたか。",
+   "choices": [
+    "電車[でんしゃ]の中[なか]",
+    "机[つくえ]の上[うえ]",
+    "駅[えき]の近[ちか]く"
+   ],
+   "answer": 1,
+   "fr": "Où était le portefeuille le matin ? Sur le bureau : « 机の上に置いたまま »."
+  },
+  {
+   "q": "駅[えき]で、何[なに]に気[き]がつきましたか。",
+   "choices": [
+    "財布[さいふ]がないこと",
+    "切符[きっぷ]が高[たか]いこと",
+    "電車[でんしゃ]が遅[おそ]いこと"
+   ],
+   "answer": 0,
+   "fr": "Qu'a-t-il remarqué à la gare ? Que son portefeuille manquait : « 財布がないことに気がつきました »."
+  },
+  {
+   "q": "同僚[どうりょう]は何[なに]をしてくれましたか。",
+   "choices": [
+    "上司[じょうし]に謝[あやま]ってくれた",
+    "会社[かいしゃ]まで車[くるま]で送[おく]ってくれた",
+    "お金[かね]を貸[か]してくれた"
+   ],
+   "answer": 2,
+   "fr": "Que lui a fait le collègue ? Il lui a prêté de l'argent : « お金を貸してもらいました »."
+  },
+  {
+   "q": "夜[よる]、何[なに]をすることにしましたか。",
+   "choices": [
+    "会社[かいしゃ]を休[やす]むこと",
+    "出[で]かける前[まえ]に財布[さいふ]を確[たし]かめること",
+    "毎日[まいにち]遅[おそ]く起[お]きること"
+   ],
+   "answer": 1,
+   "fr": "Qu'a-t-il décidé le soir ? De vérifier son portefeuille avant de sortir : « 出かける前に財布を確かめることにしました »."
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "id": "gateau-de-trop",
+ "title": {
+  "ja": "ケーキの誘惑",
+  "fr": "Le gâteau de trop"
+ },
+ "level": "N4",
+ "description": "Quelqu'un décide de manger sainement, mais finit par avaler tout le gâteau d'un collègue.",
+ "vocab": {
+  "kenkou": {
+   "word": "健康",
+   "reading": "けんこう",
+   "fr": "santé",
+   "jlpt": "N3"
+  },
+  "taijuu": {
+   "word": "体重",
+   "reading": "たいじゅう",
+   "fr": "poids (du corps)",
+   "jlpt": "N3"
+  },
+  "doryou": {
+   "word": "同僚",
+   "reading": "どうりょう",
+   "fr": "collègue",
+   "jlpt": "N2"
+  },
+  "keeki": {
+   "word": "ケーキ",
+   "reading": "けーき",
+   "fr": "gâteau",
+   "jlpt": null
+  }
+ },
+ "grammar": {
+  "koto-ni-suru": {
+   "pattern": "〜ことにする",
+   "level": "N4",
+   "fr": "Décision personnelle : « décider de… ». Verbe (dictionnaire ou ない) + ことにする ; au passé, la décision est prise.",
+   "examples": [
+    {
+     "ja": "来年、日本語を勉強することにしました。",
+     "fr": "J'ai décidé d'étudier le japonais l'an prochain."
+    },
+    {
+     "ja": "毎晩、早く寝ることにしています。",
+     "fr": "Je me suis fixé de me coucher tôt chaque soir."
+    }
+   ]
+  },
+  "teshimau": {
+   "pattern": "〜てしまう",
+   "level": "N4",
+   "fr": "Action achevée, souvent involontaire ou regrettable : « avoir (malheureusement) fait… ». Verbe en て + しまう ; à l'oral, on dit souvent 〜ちゃう / 〜じゃう.",
+   "examples": [
+    {
+     "ja": "全部食べてしまいました。",
+     "fr": "J'ai tout mangé (et c'est dommage)."
+    },
+    {
+     "ja": "財布を落としてしまいました。",
+     "fr": "J'ai malheureusement laissé tomber mon portefeuille."
+    }
+   ]
+  },
+  "tara": {
+   "pattern": "〜たら",
+   "level": "N4",
+   "fr": "« Quand / une fois que A… ». Forme en た + ら. Contrairement à と, la suite peut être un ordre, un conseil ou une intention.",
+   "examples": [
+    {
+     "ja": "お金が入ったら、旅行に行きます。",
+     "fr": "Quand j'aurai reçu de l'argent, j'irai en voyage."
+    },
+    {
+     "ja": "食べ終わったら、教えてください。",
+     "fr": "Quand tu auras fini de manger, dis-le-moi, s'il te plaît."
+    }
+   ]
+  },
+  "nagara": {
+   "pattern": "〜ながら",
+   "level": "N4",
+   "fr": "Deux actions en même temps : « tout en faisant… ». Verbe (forme ます sans ます) + ながら ; la seconde action est souvent la principale.",
+   "examples": [
+    {
+     "ja": "音楽を聞きながら勉強します。",
+     "fr": "J'étudie tout en écoutant de la musique."
+    },
+    {
+     "ja": "笑いながら話しました。",
+     "fr": "Il a parlé en riant."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": "ダイエットの決心[けっしん]",
+    "fr": "La résolution"
+   },
+   "paragraphs": [
+    {
+     "ja": "来月[らいげつ]の{健康[けんこう]#kenkou}診断[しんだん]の前[まえ]に、{体重[たいじゅう]#taijuu}を減[へ]らそうと決[き]めました。",
+     "fr": "Avant le bilan de santé du mois prochain, j'ai décidé de perdre un peu de poids."
+    },
+    {
+     "ja": "そこで、毎晩[まいばん]夕食[ゆうしょく]のあとに、甘[あま]いものは{食[た]べないことにしました@koto-ni-suru}。",
+     "fr": "Alors, chaque soir après le dîner, j'ai décidé de ne plus manger de sucreries."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "ケーキが消[き]えた",
+    "fr": "Le gâteau a disparu"
+   },
+   "paragraphs": [
+    {
+     "ja": "ところが、{同僚[どうりょう]#doryou}の誕生日[たんじょうび]に、大[おお]きな{ケーキ#keeki}が会社[かいしゃ]に届[とど]きました。",
+     "fr": "Mais, pour l'anniversaire d'un collègue, un grand gâteau est arrivé au bureau."
+    },
+    {
+     "ja": "「一[ひと]切[きれ]だけ」と思[おも]って食[た]べ{始[はじ]めたら@tara}、手[て]が止[と]まりませんでした。",
+     "fr": "« Juste un petit morceau », me suis-je dit. Mais une fois que j'ai commencé à manger, je n'ai plus pu m'arrêter."
+    },
+    {
+     "ja": "気[き]がつくと、{ケーキ#keeki}は全部[ぜんぶ]{食[た]べてしまっていました@teshimau}。",
+     "fr": "Quand je m'en suis aperçu, j'avais déjà mangé tout le gâteau."
+    },
+    {
+     "ja": "{同僚[どうりょう]#doryou}たちは{笑[わら]いながら@nagara}、「また明日[あした]買[か]ってこよう」と言[い]いました。",
+     "fr": "Mes collègues ont ri et ont dit : « On en rachètera demain ! »"
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "次[つぎ]の日[ひ]の朝[あさ]",
+    "fr": "Le lendemain matin"
+   },
+   "paragraphs": [
+    {
+     "ja": "次[つぎ]の朝[あさ]、体重計[たいじゅうけい]に乗[の]りました。{体重[たいじゅう]#taijuu}が一[いち]キロ{増[ふ]えてしまいました@teshimau}。",
+     "fr": "Le lendemain matin, je suis monté sur la balance. Mon poids avait augmenté d'un kilo."
+    },
+    {
+     "ja": "それ以来[いらい]、{ケーキ#keeki}は{買[か]わないことにしています@koto-ni-suru}。",
+     "fr": "Depuis, je me suis fixé de ne plus acheter de gâteaux."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "健康[けんこう]診断[しんだん]の前[まえ]に、何[なに]を決[き]めましたか。",
+   "choices": [
+    "体重[たいじゅう]を減[へ]らすこと",
+    "毎朝[まいあさ]走[はし]ること",
+    "会社[かいしゃ]を休[やす]むこと"
+   ],
+   "answer": 0,
+   "fr": "Qu'a-t-il décidé avant le bilan de santé ? De perdre du poids : « 体重を減らそうと決めました »."
+  },
+  {
+   "q": "同僚[どうりょう]の誕生日[たんじょうび]に、何[なに]が会社[かいしゃ]に届[とど]きましたか。",
+   "choices": [
+    "新[あたら]しい本[ほん]",
+    "花[はな]の鉢[はち]",
+    "大[おお]きなケーキ"
+   ],
+   "answer": 2,
+   "fr": "Qu'est-ce qui est arrivé au bureau pour l'anniversaire ? Un grand gâteau : « 大きなケーキが会社に届きました »."
+  },
+  {
+   "q": "ケーキはどうなりましたか。",
+   "choices": [
+    "少[すこ]しだけ残[のこ]りました",
+    "全部[ぜんぶ]食[た]べてしまいました",
+    "次[つぎ]の日[ひ]まで冷蔵庫[れいぞうこ]に入[い]れました"
+   ],
+   "answer": 1,
+   "fr": "Qu'est-il arrivé au gâteau ? Il a été entièrement mangé : « 全部食べてしまいました »."
+  },
+  {
+   "q": "次[つぎ]の朝[あさ]、体重[たいじゅう]はどうなりましたか。",
+   "choices": [
+    "変[か]わりませんでした",
+    "一[いち]キロ減[へ]りました",
+    "一[いち]キロ増[ふ]えました"
+   ],
+   "answer": 2,
+   "fr": "Et le poids le lendemain matin ? Il a augmenté d'un kilo : « 一キロ増えてしまいました »."
+  }
+ ]
+}
