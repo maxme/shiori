@@ -1,0 +1,637 @@
+{
+ "id": "monster-hunter-wilds-01",
+ "title": {
+  "ja": "モンスターハンターワイルズ",
+  "fr": "Monster Hunter Wilds — Le début de l'aventure"
+ },
+ "level": "N3",
+ "description": "Au début du jeu, un chasseur sauve des enfants poursuivis par un monstre, puis il défend leur village contre une meute dans la forêt.",
+ "source": {
+  "label": "RPGSite — Monster Hunter Wilds Main Story Guide",
+  "url": "https://www.rpgsite.net/guide/16901-monster-hunter-wilds-main-story-guide-all-the-missions-and-assignment-quests-in-the-campaign"
+ },
+ "vocab": {
+  "kariudo": {
+   "word": "狩人",
+   "reading": "かりゅうど",
+   "fr": "chasseur (de monstres)",
+   "jlpt": null
+  },
+  "chousadan": {
+   "word": "調査団",
+   "reading": "ちょうさだん",
+   "fr": "expédition d'enquête",
+   "jlpt": null
+  },
+  "kaibutsu": {
+   "word": "怪物",
+   "reading": "かいぶつ",
+   "fr": "monstre",
+   "jlpt": null
+  },
+  "tatakau": {
+   "word": "戦う",
+   "reading": "たたかう",
+   "fr": "combattre",
+   "jlpt": "N4"
+  },
+  "tasukeru": {
+   "word": "助ける",
+   "reading": "たすける",
+   "fr": "aider, sauver",
+   "jlpt": "N4"
+  }
+ },
+ "grammar": {
+  "noni": {
+   "pattern": "〜のに",
+   "level": "N3",
+   "fr": "Malgré le fait que… : contraste entre ce qu'on attend et ce qui se passe. Forme simple (verbe, adjectif, passé compris) + のに.",
+   "examples": [
+    {
+     "ja": "雨が降っているのに、出かけました。",
+     "fr": "Il pleut, et pourtant je suis sorti."
+    },
+    {
+     "ja": "よく勉強したのに、試験に落ちました。",
+     "fr": "Malgré mes efforts, j'ai échoué à l'examen."
+    }
+   ]
+  },
+  "koto-ni-naru": {
+   "pattern": "〜ことになる",
+   "level": "N3",
+   "fr": "Décision ou arrangement pris par d'autres, ou par les circonstances : « il a été décidé que… ». Verbe (dictionnaire ou ない) + ことになる. Contrairement à ことにする, la décision ne vient pas de la personne qui parle.",
+   "examples": [
+    {
+     "ja": "来年、留学することになりました。",
+     "fr": "Il a été décidé que j'irais étudier à l'étranger l'an prochain."
+    },
+    {
+     "ja": "会議は明日に変わることになりました。",
+     "fr": "Il a été décidé que la réunion aurait lieu demain."
+    }
+   ]
+  },
+  "niyoru": {
+   "pattern": "〜によると",
+   "level": "N3",
+   "fr": "« D'après… » : indique la source d'une information. Nom + によると, suivi d'une information rapportée (そうです、らしい…).",
+   "examples": [
+    {
+     "ja": "天気予報によると、明日は雨だそうです。",
+     "fr": "D'après la météo, il pleuvra demain."
+    },
+    {
+     "ja": "彼の話によると、店はもう閉まっているらしい。",
+     "fr": "D'après ce qu'il dit, le magasin est déjà fermé, apparemment."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "新",
+      "r": "あたら"
+     },
+     "しい",
+     {
+      "w": "土地",
+      "r": "とち"
+     }
+    ],
+    "fr": "Une terre nouvelle"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "狩人",
+         "r": "かりゅうど"
+        }
+       ],
+       "v": "kariudo"
+      },
+      "は、",
+      {
+       "parts": [
+        {
+         "w": "調査団",
+         "r": "ちょうさだん"
+        }
+       ],
+       "v": "chousadan"
+      },
+      "の",
+      {
+       "w": "仲間",
+       "r": "なかま"
+      },
+      "と",
+      {
+       "w": "一緒",
+       "r": "いっしょ"
+      },
+      "に、",
+      {
+       "w": "新",
+       "r": "あたら"
+      },
+      "しい",
+      {
+       "w": "土地",
+       "r": "とち"
+      },
+      "に",
+      {
+       "w": "着",
+       "r": "つ"
+      },
+      "きました。"
+     ],
+     "fr": "Le chasseur arrive sur une terre nouvelle avec les membres de l'expédition d'enquête."
+    },
+    {
+     "ja": [
+      "ある",
+      {
+       "w": "日",
+       "r": "ひ"
+      },
+      "、",
+      {
+       "parts": [
+        {
+         "w": "怪物",
+         "r": "かいぶつ"
+        }
+       ],
+       "v": "kaibutsu"
+      },
+      "に",
+      {
+       "w": "追",
+       "r": "お"
+      },
+      "われている",
+      {
+       "w": "子",
+       "r": "こ"
+      },
+      "どもたちを",
+      {
+       "w": "見",
+       "r": "み"
+      },
+      "つけました。"
+     ],
+     "fr": "Un jour, il aperçoit des enfants poursuivis par un monstre."
+    },
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "狩人",
+         "r": "かりゅうど"
+        }
+       ],
+       "v": "kariudo"
+      },
+      "は",
+      {
+       "parts": [
+        {
+         "w": "疲",
+         "r": "つか"
+        },
+        "れていたのに"
+       ],
+       "g": "noni"
+      },
+      "、すぐに",
+      {
+       "w": "子",
+       "r": "こ"
+      },
+      "どもを",
+      {
+       "parts": [
+        {
+         "w": "助",
+         "r": "たす"
+        },
+        "けました"
+       ],
+       "v": "tasukeru"
+      },
+      "。"
+     ],
+     "fr": "Bien qu'il soit fatigué, le chasseur sauve aussitôt l'enfant."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "村",
+      "r": "むら"
+     },
+     "の",
+     {
+      "w": "危機",
+      "r": "きき"
+     }
+    ],
+    "fr": "Le danger pour le village"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "狩人",
+         "r": "かりゅうど"
+        }
+       ],
+       "v": "kariudo"
+      },
+      "は、",
+      {
+       "w": "子",
+       "r": "こ"
+      },
+      "どもたちの",
+      {
+       "w": "村",
+       "r": "むら"
+      },
+      "が",
+      {
+       "w": "危",
+       "r": "あぶ"
+      },
+      "ないと",
+      {
+       "w": "聞",
+       "r": "き"
+      },
+      "きました。"
+     ],
+     "fr": "Le chasseur apprend que le village des enfants est en danger."
+    },
+    {
+     "ja": [
+      "そこで、",
+      {
+       "parts": [
+        {
+         "w": "狩人",
+         "r": "かりゅうど"
+        }
+       ],
+       "v": "kariudo"
+      },
+      "が",
+      {
+       "w": "森",
+       "r": "もり"
+      },
+      "へ",
+      {
+       "parts": [
+        {
+         "w": "行",
+         "r": "い"
+        },
+        "くことになりました"
+       ],
+       "g": "koto-ni-naru"
+      },
+      "。"
+     ],
+     "fr": "Il a donc été décidé que le chasseur irait dans la forêt."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "森",
+      "r": "もり"
+     },
+     "の",
+     {
+      "w": "奥",
+      "r": "おく"
+     },
+     "へ"
+    ],
+    "fr": "Vers le fond de la forêt"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "報告",
+         "r": "ほうこく"
+        },
+        "によると"
+       ],
+       "g": "niyoru"
+      },
+      "、",
+      {
+       "w": "森",
+       "r": "もり"
+      },
+      "の",
+      {
+       "w": "奥",
+       "r": "おく"
+      },
+      "に",
+      {
+       "parts": [
+        {
+         "w": "怪物",
+         "r": "かいぶつ"
+        }
+       ],
+       "v": "kaibutsu"
+      },
+      "の",
+      {
+       "w": "群",
+       "r": "むれ"
+      },
+      "がいるそうです。"
+     ],
+     "fr": "D'après un rapport, une meute de monstres se trouve au fond de la forêt."
+    },
+    {
+     "ja": [
+      {
+       "w": "森",
+       "r": "もり"
+      },
+      "に",
+      {
+       "w": "着",
+       "r": "つ"
+      },
+      "くと、",
+      {
+       "parts": [
+        {
+         "w": "狩人",
+         "r": "かりゅうど"
+        }
+       ],
+       "v": "kariudo"
+      },
+      "は",
+      {
+       "parts": [
+        {
+         "w": "怪物",
+         "r": "かいぶつ"
+        }
+       ],
+       "v": "kaibutsu"
+      },
+      "の",
+      {
+       "w": "足跡",
+       "r": "あしあと"
+      },
+      "を",
+      {
+       "w": "見",
+       "r": "み"
+      },
+      "つけました。"
+     ],
+     "fr": "Arrivé dans la forêt, le chasseur trouve les traces des monstres."
+    },
+    {
+     "ja": [
+      {
+       "w": "最",
+       "r": "さい"
+      },
+      {
+       "w": "後",
+       "r": "ご"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "戦",
+         "r": "たたか"
+        },
+        "い"
+       ],
+       "v": "tatakau"
+      },
+      "が",
+      {
+       "w": "始",
+       "r": "はじ"
+      },
+      "まりました。"
+     ],
+     "fr": "Le combat final commence."
+    },
+    {
+     "ja": [
+      {
+       "w": "戦",
+       "r": "たたか"
+      },
+      "いのあと、",
+      {
+       "parts": [
+        {
+         "w": "狩人",
+         "r": "かりゅうど"
+        }
+       ],
+       "v": "kariudo"
+      },
+      "は",
+      {
+       "w": "村",
+       "r": "むら"
+      },
+      "を",
+      {
+       "w": "守",
+       "r": "まも"
+      },
+      "りました。"
+     ],
+     "fr": "Après la bataille, le chasseur protège le village."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": [
+    {
+     "w": "子",
+     "r": "こ"
+    },
+    "どもたちを",
+    {
+     "w": "追",
+     "r": "お"
+    },
+    "いかけていたのは",
+    {
+     "w": "何",
+     "r": "なに"
+    },
+    "ですか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "怪物",
+      "r": "かいぶつ"
+     }
+    ],
+    [
+     {
+      "w": "商人",
+      "r": "しょうにん"
+     }
+    ],
+    [
+     {
+      "w": "兵士",
+      "r": "へいし"
+     }
+    ]
+   ],
+   "answer": 0,
+   "fr": "Qu'est-ce qui poursuivait les enfants ? Des monstres (« 怪物に追われている子どもたち »)."
+  },
+  {
+   "q": [
+    {
+     "w": "狩人",
+     "r": "かりゅうど"
+    },
+    "はどこへ",
+    {
+     "w": "行",
+     "r": "い"
+    },
+    "くことになりましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "海",
+      "r": "うみ"
+     }
+    ],
+    [
+     {
+      "w": "森",
+      "r": "もり"
+     }
+    ],
+    [
+     {
+      "w": "町",
+      "r": "まち"
+     }
+    ]
+   ],
+   "answer": 1,
+   "fr": "Où le chasseur doit-il aller ? Dans la forêt (« 森へ行くことになりました »)."
+  },
+  {
+   "q": [
+    {
+     "w": "物語",
+     "r": "ものがたり"
+    },
+    "の",
+    {
+     "w": "最",
+     "r": "さい"
+    },
+    {
+     "w": "後",
+     "r": "ご"
+    },
+    "に、",
+    {
+     "w": "狩人",
+     "r": "かりゅうど"
+    },
+    "は",
+    {
+     "w": "何",
+     "r": "なに"
+    },
+    "をしましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "町",
+      "r": "まち"
+     },
+     "を",
+     {
+      "w": "出",
+      "r": "で"
+     },
+     "ました。"
+    ],
+    [
+     {
+      "w": "海",
+      "r": "うみ"
+     },
+     "へ",
+     {
+      "w": "行",
+      "r": "い"
+     },
+     "きました。"
+    ],
+    [
+     {
+      "w": "村",
+      "r": "むら"
+     },
+     "を",
+     {
+      "w": "守",
+      "r": "まも"
+     },
+     "りました。"
+    ]
+   ],
+   "answer": 2,
+   "fr": "Que fait le chasseur à la fin ? Il protège le village (« 村を守りました »)."
+  }
+ ]
+}

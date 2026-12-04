@@ -24,6 +24,18 @@
   "questionCount": 4
  },
  {
+  "id": "monster-hunter-wilds-01",
+  "title": {
+   "ja": "モンスターハンターワイルズ",
+   "fr": "Monster Hunter Wilds — Le début de l'aventure"
+  },
+  "level": "N3",
+  "description": "Au début du jeu, un chasseur sauve des enfants poursuivis par un monstre, puis il défend leur village contre une meute dans la forêt.",
+  "vocabCount": 5,
+  "paragraphCount": 9,
+  "questionCount": 3
+ },
+ {
   "id": "queens-domain-01",
   "title": {
    "ja": "クイーンズ・ドメイン ①",
