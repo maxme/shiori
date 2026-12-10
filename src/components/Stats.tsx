@@ -4,6 +4,7 @@ import { loadLibrary, loadText } from '../lib/text';
 import { useReadTexts, usePositions, useValidated, useQuizResults } from '../lib/store';
 import { useWanikani, knownKanji } from '../lib/wanikani';
 import { getImported } from '../lib/import';
+import { JOYO_KANJI, JOYO_KANJI_TOTAL } from '../lib/joyo';
 import { useActivity, computeDictionaries, dayKey, type DictEntry, type Spot } from '../lib/activity';
 
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
@@ -238,6 +239,11 @@ export function Stats({ view = 'home' }: { view?: StatsView }) {
     : null;
   const wkSnaps = [...activity.wk].reverse().slice(0, 12);
 
+  // ----- Kanji jōyō : « rencontré » = présent dans un paragraphe coché « lu » (même base que la grille) -----
+  const isHan = (c: string) => /^[㐀-䶿一-鿿豈-﫿]$/.test(c);
+  const joyoSeen = dicts.kanji.filter(k => JOYO_KANJI.has(k.label)).length;
+  const horsJoyoSeen = dicts.kanji.filter(k => isHan(k.label) && !JOYO_KANJI.has(k.label)).length;
+
   if (error) return <div class="page"><p class="error">{error}</p></div>;
   if (!lib) return <div class="page"><p class="muted">Chargement…</p></div>;
 
@@ -300,6 +306,11 @@ export function Stats({ view = 'home' }: { view?: StatsView }) {
         <section class="panel">
           <h2>Kanji</h2>
           <p class="muted small">Une case par kanji, plus elle est foncée, plus tu l'as lu. Touche une case pour le détail.</p>
+          <div class="stat-cards">
+            <div class="stat-card"><span class="stat-label">Jōyō rencontrés</span><b>{joyoSeen} <small>/ {JOYO_KANJI_TOTAL}</small></b></div>
+            <div class="stat-card"><span class="stat-label">Hors jōyō</span><b>{horsJoyoSeen}</b></div>
+          </div>
+          <p class="muted small">« Rencontré » = le kanji figure dans un paragraphe coché « lu ».</p>
           {dicts.kanji.length === 0 ? (
             <p class="muted">Rien encore : coche un paragraphe « lu » dans un texte.</p>
           ) : (
