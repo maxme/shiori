@@ -7,6 +7,7 @@ import { speak, stopSpeaking, ttsAvailable } from '../lib/tts';
 import { JaText, type Selection } from './JaText';
 import { Sheet } from './Sheet';
 import { Quiz } from './Quiz';
+import { KanjiCard } from './Kanji';
 import { addMinutes, recordCheck } from '../lib/activity';
 
 const MODES: { id: FuriganaMode; label: string }[] = [
@@ -132,6 +133,7 @@ export function Reader({ id, para }: { id: string; para?: number }) {
 
   const vocab = sel?.kind === 'vocab' ? text.vocab[sel.id] : null;
   const grammar = sel?.kind === 'grammar' ? text.grammar[sel.id] : null;
+  const kanji = sel?.kind === 'kanji' ? sel.id : null;
   return (
     <div class={`page reader ${mode === 'hover' || mode === 'vocab-hover' ? 'fg-hover' : ''}`} style={{ '--ja-size': `${settings.fontSize}rem` }}>
       <div class={`reader-bar ${bar.hidden ? 'hide' : ''} ${bar.titled ? 'titled' : ''}`}>
@@ -237,6 +239,7 @@ export function Reader({ id, para }: { id: string; para?: number }) {
             </div>
           </div>
         )}
+        {kanji && <KanjiCard char={kanji} onOpen={c => setSel(s => s ? { ...s, id: c } : s)} />}
         {grammar && (
           <div class="card">
             <div class="card-top">
