@@ -254,7 +254,7 @@ export function Stats({ view = 'home' }: { view?: StatsView }) {
         <div class="stat-card"><span class="stat-label">Aujourd'hui</span><b>{fmtMin(minOf(todayKey))}</b></div>
         <div class="stat-card"><span class="stat-label">7 derniers jours</span><b>{fmtMin(weekMin)}</b></div>
         <div class="stat-card"><span class="stat-label">Série</span><b>{streak} <small>j</small></b></div>
-        <div class="stat-card"><span class="stat-label">Paragraphes (7 j)</span><b>{weekChecks}</b></div>
+        <div class="stat-card"><span class="stat-label">Paragraphes (7&nbsp;j)</span><b>{weekChecks}</b></div>
       </div>
 
       <section class="panel">
