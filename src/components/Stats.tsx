@@ -309,7 +309,7 @@ export function Stats({ view = 'home' }: { view?: StatsView }) {
         <section class="panel">
           <h2>Kanji</h2>
           <p class="muted small">Une case par kanji, plus elle est foncée, plus tu l'as lu. Touche une case pour le détail.</p>
-          <div class="stat-cards">
+          <div class="stat-cards two">
             <div class="stat-card"><span class="stat-label">Jōyō rencontrés</span><b>{joyoSeen} <small>/ {JOYO_KANJI_TOTAL}</small></b></div>
             <div class="stat-card"><span class="stat-label">Hors jōyō</span><b>{horsJoyoSeen}</b></div>
           </div>
