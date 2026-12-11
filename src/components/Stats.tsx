@@ -4,7 +4,9 @@ import { loadLibrary, loadText } from '../lib/text';
 import { useReadTexts, usePositions, useValidated, useQuizResults } from '../lib/store';
 import { useWanikani, knownKanji } from '../lib/wanikani';
 import { getImported } from '../lib/import';
+import { JOYO_KANJI, JOYO_KANJI_TOTAL } from '../lib/joyo';
 import { useActivity, computeDictionaries, dayKey, type DictEntry, type Spot } from '../lib/activity';
+import { KanjiCard } from './Kanji';
 
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 const HOME_TOP = 10;
@@ -100,9 +102,10 @@ function Spots({ spots, titles }: { spots: Spot[]; titles: Map<string, string> }
 
 /** Une case par kanji, teinte selon le nombre de lectures ; toucher une case affiche le détail */
 function KanjiHeatmap({ entries, known, titles }: { entries: DictEntry[]; known: Set<string>; titles: Map<string, string> }) {
+  // Caractère ouvert : la fiche peut aussi s'ouvrir sur un composant, même hors de la grille
   const [sel, setSel] = useState<string | null>(null);
   const max = Math.max(1, ...entries.map(e => e.count));
-  const picked = entries.find(e => e.key === sel) ?? null;
+  const picked = entries.find(e => e.label === sel) ?? null;
   return (
     <div class="kanji-heat">
       <div class="heat-grid">
@@ -110,10 +113,10 @@ function KanjiHeatmap({ entries, known, titles }: { entries: DictEntry[]; known:
           const level = Math.max(1, Math.ceil((e.count / max) * 5)); // 1 à 5
           return (
             <button key={e.key} type="button" lang="ja"
-              class={`heat-cell l${level} ${known.has(e.label) ? 'known' : ''} ${sel === e.key ? 'sel' : ''}`}
+              class={`heat-cell l${level} ${known.has(e.label) ? 'known' : ''} ${sel === e.label ? 'sel' : ''}`}
               aria-label={`${e.label}, lu ${e.count} fois dans ${e.texts} texte(s)`}
               title={`${e.label} · ×${e.count} · ${e.texts} texte(s)`}
-              onClick={() => setSel(sel === e.key ? null : e.key)}>
+              onClick={() => setSel(sel === e.label ? null : e.label)}>
               {e.label}
             </button>
           );
@@ -131,6 +134,7 @@ function KanjiHeatmap({ entries, known, titles }: { entries: DictEntry[]; known:
           <a class="kakehashi-link" href={kakehashiUrl(picked.label)} target="_blank" rel="noopener">Ouvrir avec Kakehashi ↗</a>
         </p>
       ) : null}
+      {sel ? <KanjiCard char={sel} onOpen={setSel} /> : null}
       {picked ? (
         <Spots spots={picked.spots} titles={titles} />
       ) : (
@@ -238,6 +242,11 @@ export function Stats({ view = 'home' }: { view?: StatsView }) {
     : null;
   const wkSnaps = [...activity.wk].reverse().slice(0, 12);
 
+  // ----- Kanji jōyō : « rencontré » = présent dans un paragraphe coché « lu » (même base que la grille) -----
+  const isHan = (c: string) => /^[㐀-䶿一-鿿豈-﫿]$/.test(c);
+  const joyoSeen = dicts.kanji.filter(k => JOYO_KANJI.has(k.label)).length;
+  const horsJoyoSeen = dicts.kanji.filter(k => isHan(k.label) && !JOYO_KANJI.has(k.label)).length;
+
   if (error) return <div class="page"><p class="error">{error}</p></div>;
   if (!lib) return <div class="page"><p class="muted">Chargement…</p></div>;
 
@@ -300,6 +309,11 @@ export function Stats({ view = 'home' }: { view?: StatsView }) {
         <section class="panel">
           <h2>Kanji</h2>
           <p class="muted small">Une case par kanji, plus elle est foncée, plus tu l'as lu. Touche une case pour le détail.</p>
+          <div class="stat-cards">
+            <div class="stat-card"><span class="stat-label">Jōyō rencontrés</span><b>{joyoSeen} <small>/ {JOYO_KANJI_TOTAL}</small></b></div>
+            <div class="stat-card"><span class="stat-label">Hors jōyō</span><b>{horsJoyoSeen}</b></div>
+          </div>
+          <p class="muted small">« Rencontré » = le kanji figure dans un paragraphe coché « lu ».</p>
           {dicts.kanji.length === 0 ? (
             <p class="muted">Rien encore : coche un paragraphe « lu » dans un texte.</p>
           ) : (

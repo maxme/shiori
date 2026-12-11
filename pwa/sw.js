@@ -20,6 +20,7 @@ self.addEventListener('install', event => {
       ...assetsIn(html),
       'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
       ...list.map(t => `texts/${encodeURIComponent(t.id)}.json`),
+      'kanji/data.json', 'kanji/strokes.json',
     ]);
     await self.skipWaiting();
   })());
