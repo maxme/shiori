@@ -52,6 +52,10 @@ function App() {
       const dark = settings.theme === 'dark' || (settings.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
       const bg = getComputedStyle(root).getPropertyValue('--bg').trim() || (dark ? '#141517' : '#f7f3ea');
       document.querySelector('meta[name=theme-color]')?.setAttribute('content', bg);
+      // Firefox Android n'utilise que le manifeste pour l'app installée : on pointe vers la version sombre si besoin
+      const link = document.getElementById('manifest-link');
+      const want = dark ? './manifest-dark.webmanifest' : './manifest.webmanifest';
+      if (link && link.getAttribute('href') !== want) link.setAttribute('href', want);
     };
     syncChrome();
     const mq = matchMedia('(prefers-color-scheme: dark)');

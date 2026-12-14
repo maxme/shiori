@@ -18,7 +18,7 @@ self.addEventListener('install', event => {
     await cache.put('texts/index.json', index);
     await cache.addAll([
       ...assetsIn(html),
-      'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
+      'manifest.webmanifest', 'manifest-dark.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
       ...list.map(t => `texts/${encodeURIComponent(t.id)}.json`),
       'kanji/data.json', 'kanji/strokes.json',
     ]);
