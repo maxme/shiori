@@ -47,8 +47,17 @@ function App() {
     else { root.dataset.theme = settings.theme; root.dataset.themeSet = '1'; }
     const pal = settings.palette ?? 'classic';
     if (pal === 'classic') delete root.dataset.palette; else root.dataset.palette = pal;
-    const dark = settings.theme === 'dark' || (settings.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-    document.querySelector('meta[name=theme-color]:not([media])')?.setAttribute('content', dark ? '#141517' : '#f7f3ea');
+    // Couleur des barres système (mobile) : celle du fond effectif de l'app, pas celle du système
+    const syncChrome = () => {
+      const dark = settings.theme === 'dark' || (settings.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+      const bg = getComputedStyle(root).getPropertyValue('--bg').trim() || (dark ? '#141517' : '#f7f3ea');
+      document.querySelector('meta[name=theme-color]')?.setAttribute('content', bg);
+    };
+    syncChrome();
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    if (settings.theme !== 'auto') return;
+    mq.addEventListener('change', syncChrome);
+    return () => mq.removeEventListener('change', syncChrome);
   }, [settings.theme, settings.palette]);
   useEffect(() => {
     const f = fontDef(settings.jaFont);
