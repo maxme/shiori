@@ -12,6 +12,18 @@
   "questionCount": 4
  },
  {
+  "id": "hikkoshi-isshuukan-01",
+  "title": {
+   "ja": "引っ越しの一週間",
+   "fr": "Une semaine de déménagement"
+  },
+  "level": "N4",
+  "description": "Une semaine avant de déménager, une personne range ses affaires, rencontre ses voisins et s'installe dans son nouvel appartement.",
+  "vocabCount": 10,
+  "paragraphCount": 10,
+  "questionCount": 4
+ },
+ {
   "id": "kyoto-weekend-01",
   "title": {
    "ja": "京都で過ごした週末",
@@ -36,6 +48,18 @@
   "questionCount": 3
  },
  {
+  "id": "nara-ichinichi-01",
+  "title": {
+   "ja": "奈良で過ごした一日",
+   "fr": "Une journée à Nara"
+  },
+  "level": "N4",
+  "description": "Une journée à Nara : les daims du parc, le grand Bouddha du Tōdai-ji, une spécialité locale et un retour au coucher du soleil.",
+  "vocabCount": 13,
+  "paragraphCount": 11,
+  "questionCount": 4
+ },
+ {
   "id": "queens-domain-01",
   "title": {
    "ja": "クイーンズ・ドメイン ①",
@@ -45,6 +69,18 @@
   "description": "Solution du début du jeu, jusqu'au boss du sanctuaire d'Endu.",
   "vocabCount": 45,
   "paragraphCount": 14,
+  "questionCount": 4
+ },
+ {
+  "id": "ryouri-kyoushitsu-01",
+  "title": {
+   "ja": "初めての料理教室",
+   "fr": "Un premier cours de cuisine"
+  },
+  "level": "N4",
+  "description": "Un débutant suit un cours de cuisine japonaise avec des amis : préparer le dashi, la soupe miso et la tempura.",
+  "vocabCount": 11,
+  "paragraphCount": 11,
   "questionCount": 4
  },
  {

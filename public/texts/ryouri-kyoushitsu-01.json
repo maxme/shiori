@@ -1,0 +1,1097 @@
+{
+ "id": "ryouri-kyoushitsu-01",
+ "title": {
+  "ja": "初めての料理教室",
+  "fr": "Un premier cours de cuisine"
+ },
+ "level": "N4",
+ "description": "Un débutant suit un cours de cuisine japonaise avec des amis : préparer le dashi, la soupe miso et la tempura.",
+ "vocab": {
+  "ryourikyoushitsu": {
+   "word": "料理教室",
+   "reading": "りょうりきょうしつ",
+   "fr": "cours de cuisine",
+   "jlpt": null
+  },
+  "nigate": {
+   "word": "苦手",
+   "reading": "にがて",
+   "fr": "faible en, mauvais en",
+   "jlpt": "N3"
+  },
+  "dashi": {
+   "word": "出汁",
+   "reading": "だし",
+   "fr": "bouillon dashi",
+   "jlpt": null
+  },
+  "katsuobushi": {
+   "word": "鰹節",
+   "reading": "かつおぶし",
+   "fr": "copeaux de bonite séchée",
+   "jlpt": null
+  },
+  "aji": {
+   "word": "味",
+   "reading": "あじ",
+   "fr": "goût, saveur",
+   "jlpt": "N5"
+  },
+  "misoshiru": {
+   "word": "味噌汁",
+   "reading": "みそしる",
+   "fr": "soupe miso",
+   "jlpt": "N4"
+  },
+  "tenpura": {
+   "word": "天ぷら",
+   "reading": "てんぷら",
+   "fr": "tempura",
+   "jlpt": null
+  },
+  "koromo": {
+   "word": "衣",
+   "reading": "ころも",
+   "fr": "pâte à frire (panure légère)",
+   "jlpt": null
+  },
+  "abura": {
+   "word": "油",
+   "reading": "あぶら",
+   "fr": "huile",
+   "jlpt": "N3"
+  },
+  "nabe": {
+   "word": "鍋",
+   "reading": "なべ",
+   "fr": "plat mijoté en marmite (nabe)",
+   "jlpt": "N3"
+  },
+  "narau": {
+   "word": "習う",
+   "reading": "ならう",
+   "fr": "apprendre (quelque chose)",
+   "jlpt": "N4"
+  }
+ },
+ "grammar": {
+  "mae-ni": {
+   "pattern": "〜前に",
+   "level": "N4",
+   "fr": "« Avant de / avant que… ». Verbe à la forme du dictionnaire + 前に.",
+   "examples": [
+    {
+     "ja": "寝る前に、歯をみがきます。",
+     "fr": "Je me brosse les dents avant de dormir."
+    },
+    {
+     "ja": "雨が降る前に、帰りました。",
+     "fr": "Je suis rentré avant qu'il ne pleuve."
+    }
+   ]
+  },
+  "you-ni-naru": {
+   "pattern": "〜ようになる",
+   "level": "N4",
+   "fr": "Changement progressif : « en venir à… / finir par… / devenir capable de… ». Forme du dictionnaire ou potentielle + ようになる.",
+   "examples": [
+    {
+     "ja": "日本語で話せるようになりました。",
+     "fr": "Je suis arrivé à parler japonais."
+    },
+    {
+     "ja": "毎日運動するようになりました。",
+     "fr": "J'ai commencé à faire du sport tous les jours."
+    }
+   ]
+  },
+  "te-miru": {
+   "pattern": "〜てみる",
+   "level": "N4",
+   "fr": "Essayer de faire quelque chose. Forme en て + みる ; au passé 〜てみました : « j'ai essayé de… ». Ne pas confondre avec 見る (regarder).",
+   "examples": [
+    {
+     "ja": "この服を着てみてもいいですか。",
+     "fr": "Est-ce que je peux essayer ce vêtement ?"
+    },
+    {
+     "ja": "新しい料理を作ってみました。",
+     "fr": "J'ai essayé de préparer un nouveau plat."
+    }
+   ]
+  },
+  "koto-ga-aru": {
+   "pattern": "〜たことがある",
+   "level": "N4",
+   "fr": "Expérience passée : « avoir déjà fait… ». Forme en た + ことがある ; souvent avec 一度 (une fois). Pour la négation, 〜たことがない.",
+   "examples": [
+    {
+     "ja": "北海道へ行ったことがあります。",
+     "fr": "Je suis déjà allé à Hokkaidō."
+    },
+    {
+     "ja": "日本の料理を作ったことがありますか。",
+     "fr": "Avez-vous déjà préparé un plat japonais ?"
+    }
+   ]
+  },
+  "tara-cond": {
+   "pattern": "〜たら",
+   "level": "N4",
+   "fr": "Condition ou éventualité : « quand… / si… ». Forme en た + ら. Sert aussi à dire « une fois que… ».",
+   "examples": [
+    {
+     "ja": "雨が降ったら、家にいます。",
+     "fr": "S'il pleut, je reste à la maison."
+    },
+    {
+     "ja": "お金がたくさんあったら、旅行したいです。",
+     "fr": "Si j'avais beaucoup d'argent, je voudrais voyager."
+    }
+   ]
+  },
+  "nagara": {
+   "pattern": "〜ながら",
+   "level": "N4",
+   "fr": "Deux actions en même temps : « tout en… / en faisant… ». Radical en ます + ながら ; l'action principale est la seconde.",
+   "examples": [
+    {
+     "ja": "音楽を聞きながら、勉強します。",
+     "fr": "Je travaille en écoutant de la musique."
+    },
+    {
+     "ja": "歩きながら電話をしないでください。",
+     "fr": "Ne téléphonez pas en marchant, s'il vous plaît."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "週末",
+      "r": "しゅうまつ"
+     },
+     "の",
+     {
+      "w": "申",
+      "r": "もう"
+     },
+     "し",
+     {
+      "w": "込",
+      "r": "こ"
+     },
+     "み"
+    ],
+    "fr": "L'inscription"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "友達",
+       "r": "ともだち"
+      },
+      "に",
+      {
+       "w": "誘",
+       "r": "さそ"
+      },
+      "われて、",
+      {
+       "w": "土曜日",
+       "r": "どようび"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "料理教室",
+         "r": "りょうりきょうしつ"
+        }
+       ],
+       "v": "ryourikyoushitsu"
+      },
+      "に",
+      {
+       "w": "申",
+       "r": "もう"
+      },
+      "し",
+      {
+       "w": "込",
+       "r": "こ"
+      },
+      "みました。"
+     ],
+     "fr": "Un ami m'a invité, et je me suis inscrit à un cours de cuisine pour samedi."
+    },
+    {
+     "ja": [
+      {
+       "w": "正直",
+       "r": "しょうじき"
+      },
+      "に",
+      {
+       "w": "言",
+       "r": "い"
+      },
+      "うと、",
+      {
+       "w": "料理",
+       "r": "りょうり"
+      },
+      "は",
+      {
+       "parts": [
+        {
+         "w": "苦手",
+         "r": "にがて"
+        }
+       ],
+       "v": "nigate"
+      },
+      "です。",
+      {
+       "w": "包丁",
+       "r": "ほうちょう"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "持",
+         "r": "も"
+        },
+        "ったことがなかった"
+       ],
+       "g": "koto-ga-aru"
+      },
+      "ので、",
+      {
+       "w": "最初",
+       "r": "さいしょ"
+      },
+      "は",
+      {
+       "w": "少",
+       "r": "すこ"
+      },
+      "し",
+      {
+       "w": "怖",
+       "r": "こわ"
+      },
+      "かったです。"
+     ],
+     "fr": "À vrai dire, je suis nul en cuisine. Comme je n'avais jamais tenu un couteau de cuisine, j'avais un peu peur au début."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "出汁",
+      "r": "だし"
+     },
+     "のひみつ"
+    ],
+    "fr": "Le secret du dashi"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "先生",
+       "r": "せんせい"
+      },
+      "は、まず",
+      {
+       "parts": [
+        {
+         "w": "出汁",
+         "r": "だし"
+        }
+       ],
+       "v": "dashi"
+      },
+      "の",
+      {
+       "w": "作",
+       "r": "つく"
+      },
+      "り",
+      {
+       "w": "方",
+       "r": "かた"
+      },
+      "を",
+      {
+       "w": "見",
+       "r": "み"
+      },
+      "せてくれました。",
+      {
+       "w": "昆布",
+       "r": "こんぶ"
+      },
+      "を",
+      {
+       "w": "水",
+       "r": "みず"
+      },
+      "に",
+      {
+       "w": "入",
+       "r": "い"
+      },
+      "れて、",
+      {
+       "w": "火",
+       "r": "ひ"
+      },
+      "にかけます。"
+     ],
+     "fr": "Le professeur nous a d'abord montré comment préparer le dashi. On fait tremper du kombu dans l'eau, puis on chauffe."
+    },
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "沸",
+         "r": "わ"
+        },
+        "く",
+        {
+         "w": "前",
+         "r": "まえ"
+        },
+        "に"
+       ],
+       "g": "mae-ni"
+      },
+      {
+       "w": "昆布",
+       "r": "こんぶ"
+      },
+      "を",
+      {
+       "w": "出",
+       "r": "だ"
+      },
+      "して、",
+      {
+       "parts": [
+        {
+         "w": "鰹節",
+         "r": "かつおぶし"
+        }
+       ],
+       "v": "katsuobushi"
+      },
+      "を",
+      {
+       "w": "入",
+       "r": "い"
+      },
+      "れます。"
+     ],
+     "fr": "Avant l'ébullition, on retire le kombu, puis on ajoute les copeaux de bonite."
+    },
+    {
+     "ja": [
+      {
+       "w": "先生",
+       "r": "せんせい"
+      },
+      "の",
+      {
+       "w": "言葉",
+       "r": "ことば"
+      },
+      "を",
+      {
+       "w": "聞",
+       "r": "き"
+      },
+      "きながら、",
+      {
+       "parts": [
+        {
+         "w": "味",
+         "r": "あじ"
+        }
+       ],
+       "v": "aji"
+      },
+      "の",
+      {
+       "w": "違",
+       "r": "ちが"
+      },
+      "いが",
+      {
+       "parts": [
+        {
+         "w": "分",
+         "r": "わ"
+        },
+        "かるようになるまで"
+       ],
+       "g": "you-ni-naru"
+      },
+      {
+       "w": "練習",
+       "r": "れんしゅう"
+      },
+      "しようと",
+      {
+       "w": "思",
+       "r": "おも"
+      },
+      "いました。"
+     ],
+     "fr": "En écoutant le professeur, j'ai décidé de m'entraîner jusqu'à distinguer la différence de goût."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "味噌汁",
+      "r": "みそしる"
+     },
+     "と",
+     {
+      "w": "天",
+      "r": "てん"
+     },
+     "ぷら"
+    ],
+    "fr": "Soupe miso et tempura"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "次",
+       "r": "つぎ"
+      },
+      "に、",
+      {
+       "parts": [
+        {
+         "w": "味噌汁",
+         "r": "みそしる"
+        }
+       ],
+       "v": "misoshiru"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "作",
+         "r": "つく"
+        },
+        "りながら"
+       ],
+       "g": "nagara"
+      },
+      "、",
+      {
+       "w": "先生",
+       "r": "せんせい"
+      },
+      "の",
+      {
+       "w": "説明",
+       "r": "せつめい"
+      },
+      "を",
+      {
+       "w": "聞",
+       "r": "き"
+      },
+      "きました。",
+      {
+       "w": "味噌",
+       "r": "みそ"
+      },
+      "は",
+      {
+       "w": "最後",
+       "r": "さいご"
+      },
+      "に",
+      {
+       "w": "入",
+       "r": "い"
+      },
+      "れると、",
+      {
+       "w": "香",
+       "r": "かお"
+      },
+      "りがよく",
+      {
+       "w": "残",
+       "r": "のこ"
+      },
+      "ります。"
+     ],
+     "fr": "Ensuite, nous avons préparé une soupe miso tout en écoutant les explications du professeur. La pâte de miso se met à la fin, pour garder son parfum."
+    },
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "天",
+         "r": "てん"
+        },
+        "ぷら"
+       ],
+       "v": "tenpura"
+      },
+      "は、",
+      {
+       "parts": [
+        {
+         "w": "衣",
+         "r": "ころも"
+        }
+       ],
+       "v": "koromo"
+      },
+      "をつけて、",
+      {
+       "parts": [
+        {
+         "w": "油",
+         "r": "あぶら"
+        }
+       ],
+       "v": "abura"
+      },
+      "で",
+      {
+       "w": "揚",
+       "r": "あ"
+      },
+      "げるだけです。",
+      {
+       "w": "思",
+       "r": "おも"
+      },
+      "ったより",
+      {
+       "w": "簡単",
+       "r": "かんたん"
+      },
+      "ですが、",
+      {
+       "w": "油",
+       "r": "あぶら"
+      },
+      "の",
+      {
+       "w": "温度",
+       "r": "おんど"
+      },
+      "が",
+      {
+       "w": "大事",
+       "r": "だいじ"
+      },
+      "だと",
+      {
+       "w": "言",
+       "r": "い"
+      },
+      "われました。"
+     ],
+     "fr": "La tempura consiste simplement à enrober les aliments de pâte, puis à les faire frire dans l'huile. C'est plus facile que je ne le pensais, mais le professeur a insisté sur la température de l'huile."
+    },
+    {
+     "ja": [
+      {
+       "w": "自分",
+       "r": "じぶん"
+      },
+      "で",
+      {
+       "w": "作",
+       "r": "つく"
+      },
+      "った",
+      {
+       "w": "天",
+       "r": "てん"
+      },
+      "ぷらを",
+      {
+       "parts": [
+        {
+         "w": "食",
+         "r": "た"
+        },
+        "べてみました"
+       ],
+       "g": "te-miru"
+      },
+      "。"
+     ],
+     "fr": "J'ai goûté la tempura que j'avais préparée moi-même."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "次",
+      "r": "つぎ"
+     },
+     "の",
+     {
+      "w": "授業",
+      "r": "じゅぎょう"
+     }
+    ],
+    "fr": "Le prochain cours"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "帰",
+         "r": "かえ"
+        },
+        "る",
+        {
+         "w": "前",
+         "r": "まえ"
+        },
+        "に"
+       ],
+       "g": "mae-ni"
+      },
+      "、",
+      {
+       "w": "先生",
+       "r": "せんせい"
+      },
+      "に",
+      {
+       "w": "来月",
+       "r": "らいげつ"
+      },
+      "の",
+      {
+       "w": "授業",
+       "r": "じゅぎょう"
+      },
+      "について",
+      {
+       "w": "聞",
+       "r": "き"
+      },
+      "きました。"
+     ],
+     "fr": "Avant de partir, j'ai aussi demandé au professeur à propos du cours du mois prochain."
+    },
+    {
+     "ja": [
+      {
+       "w": "次",
+       "r": "つぎ"
+      },
+      "は",
+      {
+       "parts": [
+        {
+         "w": "鍋",
+         "r": "なべ"
+        }
+       ],
+       "v": "nabe"
+      },
+      {
+       "w": "料理",
+       "r": "りょうり"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "習",
+         "r": "なら"
+        },
+        "う"
+       ],
+       "v": "narau"
+      },
+      {
+       "w": "予定",
+       "r": "よてい"
+      },
+      "です。",
+      {
+       "parts": [
+        {
+         "w": "上手",
+         "r": "じょうず"
+        },
+        "に",
+        {
+         "w": "作",
+         "r": "つく"
+        },
+        "れたら"
+       ],
+       "g": "tara-cond"
+      },
+      "、",
+      {
+       "w": "今度",
+       "r": "こんど"
+      },
+      "は",
+      {
+       "w": "友達",
+       "r": "ともだち"
+      },
+      "を",
+      {
+       "w": "家",
+       "r": "いえ"
+      },
+      "に",
+      {
+       "w": "呼",
+       "r": "よ"
+      },
+      "んで、",
+      {
+       "w": "一緒",
+       "r": "いっしょ"
+      },
+      "に",
+      {
+       "w": "食",
+       "r": "た"
+      },
+      "べるつもりです。"
+     ],
+     "fr": "La prochaine fois, nous apprendrons à préparer des plats de nabe. Si je réussis bien à les faire, je compte inviter des amis à la maison pour les partager."
+    },
+    {
+     "ja": [
+      {
+       "w": "正直",
+       "r": "しょうじき"
+      },
+      "に",
+      {
+       "w": "言",
+       "r": "い"
+      },
+      "うと、まだ",
+      {
+       "w": "分",
+       "r": "わ"
+      },
+      "からないことも",
+      {
+       "w": "多",
+       "r": "おお"
+      },
+      "いです。でも、",
+      {
+       "w": "出汁",
+       "r": "だし"
+      },
+      "の",
+      {
+       "w": "香",
+       "r": "かお"
+      },
+      "りをかぐと、",
+      {
+       "w": "少",
+       "r": "すこ"
+      },
+      "し",
+      {
+       "w": "自信",
+       "r": "じしん"
+      },
+      "が",
+      {
+       "w": "出",
+       "r": "で"
+      },
+      "てきました。"
+     ],
+     "fr": "Pour être honnête, il reste encore beaucoup de choses que je ne comprends pas. Mais quand je sens l'odeur du dashi, j'ai un peu plus confiance en moi."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": [
+    {
+     "w": "最初",
+     "r": "さいしょ"
+    },
+    "に、",
+    {
+     "w": "先生",
+     "r": "せんせい"
+    },
+    "は",
+    {
+     "w": "何",
+     "r": "なに"
+    },
+    "を",
+    {
+     "w": "見",
+     "r": "み"
+    },
+    "せましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "出汁",
+      "r": "だし"
+     },
+     "の",
+     {
+      "w": "作",
+      "r": "つく"
+     },
+     "り",
+     {
+      "w": "方",
+      "r": "かた"
+     }
+    ],
+    [
+     {
+      "w": "天",
+      "r": "てん"
+     },
+     "ぷらの",
+     {
+      "w": "揚",
+      "r": "あ"
+     },
+     "げ",
+     {
+      "w": "方",
+      "r": "かた"
+     }
+    ],
+    [
+     {
+      "w": "鍋",
+      "r": "なべ"
+     },
+     "の",
+     {
+      "w": "食",
+      "r": "た"
+     },
+     "べ",
+     {
+      "w": "方",
+      "r": "かた"
+     }
+    ]
+   ],
+   "answer": 0,
+   "fr": "Que montre le professeur en premier ? Comment préparer le dashi : « まず出汁の作り方を見せてくれました »."
+  },
+  {
+   "q": [
+    {
+     "w": "天",
+     "r": "てん"
+    },
+    "ぷらについて、",
+    {
+     "w": "先生",
+     "r": "せんせい"
+    },
+    "は",
+    {
+     "w": "何",
+     "r": "なに"
+    },
+    "が",
+    {
+     "w": "大事",
+     "r": "だいじ"
+    },
+    "だと",
+    {
+     "w": "言",
+     "r": "い"
+    },
+    "いましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "衣",
+      "r": "ころも"
+     },
+     "の",
+     {
+      "w": "色",
+      "r": "いろ"
+     }
+    ],
+    [
+     {
+      "w": "油",
+      "r": "あぶら"
+     },
+     "の",
+     {
+      "w": "温度",
+      "r": "おんど"
+     }
+    ],
+    [
+     {
+      "w": "揚",
+      "r": "あ"
+     },
+     "げる",
+     {
+      "w": "時間",
+      "r": "じかん"
+     },
+     "の",
+     {
+      "w": "長",
+      "r": "なが"
+     },
+     "さ"
+    ]
+   ],
+   "answer": 1,
+   "fr": "Qu'est-ce qui compte pour la tempura, selon le professeur ? La température de l'huile : « 油の温度が大事だと言われました »."
+  },
+  {
+   "q": [
+    {
+     "w": "自分",
+     "r": "じぶん"
+    },
+    "で",
+    {
+     "w": "作",
+     "r": "つく"
+    },
+    "った",
+    {
+     "w": "天",
+     "r": "てん"
+    },
+    "ぷらを、どうしましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "捨",
+      "r": "す"
+     },
+     "てました"
+    ],
+    [
+     {
+      "w": "食",
+      "r": "た"
+     },
+     "べてみました"
+    ],
+    [
+     {
+      "w": "友達",
+      "r": "ともだち"
+     },
+     "に",
+     {
+      "w": "売",
+      "r": "う"
+     },
+     "りました"
+    ]
+   ],
+   "answer": 1,
+   "fr": "Qu'a-t-il fait de la tempura qu'il a préparée ? Il l'a goûtée : « 自分で作った天ぷらを食べてみました »."
+  },
+  {
+   "q": [
+    {
+     "w": "次",
+     "r": "つぎ"
+    },
+    "の",
+    {
+     "w": "授業",
+     "r": "じゅぎょう"
+    },
+    "で、",
+    {
+     "w": "何",
+     "r": "なに"
+    },
+    "を",
+    {
+     "w": "習",
+     "r": "なら"
+    },
+    "いますか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "寿司",
+      "r": "すし"
+     }
+    ],
+    [
+     "ケーキ"
+    ],
+    [
+     {
+      "w": "鍋",
+      "r": "なべ"
+     },
+     {
+      "w": "料理",
+      "r": "りょうり"
+     }
+    ]
+   ],
+   "answer": 2,
+   "fr": "Que va-t-on apprendre au prochain cours ? Des plats de nabe : « 次は鍋料理を習う予定です »."
+  }
+ ]
+}

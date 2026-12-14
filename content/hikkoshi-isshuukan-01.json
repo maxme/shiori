@@ -1,0 +1,264 @@
+{
+ "id": "hikkoshi-isshuukan-01",
+ "title": {
+  "ja": "引っ越しの一週間",
+  "fr": "Une semaine de déménagement"
+ },
+ "level": "N4",
+ "description": "Une semaine avant de déménager, une personne range ses affaires, rencontre ses voisins et s'installe dans son nouvel appartement.",
+ "vocab": {
+  "hikkoshi": {
+   "word": "引っ越し",
+   "reading": "ひっこし",
+   "fr": "déménagement",
+   "jlpt": "N4"
+  },
+  "aisatsu": {
+   "word": "挨拶",
+   "reading": "あいさつ",
+   "fr": "salutation, politesse",
+   "jlpt": "N3"
+  },
+  "tonari": {
+   "word": "隣",
+   "reading": "となり",
+   "fr": "voisin, à côté",
+   "jlpt": "N3"
+  },
+  "shinsetsu": {
+   "word": "親切",
+   "reading": "しんせつ",
+   "fr": "gentil, serviable",
+   "jlpt": "N4"
+  },
+  "kagi": {
+   "word": "鍵",
+   "reading": "かぎ",
+   "fr": "clé",
+   "jlpt": "N3"
+  },
+  "kagu": {
+   "word": "家具",
+   "reading": "かぐ",
+   "fr": "meuble(s)",
+   "jlpt": "N3"
+  },
+  "sumai": {
+   "word": "住まい",
+   "reading": "すまい",
+   "fr": "logement, domicile",
+   "jlpt": "N2"
+  },
+  "katazukeru": {
+   "word": "片付ける",
+   "reading": "かたづける",
+   "fr": "ranger, mettre en ordre",
+   "jlpt": "N4"
+  },
+  "genkan": {
+   "word": "玄関",
+   "reading": "げんかん",
+   "fr": "entrée (d'une maison)",
+   "jlpt": "N3"
+  },
+  "shinpai": {
+   "word": "心配",
+   "reading": "しんぱい",
+   "fr": "inquiétude, souci",
+   "jlpt": "N4"
+  }
+ },
+ "grammar": {
+  "mae-ni": {
+   "pattern": "〜前に",
+   "level": "N4",
+   "fr": "« Avant de / avant que… ». Verbe à la forme du dictionnaire + 前に.",
+   "examples": [
+    {
+     "ja": "寝る前に、歯をみがきます。",
+     "fr": "Je me brosse les dents avant de dormir."
+    },
+    {
+     "ja": "雨が降る前に、帰りました。",
+     "fr": "Je suis rentré avant qu'il ne pleuve."
+    }
+   ]
+  },
+  "nagara": {
+   "pattern": "〜ながら",
+   "level": "N4",
+   "fr": "Deux actions en même temps : « tout en… / en faisant… ». Radical en ます + ながら ; l'action principale est la seconde.",
+   "examples": [
+    {
+     "ja": "音楽を聞きながら、勉強します。",
+     "fr": "Je travaille en écoutant de la musique."
+    },
+    {
+     "ja": "歩きながら電話をしないでください。",
+     "fr": "Ne téléphonez pas en marchant, s'il vous plaît."
+    }
+   ]
+  },
+  "tara-cond": {
+   "pattern": "〜たら",
+   "level": "N4",
+   "fr": "Condition ou éventualité : « quand… / si… ». Forme en た + ら. Sert aussi à dire « une fois que… ».",
+   "examples": [
+    {
+     "ja": "雨が降ったら、家にいます。",
+     "fr": "S'il pleut, je reste à la maison."
+    },
+    {
+     "ja": "お金がたくさんあったら、旅行したいです。",
+     "fr": "Si j'avais beaucoup d'argent, je voudrais voyager."
+    }
+   ]
+  },
+  "nakereba-naranai": {
+   "pattern": "〜なければならない",
+   "level": "N4",
+   "fr": "Obligation : « il faut… / devoir… ». Forme ない → なければ + ならない ; forme polie 〜なければなりません. À l'oral : 〜なきゃ.",
+   "examples": [
+    {
+     "ja": "明日は早く起きなければなりません。",
+     "fr": "Demain, je dois me lever tôt."
+    },
+    {
+     "ja": "薬を飲まなければなりません。",
+     "fr": "Je dois prendre mes médicaments."
+    }
+   ]
+  },
+  "you-ni-naru": {
+   "pattern": "〜ようになる",
+   "level": "N4",
+   "fr": "Changement progressif : « en venir à… / finir par… / devenir capable de… ». Forme du dictionnaire ou potentielle + ようになる.",
+   "examples": [
+    {
+     "ja": "日本語で話せるようになりました。",
+     "fr": "Je suis arrivé à parler japonais."
+    },
+    {
+     "ja": "毎日運動するようになりました。",
+     "fr": "J'ai commencé à faire du sport tous les jours."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": "来週[らいしゅう]の準備[じゅんび]",
+    "fr": "Les préparatifs"
+   },
+   "paragraphs": [
+    {
+     "ja": "{引[ひ]っ越[こ]し#hikkoshi}は来週[らいしゅう]の土曜日[どようび]です。今週[こんしゅう]は毎日[まいにち]、箱[はこ]に荷物[にもつ]を入[い]れています。",
+     "fr": "Le déménagement a lieu samedi prochain. Cette semaine, je range mes affaires dans des cartons chaque jour."
+    },
+    {
+     "ja": "最初[さいしょ]に、本[ほん]と服[ふく]を箱[はこ]に入[い]れました。思[おも]ったより時間[じかん]がかかりました。",
+     "fr": "D'abord, j'ai rangé mes livres et mes vêtements dans les cartons. Cela a pris plus de temps que prévu."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "隣[となり]の人[ひと]",
+    "fr": "Le voisin"
+   },
+   "paragraphs": [
+    {
+     "ja": "月曜日[げつようび]の夜[よる]、隣[となり]の部屋[へや]の人[ひと]に{挨拶[あいさつ]#aisatsu}しに行[い]きました。日本[にほん]に来[き]てから、近所[きんじょ]の人[ひと]と話[はな]すのは初[はじ]めてです。",
+     "fr": "Lundi soir, je suis allé saluer la personne qui habite à côté. Depuis mon arrivée au Japon, c'est la première fois que je parle avec un voisin."
+    },
+    {
+     "ja": "{隣[となり]#tonari}の人[ひと]はとても{親切[しんせつ]#shinsetsu}で、{鍵[かぎ]#kagi}を預[あず]かってくれると言[い]いました。",
+     "fr": "Mon voisin est très gentil. Il m'a proposé de garder ma clé."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "水曜日[すいようび]の大掃除[おおそうじ]",
+    "fr": "Le grand ménage"
+   },
+   "paragraphs": [
+    {
+     "ja": "水曜日[すいようび]は、古[ふる]い{家具[かぐ]#kagu}を捨[す]てに行[い]きました。大[おお]きいたんすは、二人[ふたり]で{運[はこ]ばなければなりませんでした@nakereba-naranai}。",
+     "fr": "Mercredi, je suis allé jeter de vieux meubles. Une grande commode devait être transportée à deux."
+    },
+    {
+     "ja": "{片付[かたづ]けたら@tara-cond}、部屋[へや]は思[おも]ったより広[ひろ]く見[み]えました。",
+     "fr": "Une fois la pièce rangée, elle paraissait plus grande que je ne le pensais."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "土曜日[どようび]、新[あたら]しい家[いえ]へ",
+    "fr": "Samedi, le nouvel appartement"
+   },
+   "paragraphs": [
+    {
+     "ja": "土曜日[どようび]の朝[あさ]、トラックで荷物[にもつ]を{新[あたら]しい住[す]まい#sumai}へ運[はこ]びました。雨[あめ]が降[ふ]っていましたが、友達[ともだち]が手伝[てつだ]ってくれたので、助[たす]かりました。",
+     "fr": "Samedi matin, j'ai transporté mes affaires jusqu'à mon nouvel appartement avec une camionnette. Il pleuvait, mais des amis m'ont aidé, et je leur en suis très reconnaissant."
+    },
+    {
+     "ja": "夜[よる]、{寝[ね]る前[まえ]に@mae-ni}、{玄関[げんかん]#genkan}の鍵[かぎ]を確認[かくにん]しました。",
+     "fr": "Le soir, avant de dormir, j'ai vérifié la clé de la porte d'entrée."
+    },
+    {
+     "ja": "日曜日[にちようび]は、{音楽[おんがく]を聞[き]きながら@nagara}、部屋[へや]を{片付[かたづ]けました#katazukeru}。",
+     "fr": "Dimanche, j'ai rangé la pièce en écoutant de la musique."
+    },
+    {
+     "ja": "一週間[いっしゅうかん]前[まえ]は、引[ひ]っ越[こ]しが{心配[しんぱい]#shinpai}でした。今[いま]は、この町[まち]の人[ひと]と{話[はな]せるようになりました@you-ni-naru}。",
+     "fr": "Une semaine plus tôt, le déménagement m'inquiétait. Maintenant, j'arrive à parler avec les gens du quartier."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "引[ひ]っ越[こ]しは、いつですか。",
+   "choices": [
+    "今日[きょう]の夜[よる]",
+    "来月[らいげつ]の月曜日[げつようび]",
+    "来週[らいしゅう]の土曜日[どようび]"
+   ],
+   "answer": 2,
+   "fr": "Quand a lieu le déménagement ? Samedi prochain : « 引っ越しは来週の土曜日です »."
+  },
+  {
+   "q": "隣[となり]の人[ひと]は、何[なに]を言[い]いましたか。",
+   "choices": [
+    "部屋[へや]を貸[か]してくれると",
+    "鍵[かぎ]を預[あず]かってくれると",
+    "車[くるま]を借[か]りたいと"
+   ],
+   "answer": 1,
+   "fr": "Qu'a proposé le voisin ? De garder la clé : « 鍵を預かってくれると言いました »."
+  },
+  {
+   "q": "土曜日[どようび]、雨[あめ]が降[ふ]っていましたが、何[なに]が助[たす]かりましたか。",
+   "choices": [
+    "友達[ともだち]の手伝[てつだ]い",
+    "車[くるま]",
+    "新[あたら]しい家具[かぐ]"
+   ],
+   "answer": 0,
+   "fr": "Malgré la pluie, qu'est-ce qui a aidé ? L'aide des amis : « 友達が手伝ってくれたので、助かりました »."
+  },
+  {
+   "q": "一週間[いっしゅうかん]前[まえ]と比[くら]べて、今[いま]は何[なに]が変[か]わりましたか。",
+   "choices": [
+    "この町[まち]を出[で]たくなりました",
+    "新[あたら]しい車[くるま]を買[か]いました",
+    "この町[まち]の人[ひと]と話[はな]せるようになりました"
+   ],
+   "answer": 2,
+   "fr": "Qu'est-ce qui a changé depuis une semaine ? Il arrive à parler avec les gens du quartier : « この町の人と話せるようになりました »."
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "id": "nara-ichinichi-01",
+ "title": {
+  "ja": "奈良で過ごした一日",
+  "fr": "Une journée à Nara"
+ },
+ "level": "N4",
+ "description": "Une journée à Nara : les daims du parc, le grand Bouddha du Tōdai-ji, une spécialité locale et un retour au coucher du soleil.",
+ "vocab": {
+  "shika": {
+   "word": "鹿",
+   "reading": "しか",
+   "fr": "cerf, daim (de Nara)",
+   "jlpt": null
+  },
+  "daibutsu": {
+   "word": "大仏",
+   "reading": "だいぶつ",
+   "fr": "grand Bouddha",
+   "jlpt": null
+  },
+  "sanpo": {
+   "word": "散歩する",
+   "reading": "さんぽする",
+   "fr": "se promener, faire une promenade",
+   "jlpt": "N4"
+  },
+  "todaiji": {
+   "word": "東大寺",
+   "reading": "とうだいじ",
+   "fr": "Tōdai-ji (temple de Nara)",
+   "jlpt": null
+  },
+  "shashin": {
+   "word": "写真",
+   "reading": "しゃしん",
+   "fr": "photo",
+   "jlpt": "N5"
+  },
+  "shizuka": {
+   "word": "静か",
+   "reading": "しずか",
+   "fr": "calme, silencieux",
+   "jlpt": "N4"
+  },
+  "kankoukyaku": {
+   "word": "観光客",
+   "reading": "かんこうきゃく",
+   "fr": "touriste",
+   "jlpt": "N3"
+  },
+  "yuugata": {
+   "word": "夕方",
+   "reading": "ゆうがた",
+   "fr": "fin d'après-midi, soir",
+   "jlpt": "N4"
+  },
+  "yuuhi": {
+   "word": "夕日",
+   "reading": "ゆうひ",
+   "fr": "soleil couchant",
+   "jlpt": "N3"
+  },
+  "tsukareru": {
+   "word": "疲れる",
+   "reading": "つかれる",
+   "fr": "être fatigué",
+   "jlpt": "N4"
+  },
+  "toori": {
+   "word": "通り",
+   "reading": "とおり",
+   "fr": "rue, avenue",
+   "jlpt": "N3"
+  },
+  "kakinohazushi": {
+   "word": "柿の葉寿司",
+   "reading": "かきのはずし",
+   "fr": "sushi enveloppé de feuille de kaki (spécialité de Nara)",
+   "jlpt": null
+  },
+  "modoru": {
+   "word": "戻る",
+   "reading": "もどる",
+   "fr": "revenir, rentrer",
+   "jlpt": "N4"
+  }
+ },
+ "grammar": {
+  "te-miru": {
+   "pattern": "〜てみる",
+   "level": "N4",
+   "fr": "Essayer de faire quelque chose. Forme en て + みる ; au passé 〜てみました : « j'ai essayé de… ». Ne pas confondre avec 見る (regarder).",
+   "examples": [
+    {
+     "ja": "この服を着てみてもいいですか。",
+     "fr": "Est-ce que je peux essayer ce vêtement ?"
+    },
+    {
+     "ja": "新しい料理を作ってみました。",
+     "fr": "J'ai essayé de préparer un nouveau plat."
+    }
+   ]
+  },
+  "nagara": {
+   "pattern": "〜ながら",
+   "level": "N4",
+   "fr": "Deux actions en même temps : « tout en… / en faisant… ». Radical en ます + ながら ; l'action principale est la seconde.",
+   "examples": [
+    {
+     "ja": "音楽を聞きながら、勉強します。",
+     "fr": "Je travaille en écoutant de la musique."
+    },
+    {
+     "ja": "歩きながら電話をしないでください。",
+     "fr": "Ne téléphonez pas en marchant, s'il vous plaît."
+    }
+   ]
+  },
+  "koto-ga-aru": {
+   "pattern": "〜たことがある",
+   "level": "N4",
+   "fr": "Expérience passée : « avoir déjà fait… ». Forme en た + ことがある ; souvent avec 一度 (une fois). Pour la négation, 〜たことがない.",
+   "examples": [
+    {
+     "ja": "北海道へ行ったことがあります。",
+     "fr": "Je suis déjà allé à Hokkaidō."
+    },
+    {
+     "ja": "日本の料理を作ったことがありますか。",
+     "fr": "Avez-vous déjà préparé un plat japonais ?"
+    }
+   ]
+  },
+  "tara-cond": {
+   "pattern": "〜たら",
+   "level": "N4",
+   "fr": "Condition ou éventualité : « quand… / si… ». Forme en た + ら. Sert aussi à dire « une fois que… ».",
+   "examples": [
+    {
+     "ja": "雨が降ったら、家にいます。",
+     "fr": "S'il pleut, je reste à la maison."
+    },
+    {
+     "ja": "お金がたくさんあったら、旅行したいです。",
+     "fr": "Si j'avais beaucoup d'argent, je voudrais voyager."
+    }
+   ]
+  },
+  "nakereba-naranai": {
+   "pattern": "〜なければならない",
+   "level": "N4",
+   "fr": "Obligation : « il faut… / devoir… ». Forme ない → なければ + ならない ; forme polie 〜なければなりません. À l'oral : 〜なきゃ.",
+   "examples": [
+    {
+     "ja": "明日は早く起きなければなりません。",
+     "fr": "Demain, je dois me lever tôt."
+    },
+    {
+     "ja": "薬を飲まなければなりません。",
+     "fr": "Je dois prendre mes médicaments."
+    }
+   ]
+  },
+  "you-ni-naru": {
+   "pattern": "〜ようになる",
+   "level": "N4",
+   "fr": "Changement progressif : « en venir à… / finir par… / devenir capable de… ». Forme du dictionnaire ou potentielle + ようになる.",
+   "examples": [
+    {
+     "ja": "日本語で話せるようになりました。",
+     "fr": "Je suis arrivé à parler japonais."
+    },
+    {
+     "ja": "毎日運動するようになりました。",
+     "fr": "J'ai commencé à faire du sport tous les jours."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": "朝[あさ]の電車[でんしゃ]",
+    "fr": "Le train du matin"
+   },
+   "paragraphs": [
+    {
+     "ja": "日曜日[にちようび]の朝[あさ]、京都[きょうと]から電車[でんしゃ]で奈良[なら]へ行[い]きました。京都[きょうと]からは三十分[さんじっぷん]ぐらいで着[つ]きます。",
+     "fr": "Dimanche matin, je suis allé à Nara en train depuis Kyoto. Il ne faut qu'une trentaine de minutes."
+    },
+    {
+     "ja": "駅[えき]を出[で]たとき、{鹿[しか]#shika}が道[みち]の真[ま]ん中[なか]に立[た]っていました。奈良[なら]では、鹿[しか]は大切[たいせつ]にされている動物[どうぶつ]だと{聞[き]いたことがあった@koto-ga-aru}ので、少[すこ]し驚[おどろ]きました。",
+     "fr": "En sortant de la gare, un daim se tenait au milieu de la rue. J'avais déjà entendu dire qu'à Nara les cerfs étaient traités avec respect, alors j'ai été un peu surpris."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "大仏[だいぶつ]と公園[こうえん]",
+    "fr": "Le grand Bouddha et le parc"
+   },
+   "paragraphs": [
+    {
+     "ja": "公園[こうえん]を{散歩[さんぽ]して#sanpo}、{東大寺[とうだいじ]#todaiji}まで歩[ある]きました。道[みち]の両側[りょうがわ]には、古[ふる]い店[みせ]がたくさん並[なら]んでいます。",
+     "fr": "Je me suis promené dans le parc, puis j'ai marché jusqu'au Tōdai-ji. Des boutiques anciennes bordent la rue de chaque côté."
+    },
+    {
+     "ja": "東大寺[とうだいじ]の{大仏[だいぶつ]#daibutsu}は、{写真[しゃしん]で見[み]る#shashin}よりずっと大[おお]きかったです。",
+     "fr": "Le grand Bouddha du Tōdai-ji est bien plus grand que sur les photos."
+    },
+    {
+     "ja": "大仏殿[だいぶつでん]の中[なか]は{静[しず]かでした#shizuka}が、{観光客[かんこうきゃく]#kankoukyaku}もたくさんいました。",
+     "fr": "À l'intérieur du grand hall, c'était calme, mais il y avait aussi beaucoup de touristes."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "夕方[ゆうがた]の空[そら]",
+    "fr": "La fin de journée"
+   },
+   "paragraphs": [
+    {
+     "ja": "{夕方[ゆうがた]#yuugata}、奈良[なら]の町[まち]を{歩[ある]きながら@nagara}、{夕日[ゆうひ]#yuuhi}を見[み]ました。",
+     "fr": "Le soir, en marchant dans les rues de Nara, j'ai vu le soleil couchant."
+    },
+    {
+     "ja": "一日中[いちにちじゅう]歩[ある]いたので、少[すこ]し{疲[つか]れました#tsukareru}。",
+     "fr": "Comme j'avais marché toute la journée, j'étais un peu fatigué."
+    },
+    {
+     "ja": "{通[とお]り#toori}沿[ぞ]いの店[みせ]で、{柿[かき]の葉[は]ずし#kakinohazushi}を{食[た]べてみました@te-miru}。",
+     "fr": "Dans une boutique le long de la rue, j'ai essayé des sushis enveloppés dans des feuilles de kaki."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "帰[かえ]りの電車[でんしゃ]",
+    "fr": "Le retour"
+   },
+   "paragraphs": [
+    {
+     "ja": "{暗[くら]くなったら@tara-cond}、駅[えき]へ{行[い]かなければなりません@nakereba-naranai}。",
+     "fr": "Quand il commence à faire nuit, il faut aller à la gare."
+    },
+    {
+     "ja": "旅[たび]の前[まえ]は、一人[ひとり]で道[みち]を聞[き]けなかったのに、今[いま]は{道[みち]を聞[き]けるようになりました@you-ni-naru}。奈良[なら]の町[まち]も好[す]きになりました。",
+     "fr": "Avant ce voyage, je n'arrivais pas à demander mon chemin tout seul en japonais. Maintenant, j'y arrive, et j'aime aussi la ville de Nara."
+    },
+    {
+     "ja": "夕方[ゆうがた]の電車[でんしゃ]で京都[きょうと]に{戻[もど]りました#modoru}。次[つぎ]は春[はる]にまた来[こ]ようと思[おも]っています。",
+     "fr": "Le soir, j'ai pris le train pour rentrer à Kyoto. La prochaine fois, je pense revenir au printemps."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "日曜日[にちようび]の朝[あさ]、奈良[なら]へ何[なに]で行[い]きましたか。",
+   "choices": [
+    "バスで",
+    "電車[でんしゃ]で",
+    "車[くるま]で"
+   ],
+   "answer": 1,
+   "fr": "Comment est-il allé à Nara dimanche matin ? En train : « 京都から電車で奈良へ行きました »."
+  },
+  {
+   "q": "駅[えき]を出[で]たとき、道[みち]に何[なに]がいましたか。",
+   "choices": [
+    "鹿[しか]",
+    "猫[ねこ]",
+    "犬[いぬ]"
+   ],
+   "answer": 0,
+   "fr": "Qu'y avait-il dans la rue en sortant de la gare ? Un daim : « 鹿が道の真ん中に立っていました »."
+  },
+  {
+   "q": "大仏[だいぶつ]について、正[ただ]しいのはどれですか。",
+   "choices": [
+    "写真[しゃしん]より小[ちい]さかったです",
+    "写真[しゃしん]より大[おお]きかったです",
+    "大仏殿[だいぶつでん]は空[から]っぽでした"
+   ],
+   "answer": 1,
+   "fr": "Qu'est-ce qui est vrai à propos du grand Bouddha ? Il était plus grand que sur les photos : « 写真で見るよりずっと大きかったです »."
+  },
+  {
+   "q": "旅[たび]の前[まえ]と比[くら]べて、何[なに]が変[か]わりましたか。",
+   "choices": [
+    "鹿[しか]が好[す]きになりました",
+    "電車[でんしゃ]で寝[ね]られなくなりました",
+    "道[みち]を聞[き]けるようになりました"
+   ],
+   "answer": 2,
+   "fr": "Qu'est-ce qui a changé depuis avant le voyage ? Il peut demander son chemin en japonais : « 道を聞けるようになりました »."
+  }
+ ]
+}

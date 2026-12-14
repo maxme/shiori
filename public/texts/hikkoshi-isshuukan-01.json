@@ -1,0 +1,1019 @@
+{
+ "id": "hikkoshi-isshuukan-01",
+ "title": {
+  "ja": "引っ越しの一週間",
+  "fr": "Une semaine de déménagement"
+ },
+ "level": "N4",
+ "description": "Une semaine avant de déménager, une personne range ses affaires, rencontre ses voisins et s'installe dans son nouvel appartement.",
+ "vocab": {
+  "hikkoshi": {
+   "word": "引っ越し",
+   "reading": "ひっこし",
+   "fr": "déménagement",
+   "jlpt": "N4"
+  },
+  "aisatsu": {
+   "word": "挨拶",
+   "reading": "あいさつ",
+   "fr": "salutation, politesse",
+   "jlpt": "N3"
+  },
+  "tonari": {
+   "word": "隣",
+   "reading": "となり",
+   "fr": "voisin, à côté",
+   "jlpt": "N3"
+  },
+  "shinsetsu": {
+   "word": "親切",
+   "reading": "しんせつ",
+   "fr": "gentil, serviable",
+   "jlpt": "N4"
+  },
+  "kagi": {
+   "word": "鍵",
+   "reading": "かぎ",
+   "fr": "clé",
+   "jlpt": "N3"
+  },
+  "kagu": {
+   "word": "家具",
+   "reading": "かぐ",
+   "fr": "meuble(s)",
+   "jlpt": "N3"
+  },
+  "sumai": {
+   "word": "住まい",
+   "reading": "すまい",
+   "fr": "logement, domicile",
+   "jlpt": "N2"
+  },
+  "katazukeru": {
+   "word": "片付ける",
+   "reading": "かたづける",
+   "fr": "ranger, mettre en ordre",
+   "jlpt": "N4"
+  },
+  "genkan": {
+   "word": "玄関",
+   "reading": "げんかん",
+   "fr": "entrée (d'une maison)",
+   "jlpt": "N3"
+  },
+  "shinpai": {
+   "word": "心配",
+   "reading": "しんぱい",
+   "fr": "inquiétude, souci",
+   "jlpt": "N4"
+  }
+ },
+ "grammar": {
+  "mae-ni": {
+   "pattern": "〜前に",
+   "level": "N4",
+   "fr": "« Avant de / avant que… ». Verbe à la forme du dictionnaire + 前に.",
+   "examples": [
+    {
+     "ja": "寝る前に、歯をみがきます。",
+     "fr": "Je me brosse les dents avant de dormir."
+    },
+    {
+     "ja": "雨が降る前に、帰りました。",
+     "fr": "Je suis rentré avant qu'il ne pleuve."
+    }
+   ]
+  },
+  "nagara": {
+   "pattern": "〜ながら",
+   "level": "N4",
+   "fr": "Deux actions en même temps : « tout en… / en faisant… ». Radical en ます + ながら ; l'action principale est la seconde.",
+   "examples": [
+    {
+     "ja": "音楽を聞きながら、勉強します。",
+     "fr": "Je travaille en écoutant de la musique."
+    },
+    {
+     "ja": "歩きながら電話をしないでください。",
+     "fr": "Ne téléphonez pas en marchant, s'il vous plaît."
+    }
+   ]
+  },
+  "tara-cond": {
+   "pattern": "〜たら",
+   "level": "N4",
+   "fr": "Condition ou éventualité : « quand… / si… ». Forme en た + ら. Sert aussi à dire « une fois que… ».",
+   "examples": [
+    {
+     "ja": "雨が降ったら、家にいます。",
+     "fr": "S'il pleut, je reste à la maison."
+    },
+    {
+     "ja": "お金がたくさんあったら、旅行したいです。",
+     "fr": "Si j'avais beaucoup d'argent, je voudrais voyager."
+    }
+   ]
+  },
+  "nakereba-naranai": {
+   "pattern": "〜なければならない",
+   "level": "N4",
+   "fr": "Obligation : « il faut… / devoir… ». Forme ない → なければ + ならない ; forme polie 〜なければなりません. À l'oral : 〜なきゃ.",
+   "examples": [
+    {
+     "ja": "明日は早く起きなければなりません。",
+     "fr": "Demain, je dois me lever tôt."
+    },
+    {
+     "ja": "薬を飲まなければなりません。",
+     "fr": "Je dois prendre mes médicaments."
+    }
+   ]
+  },
+  "you-ni-naru": {
+   "pattern": "〜ようになる",
+   "level": "N4",
+   "fr": "Changement progressif : « en venir à… / finir par… / devenir capable de… ». Forme du dictionnaire ou potentielle + ようになる.",
+   "examples": [
+    {
+     "ja": "日本語で話せるようになりました。",
+     "fr": "Je suis arrivé à parler japonais."
+    },
+    {
+     "ja": "毎日運動するようになりました。",
+     "fr": "J'ai commencé à faire du sport tous les jours."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "来週",
+      "r": "らいしゅう"
+     },
+     "の",
+     {
+      "w": "準備",
+      "r": "じゅんび"
+     }
+    ],
+    "fr": "Les préparatifs"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "引",
+         "r": "ひ"
+        },
+        "っ",
+        {
+         "w": "越",
+         "r": "こ"
+        },
+        "し"
+       ],
+       "v": "hikkoshi"
+      },
+      "は",
+      {
+       "w": "来週",
+       "r": "らいしゅう"
+      },
+      "の",
+      {
+       "w": "土曜日",
+       "r": "どようび"
+      },
+      "です。",
+      {
+       "w": "今週",
+       "r": "こんしゅう"
+      },
+      "は",
+      {
+       "w": "毎日",
+       "r": "まいにち"
+      },
+      "、",
+      {
+       "w": "箱",
+       "r": "はこ"
+      },
+      "に",
+      {
+       "w": "荷物",
+       "r": "にもつ"
+      },
+      "を",
+      {
+       "w": "入",
+       "r": "い"
+      },
+      "れています。"
+     ],
+     "fr": "Le déménagement a lieu samedi prochain. Cette semaine, je range mes affaires dans des cartons chaque jour."
+    },
+    {
+     "ja": [
+      {
+       "w": "最初",
+       "r": "さいしょ"
+      },
+      "に、",
+      {
+       "w": "本",
+       "r": "ほん"
+      },
+      "と",
+      {
+       "w": "服",
+       "r": "ふく"
+      },
+      "を",
+      {
+       "w": "箱",
+       "r": "はこ"
+      },
+      "に",
+      {
+       "w": "入",
+       "r": "い"
+      },
+      "れました。",
+      {
+       "w": "思",
+       "r": "おも"
+      },
+      "ったより",
+      {
+       "w": "時間",
+       "r": "じかん"
+      },
+      "がかかりました。"
+     ],
+     "fr": "D'abord, j'ai rangé mes livres et mes vêtements dans les cartons. Cela a pris plus de temps que prévu."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "隣",
+      "r": "となり"
+     },
+     "の",
+     {
+      "w": "人",
+      "r": "ひと"
+     }
+    ],
+    "fr": "Le voisin"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "月曜日",
+       "r": "げつようび"
+      },
+      "の",
+      {
+       "w": "夜",
+       "r": "よる"
+      },
+      "、",
+      {
+       "w": "隣",
+       "r": "となり"
+      },
+      "の",
+      {
+       "w": "部屋",
+       "r": "へや"
+      },
+      "の",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "に",
+      {
+       "parts": [
+        {
+         "w": "挨拶",
+         "r": "あいさつ"
+        }
+       ],
+       "v": "aisatsu"
+      },
+      "しに",
+      {
+       "w": "行",
+       "r": "い"
+      },
+      "きました。",
+      {
+       "w": "日本",
+       "r": "にほん"
+      },
+      "に",
+      {
+       "w": "来",
+       "r": "き"
+      },
+      "てから、",
+      {
+       "w": "近所",
+       "r": "きんじょ"
+      },
+      "の",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "と",
+      {
+       "w": "話",
+       "r": "はな"
+      },
+      "すのは",
+      {
+       "w": "初",
+       "r": "はじ"
+      },
+      "めてです。"
+     ],
+     "fr": "Lundi soir, je suis allé saluer la personne qui habite à côté. Depuis mon arrivée au Japon, c'est la première fois que je parle avec un voisin."
+    },
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "隣",
+         "r": "となり"
+        }
+       ],
+       "v": "tonari"
+      },
+      "の",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "はとても",
+      {
+       "parts": [
+        {
+         "w": "親切",
+         "r": "しんせつ"
+        }
+       ],
+       "v": "shinsetsu"
+      },
+      "で、",
+      {
+       "parts": [
+        {
+         "w": "鍵",
+         "r": "かぎ"
+        }
+       ],
+       "v": "kagi"
+      },
+      "を",
+      {
+       "w": "預",
+       "r": "あず"
+      },
+      "かってくれると",
+      {
+       "w": "言",
+       "r": "い"
+      },
+      "いました。"
+     ],
+     "fr": "Mon voisin est très gentil. Il m'a proposé de garder ma clé."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "水曜日",
+      "r": "すいようび"
+     },
+     "の",
+     {
+      "w": "大掃除",
+      "r": "おおそうじ"
+     }
+    ],
+    "fr": "Le grand ménage"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "水曜日",
+       "r": "すいようび"
+      },
+      "は、",
+      {
+       "w": "古",
+       "r": "ふる"
+      },
+      "い",
+      {
+       "parts": [
+        {
+         "w": "家具",
+         "r": "かぐ"
+        }
+       ],
+       "v": "kagu"
+      },
+      "を",
+      {
+       "w": "捨",
+       "r": "す"
+      },
+      "てに",
+      {
+       "w": "行",
+       "r": "い"
+      },
+      "きました。",
+      {
+       "w": "大",
+       "r": "おお"
+      },
+      "きいたんすは、",
+      {
+       "w": "二人",
+       "r": "ふたり"
+      },
+      "で",
+      {
+       "parts": [
+        {
+         "w": "運",
+         "r": "はこ"
+        },
+        "ばなければなりませんでした"
+       ],
+       "g": "nakereba-naranai"
+      },
+      "。"
+     ],
+     "fr": "Mercredi, je suis allé jeter de vieux meubles. Une grande commode devait être transportée à deux."
+    },
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "片付",
+         "r": "かたづ"
+        },
+        "けたら"
+       ],
+       "g": "tara-cond"
+      },
+      "、",
+      {
+       "w": "部屋",
+       "r": "へや"
+      },
+      "は",
+      {
+       "w": "思",
+       "r": "おも"
+      },
+      "ったより",
+      {
+       "w": "広",
+       "r": "ひろ"
+      },
+      "く",
+      {
+       "w": "見",
+       "r": "み"
+      },
+      "えました。"
+     ],
+     "fr": "Une fois la pièce rangée, elle paraissait plus grande que je ne le pensais."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "土曜日",
+      "r": "どようび"
+     },
+     "、",
+     {
+      "w": "新",
+      "r": "あたら"
+     },
+     "しい",
+     {
+      "w": "家",
+      "r": "いえ"
+     },
+     "へ"
+    ],
+    "fr": "Samedi, le nouvel appartement"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "土曜日",
+       "r": "どようび"
+      },
+      "の",
+      {
+       "w": "朝",
+       "r": "あさ"
+      },
+      "、トラックで",
+      {
+       "w": "荷物",
+       "r": "にもつ"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "新",
+         "r": "あたら"
+        },
+        "しい",
+        {
+         "w": "住",
+         "r": "す"
+        },
+        "まい"
+       ],
+       "v": "sumai"
+      },
+      "へ",
+      {
+       "w": "運",
+       "r": "はこ"
+      },
+      "びました。",
+      {
+       "w": "雨",
+       "r": "あめ"
+      },
+      "が",
+      {
+       "w": "降",
+       "r": "ふ"
+      },
+      "っていましたが、",
+      {
+       "w": "友達",
+       "r": "ともだち"
+      },
+      "が",
+      {
+       "w": "手伝",
+       "r": "てつだ"
+      },
+      "ってくれたので、",
+      {
+       "w": "助",
+       "r": "たす"
+      },
+      "かりました。"
+     ],
+     "fr": "Samedi matin, j'ai transporté mes affaires jusqu'à mon nouvel appartement avec une camionnette. Il pleuvait, mais des amis m'ont aidé, et je leur en suis très reconnaissant."
+    },
+    {
+     "ja": [
+      {
+       "w": "夜",
+       "r": "よる"
+      },
+      "、",
+      {
+       "parts": [
+        {
+         "w": "寝",
+         "r": "ね"
+        },
+        "る",
+        {
+         "w": "前",
+         "r": "まえ"
+        },
+        "に"
+       ],
+       "g": "mae-ni"
+      },
+      "、",
+      {
+       "parts": [
+        {
+         "w": "玄関",
+         "r": "げんかん"
+        }
+       ],
+       "v": "genkan"
+      },
+      "の",
+      {
+       "w": "鍵",
+       "r": "かぎ"
+      },
+      "を",
+      {
+       "w": "確認",
+       "r": "かくにん"
+      },
+      "しました。"
+     ],
+     "fr": "Le soir, avant de dormir, j'ai vérifié la clé de la porte d'entrée."
+    },
+    {
+     "ja": [
+      {
+       "w": "日曜日",
+       "r": "にちようび"
+      },
+      "は、",
+      {
+       "parts": [
+        {
+         "w": "音楽",
+         "r": "おんがく"
+        },
+        "を",
+        {
+         "w": "聞",
+         "r": "き"
+        },
+        "きながら"
+       ],
+       "g": "nagara"
+      },
+      "、",
+      {
+       "w": "部屋",
+       "r": "へや"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "片付",
+         "r": "かたづ"
+        },
+        "けました"
+       ],
+       "v": "katazukeru"
+      },
+      "。"
+     ],
+     "fr": "Dimanche, j'ai rangé la pièce en écoutant de la musique."
+    },
+    {
+     "ja": [
+      {
+       "w": "一週間",
+       "r": "いっしゅうかん"
+      },
+      {
+       "w": "前",
+       "r": "まえ"
+      },
+      "は、",
+      {
+       "w": "引",
+       "r": "ひ"
+      },
+      "っ",
+      {
+       "w": "越",
+       "r": "こ"
+      },
+      "しが",
+      {
+       "parts": [
+        {
+         "w": "心配",
+         "r": "しんぱい"
+        }
+       ],
+       "v": "shinpai"
+      },
+      "でした。",
+      {
+       "w": "今",
+       "r": "いま"
+      },
+      "は、この",
+      {
+       "w": "町",
+       "r": "まち"
+      },
+      "の",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "と",
+      {
+       "parts": [
+        {
+         "w": "話",
+         "r": "はな"
+        },
+        "せるようになりました"
+       ],
+       "g": "you-ni-naru"
+      },
+      "。"
+     ],
+     "fr": "Une semaine plus tôt, le déménagement m'inquiétait. Maintenant, j'arrive à parler avec les gens du quartier."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": [
+    {
+     "w": "引",
+     "r": "ひ"
+    },
+    "っ",
+    {
+     "w": "越",
+     "r": "こ"
+    },
+    "しは、いつですか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "今日",
+      "r": "きょう"
+     },
+     "の",
+     {
+      "w": "夜",
+      "r": "よる"
+     }
+    ],
+    [
+     {
+      "w": "来月",
+      "r": "らいげつ"
+     },
+     "の",
+     {
+      "w": "月曜日",
+      "r": "げつようび"
+     }
+    ],
+    [
+     {
+      "w": "来週",
+      "r": "らいしゅう"
+     },
+     "の",
+     {
+      "w": "土曜日",
+      "r": "どようび"
+     }
+    ]
+   ],
+   "answer": 2,
+   "fr": "Quand a lieu le déménagement ? Samedi prochain : « 引っ越しは来週の土曜日です »."
+  },
+  {
+   "q": [
+    {
+     "w": "隣",
+     "r": "となり"
+    },
+    "の",
+    {
+     "w": "人",
+     "r": "ひと"
+    },
+    "は、",
+    {
+     "w": "何",
+     "r": "なに"
+    },
+    "を",
+    {
+     "w": "言",
+     "r": "い"
+    },
+    "いましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "部屋",
+      "r": "へや"
+     },
+     "を",
+     {
+      "w": "貸",
+      "r": "か"
+     },
+     "してくれると"
+    ],
+    [
+     {
+      "w": "鍵",
+      "r": "かぎ"
+     },
+     "を",
+     {
+      "w": "預",
+      "r": "あず"
+     },
+     "かってくれると"
+    ],
+    [
+     {
+      "w": "車",
+      "r": "くるま"
+     },
+     "を",
+     {
+      "w": "借",
+      "r": "か"
+     },
+     "りたいと"
+    ]
+   ],
+   "answer": 1,
+   "fr": "Qu'a proposé le voisin ? De garder la clé : « 鍵を預かってくれると言いました »."
+  },
+  {
+   "q": [
+    {
+     "w": "土曜日",
+     "r": "どようび"
+    },
+    "、",
+    {
+     "w": "雨",
+     "r": "あめ"
+    },
+    "が",
+    {
+     "w": "降",
+     "r": "ふ"
+    },
+    "っていましたが、",
+    {
+     "w": "何",
+     "r": "なに"
+    },
+    "が",
+    {
+     "w": "助",
+     "r": "たす"
+    },
+    "かりましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "友達",
+      "r": "ともだち"
+     },
+     "の",
+     {
+      "w": "手伝",
+      "r": "てつだ"
+     },
+     "い"
+    ],
+    [
+     {
+      "w": "車",
+      "r": "くるま"
+     }
+    ],
+    [
+     {
+      "w": "新",
+      "r": "あたら"
+     },
+     "しい",
+     {
+      "w": "家具",
+      "r": "かぐ"
+     }
+    ]
+   ],
+   "answer": 0,
+   "fr": "Malgré la pluie, qu'est-ce qui a aidé ? L'aide des amis : « 友達が手伝ってくれたので、助かりました »."
+  },
+  {
+   "q": [
+    {
+     "w": "一週間",
+     "r": "いっしゅうかん"
+    },
+    {
+     "w": "前",
+     "r": "まえ"
+    },
+    "と",
+    {
+     "w": "比",
+     "r": "くら"
+    },
+    "べて、",
+    {
+     "w": "今",
+     "r": "いま"
+    },
+    "は",
+    {
+     "w": "何",
+     "r": "なに"
+    },
+    "が",
+    {
+     "w": "変",
+     "r": "か"
+    },
+    "わりましたか。"
+   ],
+   "choices": [
+    [
+     "この",
+     {
+      "w": "町",
+      "r": "まち"
+     },
+     "を",
+     {
+      "w": "出",
+      "r": "で"
+     },
+     "たくなりました"
+    ],
+    [
+     {
+      "w": "新",
+      "r": "あたら"
+     },
+     "しい",
+     {
+      "w": "車",
+      "r": "くるま"
+     },
+     "を",
+     {
+      "w": "買",
+      "r": "か"
+     },
+     "いました"
+    ],
+    [
+     "この",
+     {
+      "w": "町",
+      "r": "まち"
+     },
+     "の",
+     {
+      "w": "人",
+      "r": "ひと"
+     },
+     "と",
+     {
+      "w": "話",
+      "r": "はな"
+     },
+     "せるようになりました"
+    ]
+   ],
+   "answer": 2,
+   "fr": "Qu'est-ce qui a changé depuis une semaine ? Il arrive à parler avec les gens du quartier : « この町の人と話せるようになりました »."
+  }
+ ]
+}
