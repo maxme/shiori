@@ -29,14 +29,18 @@ const shiftDay = (k: string, n: number) => {
 };
 
 /** Barres par jour. `value` renvoie la valeur d'un jour, `fmt` son libellé */
-function DayBars({ days, value, fmt, unit }: {
-  days: string[]; value: (k: string) => number; fmt: (v: number) => string; unit: string;
+function DayBars({ days, value, fmt, unit, avgFmt }: {
+  days: string[]; value: (k: string) => number; fmt: (v: number) => string; unit: string; avgFmt: (v: number) => string;
 }) {
   const max = Math.max(1, ...days.map(value));
   const total = days.reduce((s, k) => s + value(k), 0);
+  const avg = days.length ? total / days.length : 0;
   return (
     <div class="chart">
-      <div class="chart-head"><b>{fmt(total)}</b><span class="muted small">{unit}</span></div>
+      <div class="chart-head">
+        <b>{fmt(total)}</b><span class="muted small">{unit}</span>
+        <span class="muted small chart-avg">moyenne <b>{avgFmt(avg)}</b> / jour</span>
+      </div>
       <div class="bars" role="img" aria-label={`${unit} par jour`}>
         {days.map(k => {
           const v = value(k);
@@ -268,7 +272,7 @@ export function Stats({ view = 'home' }: { view?: StatsView }) {
 
       <section class="panel">
         <h2>Temps de lecture</h2>
-        <DayBars days={last14} value={minOf} fmt={fmtMin} unit="sur 14 jours" />
+        <DayBars days={last14} value={minOf} fmt={fmtMin} avgFmt={fmtMin} unit="sur 14 jours" />
         {timeByText.length > 0 && (
           <ul class="rows">
             {timeByText.slice(0, 8).map(([id, m]) => (
@@ -283,7 +287,7 @@ export function Stats({ view = 'home' }: { view?: StatsView }) {
 
       <section class="panel">
         <h2>Paragraphes lus par jour</h2>
-        <DayBars days={last14} value={checksOf} fmt={v => `${v}`} unit="paragraphes sur 14 jours" />
+        <DayBars days={last14} value={checksOf} fmt={v => `${v}`} avgFmt={v => `${Math.round(v * 10) / 10}`} unit="paragraphes sur 14 jours" />
       </section>
 
       <section class="panel">
