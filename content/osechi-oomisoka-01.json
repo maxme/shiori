@@ -1,0 +1,285 @@
+{
+ "id": "osechi-oomisoka-01",
+ "title": {
+  "ja": "大晦日のおせち作り",
+  "fr": "Préparer l'osechi le dernier jour de l'année"
+ },
+ "level": "N4",
+ "description": "Le dernier jour de l'année, une famille prépare ensemble l'osechi : haricots noirs, kazunoko, jūbako, puis le matin du Nouvel An.",
+ "vocab": {
+  "oomisoka": {
+   "word": "大晦日",
+   "reading": "おおみそか",
+   "fr": "dernier jour de l'année, réveillon",
+   "jlpt": null
+  },
+  "osechi": {
+   "word": "おせち料理",
+   "reading": "おせちりょうり",
+   "fr": "osechi, plats traditionnels du Nouvel An",
+   "jlpt": null
+  },
+  "kuromame": {
+   "word": "黒豆",
+   "reading": "くろまめ",
+   "fr": "haricots noirs sucrés",
+   "jlpt": null
+  },
+  "kazunoko": {
+   "word": "数の子",
+   "reading": "かずのこ",
+   "fr": "œufs de hareng salés (kazunoko)",
+   "jlpt": null
+  },
+  "jubako": {
+   "word": "重箱",
+   "reading": "じゅうばこ",
+   "fr": "boîte laquée à plusieurs étages",
+   "jlpt": null
+  },
+  "tsumeru": {
+   "word": "詰める",
+   "reading": "つめる",
+   "fr": "remplir, emballer",
+   "jlpt": "N3"
+  },
+  "datemaki": {
+   "word": "伊達巻",
+   "reading": "だてまき",
+   "fr": "omelette sucrée roulée",
+   "jlpt": null
+  },
+  "kamaboko": {
+   "word": "蒲鉾",
+   "reading": "かまぼこ",
+   "fr": "pâté de poisson en demi-lune",
+   "jlpt": null
+  },
+  "nimono": {
+   "word": "煮物",
+   "reading": "にもの",
+   "fr": "plat mijoté",
+   "jlpt": null
+  },
+  "junbi": {
+   "word": "準備",
+   "reading": "じゅんび",
+   "fr": "préparatifs, préparation",
+   "jlpt": "N3"
+  },
+  "tetsudau": {
+   "word": "手伝う",
+   "reading": "てつだう",
+   "fr": "aider",
+   "jlpt": "N4"
+  },
+  "inoru": {
+   "word": "祈る",
+   "reading": "いのる",
+   "fr": "prier, souhaiter (pour quelqu'un)",
+   "jlpt": "N2"
+  }
+ },
+ "grammar": {
+  "nagara": {
+   "pattern": "〜ながら",
+   "level": "N4",
+   "fr": "« Tout en… / en même temps que… ». Radical du verbe + ながら : deux actions faites en même temps.",
+   "examples": [
+    {
+     "ja": "音楽を聞きながら、料理をします。",
+     "fr": "Je cuisine en écoutant de la musique."
+    },
+    {
+     "ja": "歩きながら、電話をしました。",
+     "fr": "J'ai téléphoné en marchant."
+    }
+   ]
+  },
+  "te-oku": {
+   "pattern": "〜ておく",
+   "level": "N4",
+   "fr": "Faire quelque chose à l'avance, en prévision. Forme en て + おく (à l'oral : 〜とく).",
+   "examples": [
+    {
+     "ja": "寝る前に、水を飲んでおきます。",
+     "fr": "Je bois de l'eau avant de dormir (pour plus tard)."
+    },
+    {
+     "ja": "旅行の前に、ホテルを予約しておきます。",
+     "fr": "Je réserve l'hôtel à l'avance, avant le voyage."
+    }
+   ]
+  },
+  "nai-you-ni": {
+   "pattern": "〜ないように",
+   "level": "N4",
+   "fr": "« Pour ne pas… / afin de ne pas… ». Forme en ない + ように : éviter quelque chose.",
+   "examples": [
+    {
+     "ja": "風邪をひかないように、マスクをします。",
+     "fr": "Je porte un masque pour ne pas attraper froid."
+    },
+    {
+     "ja": "遅れないように、早く出かけます。",
+     "fr": "Je pars tôt pour ne pas être en retard."
+    }
+   ]
+  },
+  "sou-desu": {
+   "pattern": "〜そうです",
+   "level": "N4",
+   "fr": "« Paraît-il que… / on dit que… ». Information entendue d'une autre source. Forme du dictionnaire + そうです.",
+   "examples": [
+    {
+     "ja": "明日は雨が降るそうです。",
+     "fr": "Il paraît qu'il va pleuvoir demain."
+    },
+    {
+     "ja": "この店のケーキは、とても人気があるそうです。",
+     "fr": "Paraît-il que les gâteaux de ce magasin sont très appréciés."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": "大晦日[おおみそか]の朝[あさ]",
+    "fr": "Le matin du dernier jour de l'année"
+   },
+   "paragraphs": [
+    {
+     "ja": "今日[きょう]は{大晦日[おおみそか]#oomisoka}です。私[わたし]は朝[あさ]六時[ろくじ]に起[お]きました。",
+     "fr": "Aujourd'hui, c'est le dernier jour de l'année. Je me suis levé à six heures du matin."
+    },
+    {
+     "ja": "毎年[まいとし]、この日[ひ]は家族[かぞく]みんなで{おせち料理[りょうり]#osechi}を作[つく]ります。",
+     "fr": "Chaque année, ce jour-là, toute la famille prépare ensemble l'osechi, les plats du Nouvel An."
+    },
+    {
+     "ja": "祖母[そぼ]の作[つく]り方[かた]を{見[み]ながら@nagara}、母[はは]と一緒[いっしょ]に{準備[じゅんび]#junbi}を始[はじ]めます。",
+     "fr": "En regardant les recettes de ma grand-mère, je commence les préparatifs avec ma mère."
+    },
+    {
+     "ja": "まず、台所[だいどころ]を掃除[そうじ]します。私[わたし]も{手伝[てつだ]います#tetsudau}。",
+     "fr": "D'abord, on nettoie la cuisine. Je donne aussi un coup de main."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "黒豆[くろまめ]と数[かず]の子[のこ]",
+    "fr": "Les haricots noirs et les kazunoko"
+   },
+   "paragraphs": [
+    {
+     "ja": "最初[さいしょ]に、{黒豆[くろまめ]#kuromame}を煮[に]ます。",
+     "fr": "Pour commencer, je fais cuire les haricots noirs."
+    },
+    {
+     "ja": "黒豆[くろまめ]は、まめに働[はたら]くという意味[いみ]があるので、お正月[しょうがつ]に{食[た]べるそうです@sou-desu}。",
+     "fr": "Les haricots noirs signifient « travailler avec application ». On les mange donc au Nouvel An, paraît-il."
+    },
+    {
+     "ja": "{数[かず]の子[のこ]#kazunoko}は、にしんの卵[たまご]です。子孫[しそん]が増[ふ]えるように、という願[ねが]いがあります。",
+     "fr": "Les kazunoko sont des œufs de hareng. Ils expriment le souhait d'une nombreuse descendance."
+    },
+    {
+     "ja": "数[かず]の子[のこ]は塩[しお]を抜[ぬ]くのが大変[たいへん]です。一日[いちにち]、水[みず]に{つけておく@te-oku}必要[ひつよう]があります。",
+     "fr": "Les kazunoko sont difficiles à dessaler. Il faut les laisser tremper dans l'eau pendant une journée."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "重箱[じゅうばこ]に詰[つ]める",
+    "fr": "Remplir les jūbako"
+   },
+   "paragraphs": [
+    {
+     "ja": "お昼[ひる]ごろ、料理[りょうり]が全部[ぜんぶ]できました。",
+     "fr": "Vers midi, tous les plats sont prêts."
+    },
+    {
+     "ja": "{重箱[じゅうばこ]#jubako}は四段[よんだん]あります。一段[いちだん]目[め]には黒豆[くろまめ]、二段[にだん]目[め]には数[かず]の子[のこ]を{詰[つ]めます#tsumeru}。",
+     "fr": "Le jūbako a quatre étages. Au premier, je mets les haricots noirs ; au deuxième, les kazunoko."
+    },
+    {
+     "ja": "三段[さんだん]目[め]には{伊達巻[だてまき]#datemaki}や{蒲鉾[かまぼこ]#kamaboko}を並[なら]べます。",
+     "fr": "Au troisième étage, je dispose des datemaki, une omelette sucrée roulée, et du kamaboko, un pâté de poisson."
+    },
+    {
+     "ja": "四段[よんだん]目[め]には{煮物[にもの]#nimono}を入[い]れます。にんじんやれんこんなど、色々[いろいろ]な野菜[やさい]です。",
+     "fr": "Au quatrième étage, je mets les nimono, des légumes mijotés : carottes, racines de lotus et autres."
+    },
+    {
+     "ja": "形[かたち]が{崩[くず]れないように@nai-you-ni}、ゆっくり置[お]きます。",
+     "fr": "Pour que la forme ne s'abîme pas, je pose chaque plat doucement."
+    },
+    {
+     "ja": "母[はは]は「見[み]た目[め]がいいね」と言[い]いました。",
+     "fr": "Ma mère a dit : « Ça a belle allure ! »"
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "新年[しんねん]の朝[あさ]",
+    "fr": "Le matin du Nouvel An"
+   },
+   "paragraphs": [
+    {
+     "ja": "十二時[じゅうにじ]になると、家族[かぞく]みんなで新年[しんねん]を祝[いわ]い、家族[かぞく]の健康[けんこう]を{祈[いの]りました#inoru}。",
+     "fr": "À minuit, toute la famille fête la nouvelle année et souhaite la bonne santé à chacun."
+    },
+    {
+     "ja": "来年[らいねん]は、私[わたし]も早[はや]く起[お]きようと思[おも]いました。",
+     "fr": "L'an prochain, moi aussi, j'ai décidé de me lever plus tôt."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "祖母[そぼ]の作[つく]り方[かた]を見[み]ながら、何[なに]をしましたか。",
+   "choices": [
+    "準備[じゅんび]を始[はじ]めました",
+    "旅行[りょこう]に行[い]きました",
+    "寝[ね]ました"
+   ],
+   "answer": 0,
+   "fr": "Qu'a-t-il fait en regardant les recettes de sa grand-mère ? Il a commencé les préparatifs."
+  },
+  {
+   "q": "黒豆[くろまめ]には、どんな意味[いみ]がありますか。",
+   "choices": [
+    "お金[かね]が増[ふ]える意味[いみ]",
+    "早[はや]く寝[ね]る意味[いみ]",
+    "まめに働[はたら]くという意味[いみ]"
+   ],
+   "answer": 2,
+   "fr": "Quel est le sens des haricots noirs ? « Travailler avec application », d'après le texte."
+  },
+  {
+   "q": "重箱[じゅうばこ]の二段[にだん]目[め]には、何[なに]を入[い]れますか。",
+   "choices": [
+    "伊達巻[だてまき]",
+    "数[かず]の子[のこ]",
+    "煮物[にもの]"
+   ],
+   "answer": 1,
+   "fr": "Que met-on au deuxième étage ? Les kazunoko : « 二段目には数の子を詰めます »."
+  },
+  {
+   "q": "新年[しんねん]に、家族[かぞく]は何[なに]を祈[いの]りましたか。",
+   "choices": [
+    "お金[かね]の多[おお]さ",
+    "来年[らいねん]の旅行[りょこう]",
+    "家族[かぞく]の健康[けんこう]"
+   ],
+   "answer": 2,
+   "fr": "Que souhaite la famille au Nouvel An ? La bonne santé de chacun : « 家族の健康を祈りました »."
+  }
+ ]
+}

@@ -48,6 +48,30 @@
   "questionCount": 4
  },
  {
+  "id": "onsen-ryokan-01",
+  "title": {
+   "ja": "初めての温泉旅館",
+   "fr": "Mon premier ryokan avec onsen"
+  },
+  "level": "N4",
+  "description": "Un premier séjour dans une auberge traditionnelle au bord d'une source chaude : arrivée, bain du soir, dîner kaiseki et baignade du matin.",
+  "vocabCount": 10,
+  "paragraphCount": 16,
+  "questionCount": 4
+ },
+ {
+  "id": "osechi-oomisoka-01",
+  "title": {
+   "ja": "大晦日のおせち作り",
+   "fr": "Préparer l'osechi le dernier jour de l'année"
+  },
+  "level": "N4",
+  "description": "Le dernier jour de l'année, une famille prépare ensemble l'osechi : haricots noirs, kazunoko, jūbako, puis le matin du Nouvel An.",
+  "vocabCount": 12,
+  "paragraphCount": 16,
+  "questionCount": 4
+ },
+ {
   "id": "ryouri-kyoushitsu-01",
   "title": {
    "ja": "初めての料理教室",

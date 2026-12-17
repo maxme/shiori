@@ -1,0 +1,273 @@
+{
+ "id": "onsen-ryokan-01",
+ "title": {
+  "ja": "初めての温泉旅館",
+  "fr": "Mon premier ryokan avec onsen"
+ },
+ "level": "N4",
+ "description": "Un premier séjour dans une auberge traditionnelle au bord d'une source chaude : arrivée, bain du soir, dîner kaiseki et baignade du matin.",
+ "vocab": {
+  "ryokan": {
+   "word": "旅館",
+   "reading": "りょかん",
+   "fr": "auberge traditionnelle japonaise",
+   "jlpt": "N4"
+  },
+  "onsen": {
+   "word": "温泉",
+   "reading": "おんせん",
+   "fr": "source chaude, bain thermal",
+   "jlpt": "N3"
+  },
+  "yukata": {
+   "word": "浴衣",
+   "reading": "ゆかた",
+   "fr": "yukata, kimono léger de détente en coton",
+   "jlpt": "N3"
+  },
+  "kaiseki": {
+   "word": "懐石料理",
+   "reading": "かいせきりょうり",
+   "fr": "repas kaiseki, menu japonais en plusieurs services",
+   "jlpt": null
+  },
+  "rotenburo": {
+   "word": "露天風呂",
+   "reading": "ろてんぶろ",
+   "fr": "bain extérieur",
+   "jlpt": null
+  },
+  "yubune": {
+   "word": "湯船",
+   "reading": "ゆぶね",
+   "fr": "baignoire, bassin de bain",
+   "jlpt": null
+  },
+  "tsukaru": {
+   "word": "浸かる",
+   "reading": "つかる",
+   "fr": "tremper, s'immerger",
+   "jlpt": "N2"
+  },
+  "nugu": {
+   "word": "脱ぐ",
+   "reading": "ぬぐ",
+   "fr": "enlever (un vêtement, des chaussures)",
+   "jlpt": "N3"
+  },
+  "mukaeru": {
+   "word": "迎える",
+   "reading": "むかえる",
+   "fr": "accueillir",
+   "jlpt": "N4"
+  },
+  "sanpo": {
+   "word": "散歩",
+   "reading": "さんぽ",
+   "fr": "promenade",
+   "jlpt": "N4"
+  }
+ },
+ "grammar": {
+  "te-kara": {
+   "pattern": "〜てから",
+   "level": "N4",
+   "fr": "« Après avoir fait… ». Forme en て + から : une action se termine, puis une autre commence.",
+   "examples": [
+    {
+     "ja": "手を洗ってから、ご飯を食べます。",
+     "fr": "Je mange après m'être lavé les mains."
+    },
+    {
+     "ja": "宿題をしてから、ゲームをします。",
+     "fr": "Je joue aux jeux après avoir fait mes devoirs."
+    }
+   ]
+  },
+  "nai-you-ni": {
+   "pattern": "〜ないように",
+   "level": "N4",
+   "fr": "« Pour ne pas… / afin de ne pas… ». Forme en ない + ように : éviter quelque chose.",
+   "examples": [
+    {
+     "ja": "風邪をひかないように、マスクをします。",
+     "fr": "Je porte un masque pour ne pas attraper froid."
+    },
+    {
+     "ja": "遅れないように、早く出かけます。",
+     "fr": "Je pars tôt pour ne pas être en retard."
+    }
+   ]
+  },
+  "te-mo-ii": {
+   "pattern": "〜てもいい",
+   "level": "N4",
+   "fr": "Permission : « on peut… / il n'y a pas de problème à… ». Forme en て + もいい.",
+   "examples": [
+    {
+     "ja": "ここで写真を撮ってもいいですか。",
+     "fr": "Est-ce que je peux prendre une photo ici ?"
+    },
+    {
+     "ja": "今日は休んでもいいです。",
+     "fr": "Tu peux te reposer aujourd'hui."
+    }
+   ]
+  },
+  "koto-ga-dekiru": {
+   "pattern": "〜ことができる",
+   "level": "N4",
+   "fr": "Capacité : « pouvoir faire… ». Forme du dictionnaire + ことができる (plus soutenu que le potentiel seul).",
+   "examples": [
+    {
+     "ja": "日本語で話すことができます。",
+     "fr": "Je peux parler en japonais."
+    },
+    {
+     "ja": "一人で料理を作ることができました。",
+     "fr": "J'ai pu cuisiner tout seul."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": "旅館[りょかん]に着[つ]く",
+    "fr": "Arrivée à l'auberge"
+   },
+   "paragraphs": [
+    {
+     "ja": "金曜日[きんようび]の夕方[ゆうがた]、私[わたし]は初[はじ]めて{旅館[りょかん]#ryokan}に着[つ]きました。",
+     "fr": "Un vendredi en fin d'après-midi, je suis arrivé pour la première fois dans une auberge traditionnelle."
+    },
+    {
+     "ja": "玄関[げんかん]で、女将[おかみ]さんが笑顔[えがお]で{迎[むか]えて#mukaeru}くれました。",
+     "fr": "À l'entrée, la patronne m'a accueilli avec un grand sourire."
+    },
+    {
+     "ja": "「遠[とお]いところから、ようこそ」と言[い]われて、とても嬉[うれ]しかったです。",
+     "fr": "« Vous êtes venu de loin, bienvenue ! » Ces mots m'ont fait très plaisir."
+    },
+    {
+     "ja": "部屋[へや]に入[はい]ると、{浴衣[ゆかた]#yukata}が用意[ようい]されていました。",
+     "fr": "En entrant dans la chambre, j'ai vu qu'un yukata m'attendait."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "温泉[おんせん]にゆっくり浸[つ]かる",
+    "fr": "Se détendre dans le bain thermal"
+   },
+   "paragraphs": [
+    {
+     "ja": "荷物[にもつ]を{置[お]いてから@te-kara}、すぐに温泉[おんせん]へ行[い]きました。",
+     "fr": "Après avoir posé mes bagages, je suis tout de suite allé au bain."
+    },
+    {
+     "ja": "脱衣所[だついじょ]で服[ふく]を{脱[ぬ]ぐ#nugu}とき、タオルを{忘[わす]れないように@nai-you-ni}気[き]をつけました。",
+     "fr": "Dans le vestiaire, en enlevant mes vêtements, j'ai fait attention à ne pas oublier ma serviette."
+    },
+    {
+     "ja": "{露天風呂[ろてんぶろ]#rotenburo}は、山[やま]の景色[けしき]がよく見[み]えました。",
+     "fr": "Le bain extérieur offrait une belle vue sur la montagne."
+    },
+    {
+     "ja": "お湯[ゆ]は少[すこ]し熱[あつ]かったですが、{湯船[ゆぶね]#yubune}に{浸[つ]かる#tsukaru}と体[からだ]が温[あたた]まりました。",
+     "fr": "L'eau était un peu chaude, mais une fois immergé dans le bassin, tout mon corps s'est réchauffé."
+    },
+    {
+     "ja": "風[かぜ]が冷[つめ]たくて、とても気持[きも]ちがいいです。",
+     "fr": "Le vent était frais, et c'était très agréable."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "夕食[ゆうしょく]の懐石料理[かいせきりょうり]",
+    "fr": "Le dîner kaiseki"
+   },
+   "paragraphs": [
+    {
+     "ja": "夕食[ゆうしょく]は{部屋[へや]で食[た]べてもいい@te-mo-ii}ですが、私[わたし]は食堂[しょくどう]へ行[い]きました。",
+     "fr": "On peut manger le dîner dans sa chambre, mais je suis allé au restaurant."
+    },
+    {
+     "ja": "料理[りょうり]は、{懐石料理[かいせきりょうり]#kaiseki}の順番[じゅんばん]に、一品[いっぴん]ずつ運[はこ]ばれてきました。",
+     "fr": "Les plats arrivaient un par un, dans l'ordre du menu kaiseki."
+    },
+    {
+     "ja": "最初[さいしょ]は、小[ちい]さな器[うつわ]に入[はい]った前菜[ぜんさい]でした。",
+     "fr": "D'abord, il y avait des hors-d'œuvre servis dans de petits récipients."
+    },
+    {
+     "ja": "季節[きせつ]の魚[さかな]を{食[た]べることができて@koto-ga-dekiru}、とても幸[しあわ]せでした。",
+     "fr": "J'ai pu goûter un poisson de saison, j'étais vraiment heureux."
+    },
+    {
+     "ja": "食事[しょくじ]の後[あと]、{散歩[さんぽ]#sanpo}を{してから@te-kara}部屋[へや]に戻[もど]りました。",
+     "fr": "Après le repas, j'ai fait une petite promenade avant de rentrer dans ma chambre."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "朝[あさ]の露天風呂[ろてんぶろ]",
+    "fr": "Le bain du matin"
+   },
+   "paragraphs": [
+    {
+     "ja": "次[つぎ]の朝[あさ]、もう一[いち]度[ど]{温泉[おんせん]#onsen}に入[はい]りました。",
+     "fr": "Le lendemain matin, je suis retourné au bain thermal une fois de plus."
+    },
+    {
+     "ja": "空[そら]は青[あお]く、鳥[とり]の声[こえ]が聞[き]こえました。",
+     "fr": "Le ciel était bleu, et l'on entendait le chant des oiseaux."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "旅館[りょかん]に着[つ]いたとき、女将[おかみ]さんはどうしましたか。",
+   "choices": [
+    "笑顔[えがお]で迎[むか]えました",
+    "部屋[へや]を掃除[そうじ]しました",
+    "一緒[いっしょ]に温泉[おんせん]に入[はい]りました"
+   ],
+   "answer": 0,
+   "fr": "Que fait la patronne à l'arrivée ? Elle accueille le client avec un sourire."
+  },
+  {
+   "q": "露天風呂[ろてんぶろ]から、何[なに]が見[み]えましたか。",
+   "choices": [
+    "海[うみ]",
+    "町[まち]の駅[えき]",
+    "山[やま]の景色[けしき]"
+   ],
+   "answer": 2,
+   "fr": "Qu'est-ce qu'on voit depuis le bain extérieur ? La montagne : « 山の景色がよく見えました »."
+  },
+  {
+   "q": "私[わたし]は、夕食[ゆうしょく]をどこで食[た]べましたか。",
+   "choices": [
+    "部屋[へや]",
+    "食堂[しょくどう]",
+    "露天風呂[ろてんぶろ]"
+   ],
+   "answer": 1,
+   "fr": "Où le narrateur mange-t-il ? Au restaurant : « 私は食堂へ行きました »."
+  },
+  {
+   "q": "次[つぎ]の朝[あさ]、空[そら]はどうでしたか。",
+   "choices": [
+    "雨[あめ]が降[ふ]っていました",
+    "雪[ゆき]が降[ふ]っていました",
+    "空[そら]は青[あお]かったです"
+   ],
+   "answer": 2,
+   "fr": "Quel temps fait-il le lendemain matin ? Le ciel est bleu : « 空は青く »."
+  }
+ ]
+}
