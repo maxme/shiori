@@ -49,7 +49,7 @@ src/                l'app Preact (components/, lib/ : markup.ts, compile.ts, imp
 ```
 
 ## Ajouter un texte
-Crée `content/mon-texte.json` (copie `queens-domain-01.json`), puis `npm run texts && npm run validate`.
+Crée `content/mon-texte.json` (copie `kyoto-weekend-01.json`), puis `npm run texts && npm run validate`.
 
 ### Balisage des phrases japonaises
 | Syntaxe | Effet |
