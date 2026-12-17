@@ -13,6 +13,7 @@ export const ttsAvailable = () => typeof window !== 'undefined' && 'speechSynthe
 
 // Énoncé en cours : les événements d'un énoncé annulé (stop, remplacement) sont ignorés
 let current: SpeechSynthesisUtterance | null = null;
+const isFirefox = typeof navigator !== 'undefined' && /Firefox\//.test(navigator.userAgent);
 
 export function speak(text: string, rate = 0.85, onEnd?: () => void) {
   if (!ttsAvailable()) return;
@@ -28,8 +29,9 @@ export function speak(text: string, rate = 0.85, onEnd?: () => void) {
   const done = () => { if (current === u) { current = null; onEnd?.(); } };
   u.onend = done;
   u.onerror = done;
-  // Chrome ignore souvent un speak() lancé juste après cancel() : on laisse la file se vider
-  setTimeout(() => { if (current === u) synth.speak(u); }, 60);
+  // Chrome ignore souvent un speak() lancé juste après cancel() : on laisse la file se vider.
+  // Firefox (macOS) a besoin d'un délai plus long pour finir l'annulation.
+  setTimeout(() => { if (current === u) synth.speak(u); }, isFirefox ? 300 : 60);
 }
 
 export function stopSpeaking() {
