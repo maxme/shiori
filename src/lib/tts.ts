@@ -30,8 +30,12 @@ export function speak(text: string, rate = 0.85, onEnd?: () => void) {
   u.onend = done;
   u.onerror = done;
   // Chrome ignore souvent un speak() lancé juste après cancel() : on laisse la file se vider.
-  // Firefox (macOS) a besoin d'un délai plus long pour finir l'annulation.
-  setTimeout(() => { if (current === u) synth.speak(u); }, isFirefox ? 300 : 60);
+  // Firefox (bug 1522074) abandonne l'énoncé s'il suit un cancel() de trop près : délai plus long + resume().
+  setTimeout(() => {
+    if (current !== u) return;
+    synth.speak(u);
+    if (isFirefox) synth.resume();
+  }, isFirefox ? 500 : 60);
 }
 
 export function stopSpeaking() {
