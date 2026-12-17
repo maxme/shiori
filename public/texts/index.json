@@ -24,18 +24,6 @@
   "questionCount": 4
  },
  {
-  "id": "kanji-liste-01",
-  "title": {
-   "ja": "町の工房と職人",
-   "fr": "L'atelier du village et l'artisan"
-  },
-  "level": "N2",
-  "description": "Un récit d'atelier qui réunit une cinquantaine de kanji et de mots de la liste, avec vocabulaire, grammaire et quiz.",
-  "vocabCount": 51,
-  "paragraphCount": 16,
-  "questionCount": 3
- },
- {
   "id": "kyoto-weekend-01",
   "title": {
    "ja": "京都で過ごした週末",
@@ -46,6 +34,18 @@
   "vocabCount": 14,
   "paragraphCount": 7,
   "questionCount": 4
+ },
+ {
+  "id": "machi-no-kobo-to-shokunin",
+  "title": {
+   "ja": "町の工房と職人",
+   "fr": "L'atelier du village et l'artisan"
+  },
+  "level": "N2",
+  "description": "Un récit d'atelier qui réunit une cinquantaine de kanji et de mots de la liste, avec vocabulaire, grammaire et quiz.",
+  "vocabCount": 51,
+  "paragraphCount": 16,
+  "questionCount": 3
  },
  {
   "id": "nara-ichinichi-01",
