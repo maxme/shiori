@@ -11,18 +11,31 @@ function jaVoice(): SpeechSynthesisVoice | null {
 
 export const ttsAvailable = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 
+// Énoncé en cours : les événements d'un énoncé annulé (stop, remplacement) sont ignorés
+let current: SpeechSynthesisUtterance | null = null;
+
 export function speak(text: string, rate = 0.85, onEnd?: () => void) {
   if (!ttsAvailable()) return;
-  speechSynthesis.cancel();
+  const synth = speechSynthesis;
+  synth.cancel();
+  synth.resume(); // Chrome peut laisser la synthèse en pause après un cancel
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'ja-JP';
   u.rate = rate;
   const v = jaVoice();
   if (v) u.voice = v;
-  if (onEnd) { u.onend = onEnd; u.onerror = onEnd; }
-  speechSynthesis.speak(u);
+  current = u;
+  const done = () => { if (current === u) { current = null; onEnd?.(); } };
+  u.onend = done;
+  u.onerror = done;
+  // Chrome ignore souvent un speak() lancé juste après cancel() : on laisse la file se vider
+  setTimeout(() => { if (current === u) synth.speak(u); }, 60);
 }
 
-export function stopSpeaking() { if (ttsAvailable()) speechSynthesis.cancel(); }
+export function stopSpeaking() {
+  if (!ttsAvailable()) return;
+  current = null;
+  speechSynthesis.cancel();
+}
 
 if (ttsAvailable()) speechSynthesis.onvoiceschanged = () => { voice = undefined; };
