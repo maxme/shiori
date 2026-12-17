@@ -1,0 +1,494 @@
+{
+ "id": "kanji-liste-01",
+ "title": {
+  "ja": "漢字の文章",
+  "fr": "Un texte avec la liste de kanji"
+ },
+ "level": "N2",
+ "description": "Un récit d'atelier qui réunit une cinquantaine de kanji et de mots de la liste, avec vocabulaire, grammaire et quiz.",
+ "vocab": {
+  "waza": {
+   "word": "技",
+   "reading": "わざ",
+   "fr": "technique, savoir-faire, art",
+   "jlpt": null
+  },
+  "karamaru": {
+   "word": "絡まる",
+   "reading": "からまる",
+   "fr": "s'emmêler, s'enrouler autour de",
+   "jlpt": null
+  },
+  "zeitaku": {
+   "word": "贅沢",
+   "reading": "ぜいたく",
+   "fr": "luxe, extravagance",
+   "jlpt": null
+  },
+  "genneki": {
+   "word": "現役",
+   "reading": "げんえき",
+   "fr": "en activité, encore en exercice",
+   "jlpt": null
+  },
+  "oginau": {
+   "word": "補う",
+   "reading": "おぎなう",
+   "fr": "compenser, suppléer, combler",
+   "jlpt": null
+  },
+  "shiboru": {
+   "word": "絞る",
+   "reading": "しぼる",
+   "fr": "presser, resserrer, cibler",
+   "jlpt": null
+  },
+  "shizuka": {
+   "word": "静か",
+   "reading": "しずか",
+   "fr": "calme, silencieux",
+   "jlpt": null
+  },
+  "iwai": {
+   "word": "祝い",
+   "reading": "いわい",
+   "fr": "fête, célébration",
+   "jlpt": null
+  },
+  "kanketsu": {
+   "word": "完結",
+   "reading": "かんけつ",
+   "fr": "conclusion, achèvement",
+   "jlpt": null
+  },
+  "midareru": {
+   "word": "乱れる",
+   "reading": "みだれる",
+   "fr": "être en désordre, se dérégler",
+   "jlpt": null
+  },
+  "shimesu": {
+   "word": "示す",
+   "reading": "しめす",
+   "fr": "indiquer, montrer, démontrer",
+   "jlpt": null
+  },
+  "haichi": {
+   "word": "配置",
+   "reading": "はいち",
+   "fr": "disposition, agencement",
+   "jlpt": null
+  },
+  "setsumei": {
+   "word": "説明",
+   "reading": "せつめい",
+   "fr": "explication",
+   "jlpt": null
+  },
+  "noberu": {
+   "word": "述べる",
+   "reading": "のべる",
+   "fr": "exprimer, énoncer, mentionner",
+   "jlpt": null
+  },
+  "habuku": {
+   "word": "省く",
+   "reading": "はぶく",
+   "fr": "omettre, supprimer, faire l'économie de",
+   "jlpt": null
+  },
+  "koutai": {
+   "word": "交代",
+   "reading": "こうたい",
+   "fr": "relève, alternance, remplacement",
+   "jlpt": null
+  },
+  "myouji": {
+   "word": "名字",
+   "reading": "みょうじ",
+   "fr": "nom de famille",
+   "jlpt": null
+  },
+  "kankei": {
+   "word": "関係",
+   "reading": "かんけい",
+   "fr": "relation, lien",
+   "jlpt": null
+  },
+  "zaisan": {
+   "word": "財産",
+   "reading": "ざいさん",
+   "fr": "patrimoine, biens",
+   "jlpt": null
+  },
+  "mitomeru": {
+   "word": "認める",
+   "reading": "みとめる",
+   "fr": "reconnaître, admettre",
+   "jlpt": null
+  },
+  "hyouban": {
+   "word": "評判",
+   "reading": "ひょうばん",
+   "fr": "réputation, renommée",
+   "jlpt": null
+  },
+  "osameru": {
+   "word": "収める",
+   "reading": "おさめる",
+   "fr": "remporter, obtenir (un succès)",
+   "jlpt": null
+  },
+  "sawaru": {
+   "word": "障る",
+   "reading": "さわる",
+   "fr": "nuire à, gêner, incommoder",
+   "jlpt": null
+  },
+  "osowaru": {
+   "word": "教わる",
+   "reading": "おそわる",
+   "fr": "recevoir un enseignement, apprendre de quelqu'un",
+   "jlpt": null
+  },
+  "shisetsu": {
+   "word": "施設",
+   "reading": "しせつ",
+   "fr": "installation, établissement",
+   "jlpt": null
+  },
+  "hanatsu": {
+   "word": "放つ",
+   "reading": "はなつ",
+   "fr": "relâcher, libérer, lancer",
+   "jlpt": null
+  },
+  "seifu": {
+   "word": "政府",
+   "reading": "せいふ",
+   "fr": "gouvernement",
+   "jlpt": null
+  },
+  "fukumu": {
+   "word": "含む",
+   "reading": "ふくむ",
+   "fr": "inclure, comprendre, contenir",
+   "jlpt": null
+  },
+  "chisetsu": {
+   "word": "稚拙",
+   "reading": "ちせつ",
+   "fr": "puéril, maladroit, naïf",
+   "jlpt": null
+  },
+  "susumeru": {
+   "word": "勧める",
+   "reading": "すすめる",
+   "fr": "recommander, conseiller",
+   "jlpt": null
+  },
+  "kireru": {
+   "word": "切れる",
+   "reading": "きれる",
+   "fr": "se couper, s'épuiser, arriver à expiration",
+   "jlpt": null
+  },
+  "gazou": {
+   "word": "画像",
+   "reading": "がぞう",
+   "fr": "image, illustration",
+   "jlpt": null
+  },
+  "kiku": {
+   "word": "利く",
+   "reading": "きく",
+   "fr": "bien fonctionner, être efficace",
+   "jlpt": null
+  },
+  "kiyou": {
+   "word": "器用",
+   "reading": "きよう",
+   "fr": "adroit, habile de ses mains",
+   "jlpt": null
+  },
+  "kibou": {
+   "word": "希望",
+   "reading": "きぼう",
+   "fr": "espoir, souhait",
+   "jlpt": null
+  },
+  "abareru": {
+   "word": "暴れる",
+   "reading": "あばれる",
+   "fr": "s'emporter, se déchaîner",
+   "jlpt": null
+  },
+  "tane": {
+   "word": "種",
+   "reading": "たね",
+   "fr": "graine, source, origine",
+   "jlpt": null
+  },
+  "kigen": {
+   "word": "機嫌",
+   "reading": "きげん",
+   "fr": "humeur, disposition",
+   "jlpt": null
+  },
+  "soushiki": {
+   "word": "総指揮",
+   "reading": "そうしき",
+   "fr": "direction générale, commandement en chef",
+   "jlpt": null
+  },
+  "semeru": {
+   "word": "責める",
+   "reading": "せめる",
+   "fr": "blâmer, reprocher, accuser",
+   "jlpt": null
+  },
+  "shosai": {
+   "word": "所載",
+   "reading": "しょさい",
+   "fr": "publication (paru dans un recueil)",
+   "jlpt": null
+  },
+  "sessuru": {
+   "word": "接する",
+   "reading": "せっする",
+   "fr": "toucher, être contigu à, entrer en contact avec",
+   "jlpt": null
+  },
+  "jijou": {
+   "word": "事情",
+   "reading": "じじょう",
+   "fr": "circonstances, raisons, situation",
+   "jlpt": null
+  },
+  "ganmen": {
+   "word": "顔面",
+   "reading": "がんめん",
+   "fr": "visage",
+   "jlpt": null
+  },
+  "nichijou": {
+   "word": "日常",
+   "reading": "にちじょう",
+   "fr": "vie quotidienne, ordinaire",
+   "jlpt": null
+  },
+  "kanshou": {
+   "word": "干渉",
+   "reading": "かんしょう",
+   "fr": "ingérence, intervention",
+   "jlpt": null
+  },
+  "sumu": {
+   "word": "済む",
+   "reading": "すむ",
+   "fr": "prendre fin, se terminer",
+   "jlpt": null
+  },
+  "etai": {
+   "word": "得体",
+   "reading": "えたい",
+   "fr": "nature réelle, identité (d'une chose inconnue)",
+   "jlpt": null
+  },
+  "shisei": {
+   "word": "姿勢",
+   "reading": "しせい",
+   "fr": "posture, attitude",
+   "jlpt": null
+  },
+  "kouzou": {
+   "word": "構造",
+   "reading": "こうぞう",
+   "fr": "structure",
+   "jlpt": null
+  },
+  "kubaru": {
+   "word": "配る",
+   "reading": "くばる",
+   "fr": "distribuer",
+   "jlpt": null
+  }
+ },
+ "grammar": {
+  "kotonaku": {
+   "pattern": "〜ことなく",
+   "level": "N3",
+   "fr": "« Sans faire… ». Verbe au dictionnaire + ことなく. Plus soutenu que 〜ずに. Ne pas confondre avec 〜ことはない (« ce n'est pas la peine de »).",
+   "examples": [
+    {
+     "ja": "迷うことなく、まっすぐ駅へ向かいました。",
+     "fr": "Sans hésiter, il est allé droit vers la gare."
+    },
+    {
+     "ja": "誰にも言うことなく、会社を辞めました。",
+     "fr": "Il a quitté son entreprise sans en parler à personne."
+    }
+   ]
+  },
+  "koto-ni-suru": {
+   "pattern": "〜ことにする",
+   "level": "N4",
+   "fr": "« Décider de… ». Verbe au dictionnaire + ことにする : une décision prise par le locuteur. Pour une décision venant de l'extérieur, on utilise 〜ことになる.",
+   "examples": [
+    {
+     "ja": "来週から毎朝走ることにしました。",
+     "fr": "J'ai décidé de courir tous les matins à partir de la semaine prochaine."
+    },
+    {
+     "ja": "今日は家で休むことにした。",
+     "fr": "J'ai décidé de me reposer à la maison aujourd'hui."
+    }
+   ]
+  },
+  "nai-you-ni": {
+   "pattern": "〜ないように",
+   "level": "N4",
+   "fr": "« Pour ne pas… / de façon à ne pas… ». Verbe au négatif + ように. Exprime un but que l'on veut éviter. Ne pas confondre avec 〜ように, qui exprime un but positif ou un souhait.",
+   "examples": [
+    {
+     "ja": "遅れないように、早く家を出ました。",
+     "fr": "Je suis parti tôt de chez moi pour ne pas être en retard."
+    },
+    {
+     "ja": "風邪をひかないように、暖かくしてください。",
+     "fr": "Habille-toi chaudement pour ne pas attraper froid, s'il te plaît."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": "工房[こうぼう]の朝[あさ]",
+    "fr": "Le matin à l'atelier"
+   },
+   "paragraphs": [
+    {
+     "ja": "{静[しず]か#shizuka}な朝[あさ]、町[まち]の小[ちい]さな工房[こうぼう]で、{現役[げんえき]#genneki}の職人[しょくにん]が{絡[から]まった#karamaru}糸[いと]を一本[いっぽん]ずつほどいていた。",
+     "fr": "Par un matin calme, dans le petit atelier du bourg, un artisan encore en activité démêlait un à un les fils emmêlés."
+    },
+    {
+     "ja": "彼[かれ]の{技[わざ]#waza}は{器用[きよう]さ#kiyou}と忍耐[にんたい]で{評判[ひょうばん]#hyouban}を{収[おさ]めて#osameru}おり、遠[とお]くから{教[おそ]わり#osowaru}に来[く]る人[ひと]もいた。",
+     "fr": "Son savoir-faire, allié à l'adresse et à la patience, lui valait une belle réputation ; des gens venaient de loin apprendre auprès de lui."
+    },
+    {
+     "ja": "彼[かれ]は自分[じぶん]の{名字[みょうじ]#myouji}を{誇[ほこ]ることなく@kotonaku}、{顔面[がんめん]#ganmen}に穏[おだ]やかな笑[え]みを浮[う]かべるだけだった。",
+     "fr": "Il ne se vantait jamais de son nom de famille et se contentait de sourire doucement."
+    },
+    {
+     "ja": "彼[かれ]にとって{日常[にちじょう]#nichijou}は地味[じみ]だったが、一日[いちにち]が{完結[かんけつ]#kanketsu}する満[み]ち足[た]りた時間[じかん]だった。彼[かれ]は{贅沢[ぜいたく]#zeitaku}な暮[く]らしにも興味[きょうみ]がなかった。",
+     "fr": "Pour lui, le quotidien était simple, mais chaque journée se terminait sur un moment comblé. Le luxe ne l'attirait pas."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "役人[やくにん]の見学[けんがく]",
+    "fr": "La visite du fonctionnaire"
+   },
+   "paragraphs": [
+    {
+     "ja": "ある日[ひ]、{政府[せいふ]#seifu}の役人[やくにん]が{施設[しせつ]#shisetsu}の見学[けんがく]にやって来[き]た。",
+     "fr": "Un jour, un fonctionnaire du gouvernement vint visiter l'atelier."
+    },
+    {
+     "ja": "役人[やくにん]は工房[こうぼう]の{構造[こうぞう]#kouzou}と道具[どうぐ]の{配置[はいち]#haichi}を細[こま]かく見[み]て回[まわ]り、{説明[せつめい]#setsumei}を{述[の]べた#noberu}。",
+     "fr": "Il examina en détail la structure de l'atelier et la disposition des outils, puis exposa ses remarques."
+    },
+    {
+     "ja": "役人[やくにん]は「作業[さぎょう]の無駄[むだ]は{省[はぶ]く#habuku}べきだ」と{示[しめ]し#shimesu}、新[あたら]しい手順[てじゅん]を{勧[すす]めた#susumeru}。",
+     "fr": "Il déclara qu'il fallait supprimer les gestes inutiles, indiqua la voie à suivre et recommanda une nouvelle procédure."
+    },
+    {
+     "ja": "職人[しょくにん]は、その助言[じょげん]の価値[かち]を{認[みと]め#mitomeru}、弟子[でし]と{交代[こうたい]#koutai}で作業[さぎょう]する仕組[しく]みを{試[ため]すことにした@koto-ni-suru}。",
+     "fr": "L'artisan reconnut la valeur de ces conseils et décida d'essayer un système où il alterne avec son apprenti."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "弟子[でし]との日々[ひび]",
+    "fr": "Les jours avec l'apprenti"
+   },
+   "paragraphs": [
+    {
+     "ja": "最初[さいしょ]は{機嫌[きげん]#kigen}を損[そこ]ねることもあった。以前[いぜん]は気[き]が立[た]つと道具[どうぐ]を投[な]げて{暴[あば]れる#abareru}こともあったが、今[いま]はそんなことはない。",
+     "fr": "Au début, il lui arrivait de perdre son humeur. Autrefois, quand il s'énervait, il jetait ses outils et s'emportait ; ce n'est plus le cas aujourd'hui."
+    },
+    {
+     "ja": "彼[かれ]はもう、自分[じぶん]の失敗[しっぱい]を誰[だれ]かのせいにして{責[せ]める#semeru}ことはしなかった。作業[さぎょう]の流[なが]れを{絞[しぼ]る#shiboru}ため、不要[ふよう]な工程[こうてい]を一[ひと]つずつ取[と]り除[のぞ]き、足[た]りない部分[ぶぶん]は道具[どうぐ]で{補[おぎな]った#oginau}。",
+     "fr": "Il ne reprochait plus à personne ses propres erreurs. Pour simplifier le travail, il retirait une à une les étapes superflues et comblait les manques avec des outils."
+    },
+    {
+     "ja": "工房[こうぼう]の{財[ざい]産[さん]#zaisan}は決[けっ]して多[おお]くないが、{希望[きぼう]#kibou}は絶[た]えなかった。弟子[でし]が{よく利[き]く#kiku}新[あたら]しい道具[どうぐ]を持[も]ってきたとき、職人[しょくにん]は{干渉[かんしょう]#kanshou}せず、{静[しず]かに#shizuka}見[み]守[まも]った。",
+     "fr": "Le patrimoine de l'atelier n'était pas grand, mais l'espoir ne le quittait jamais. Lorsque l'apprenti apporta un outil nouveau et très pratique, l'artisan le laissa faire sans intervenir et le regarda en silence."
+    },
+    {
+     "ja": "「{得体[えたい]#etai}の知[し]れない道具[どうぐ]だが、使[つか]ってみよう」と彼[かれ]は言[い]った。道具[どうぐ]は作業台[さぎょうだい]に{接[せっ]する#sessuru}ように置[お]き、埃[ほこり]が精度[せいど]に{障[さわ]らないように#sawaru@nai-you-ni}蓋[ふた]をかぶせた。",
+     "fr": "« C'est un outil d'une nature étrange, mais essayons-le », dit-il. Il le posa contre l'établi et couvrit le tout pour que la poussière ne nuise pas à la précision."
+    },
+    {
+     "ja": "散[ち]らかって{乱[みだ]れていた#midareru}道具箱[どうぐばこ]を整[ととの]えると、{姿勢[しせい]#shisei}も自然[しぜん]と正[ただ]された。作業[さぎょう]の記録[きろく]は{画像[がぞう]#gazou}と共[とも]に冊子[さっし]に{所載[しょさい]#shosai}され、町[まち]の人々[ひとびと]に{配[くば]られた#kubaru}。",
+     "fr": "En rangeant la boîte à outils, qui était en désordre, sa posture de travail se redressa d'elle-même. Le compte rendu du travail fut publié en brochure, avec des images, et distribué aux habitants."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "春[はる]の祝[いわ]い",
+    "fr": "La fête du printemps"
+   },
+   "paragraphs": [
+    {
+     "ja": "長[なが]い冬[ふゆ]が{済[す]み#sumu}、春[はる]が来[き]た。春[はる]の{祝[いわ]い#iwai}には、町[まち]の人々[ひとびと]を{含[ふく]む#fukumu}大勢[おおぜい]が工房[こうぼう]に集[あつ]まった。",
+     "fr": "Le long hiver prit fin et le printemps arriva. Pour la fête du printemps, une grande foule, habitants de la ville compris, se rassembla à l'atelier."
+    },
+    {
+     "ja": "祭[まつ]りの{総[そう]指揮[しき]#soushiki}は、まだ{稚拙[ちせつ]#chisetsu}な手[て]つきの弟子[でし]が担[にな]った。糸[いと]が{切[き]れそう#kireru}な場面[ばめん]もあったが、皆[みな]で支[ささ]え合[あ]い、職人[しょくにん]と町[まち]の人[ひと]との{関[かん]係[けい]#kankei}はさらに深[ふか]まった。",
+     "fr": "La direction générale de la fête fut confiée à un apprenti encore maladroit. Le fil faillit casser à plusieurs reprises, mais tous s'entraidèrent, et les liens entre l'artisan et les habitants se renforcèrent."
+    },
+    {
+     "ja": "弟子[でし]の{事情[じじょう]#jijou}に耳[みみ]を傾[かたむ]け、迷[まよ]いを{放[はな]つ#hanatsu}よう励[はげ]ました。「その仕事[しごと]が次[つぎ]の職人[しょくにん]を育[そだ]てる{種[たね]#tane}になるのです」と職人[しょくにん]は語[かた]った。",
+     "fr": "Il écouta les soucis de son apprenti et l'encouragea à laisser partir ses doutes. « Ton travail deviendra la graine qui formera les artisans de demain », dit l'artisan."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "職人[しょくにん]は弟子[でし]と何[なに]をすることにしましたか。",
+   "choices": [
+    "道具[どうぐ]を全部[ぜんぶ]捨[す]てる",
+    "作業[さぎょう]を交代[こうたい]でする仕組[しく]みを試[ため]す",
+    "工房[こうぼう]を閉[し]める"
+   ],
+   "answer": 1,
+   "fr": "Qu'ont-ils décidé ? D'essayer un système où ils travaillent à tour de rôle : « 弟子と交代で作業する仕組みを試すことにした »."
+  },
+  {
+   "q": "役人[やくにん]は何[なに]を勧[すす]めましたか。",
+   "choices": [
+    "無駄[むだ]な作業[さぎょう]を省[はぶ]くこと",
+    "工房[こうぼう]を大[おお]きくすること",
+    "道具[どうぐ]を増[ふ]やすこと"
+   ],
+   "answer": 0,
+   "fr": "Que recommande-t-il ? De supprimer les gestes inutiles : « 作業の無駄は省くべきだ »."
+  },
+  {
+   "q": "以前[いぜん]、職人[しょくにん]は気[き]が立[た]つとどうしましたか。",
+   "choices": [
+    "道具[どうぐ]を投[な]げて暴[あば]れることもあった",
+    "静[しず]かに座[すわ]った",
+    "仕事[しごと]を休[やす]んだ"
+   ],
+   "answer": 0,
+   "fr": "Quand il était énervé, il lui arrivait de jeter ses outils et de s'emporter : « 道具を投げて暴れることもあった »."
+  }
+ ]
+}

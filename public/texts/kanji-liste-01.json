@@ -1,0 +1,1983 @@
+{
+ "id": "kanji-liste-01",
+ "title": {
+  "ja": "漢字の文章",
+  "fr": "Un texte avec la liste de kanji"
+ },
+ "level": "N2",
+ "description": "Un récit d'atelier qui réunit une cinquantaine de kanji et de mots de la liste, avec vocabulaire, grammaire et quiz.",
+ "vocab": {
+  "waza": {
+   "word": "技",
+   "reading": "わざ",
+   "fr": "technique, savoir-faire, art",
+   "jlpt": null
+  },
+  "karamaru": {
+   "word": "絡まる",
+   "reading": "からまる",
+   "fr": "s'emmêler, s'enrouler autour de",
+   "jlpt": null
+  },
+  "zeitaku": {
+   "word": "贅沢",
+   "reading": "ぜいたく",
+   "fr": "luxe, extravagance",
+   "jlpt": null
+  },
+  "genneki": {
+   "word": "現役",
+   "reading": "げんえき",
+   "fr": "en activité, encore en exercice",
+   "jlpt": null
+  },
+  "oginau": {
+   "word": "補う",
+   "reading": "おぎなう",
+   "fr": "compenser, suppléer, combler",
+   "jlpt": null
+  },
+  "shiboru": {
+   "word": "絞る",
+   "reading": "しぼる",
+   "fr": "presser, resserrer, cibler",
+   "jlpt": null
+  },
+  "shizuka": {
+   "word": "静か",
+   "reading": "しずか",
+   "fr": "calme, silencieux",
+   "jlpt": null
+  },
+  "iwai": {
+   "word": "祝い",
+   "reading": "いわい",
+   "fr": "fête, célébration",
+   "jlpt": null
+  },
+  "kanketsu": {
+   "word": "完結",
+   "reading": "かんけつ",
+   "fr": "conclusion, achèvement",
+   "jlpt": null
+  },
+  "midareru": {
+   "word": "乱れる",
+   "reading": "みだれる",
+   "fr": "être en désordre, se dérégler",
+   "jlpt": null
+  },
+  "shimesu": {
+   "word": "示す",
+   "reading": "しめす",
+   "fr": "indiquer, montrer, démontrer",
+   "jlpt": null
+  },
+  "haichi": {
+   "word": "配置",
+   "reading": "はいち",
+   "fr": "disposition, agencement",
+   "jlpt": null
+  },
+  "setsumei": {
+   "word": "説明",
+   "reading": "せつめい",
+   "fr": "explication",
+   "jlpt": null
+  },
+  "noberu": {
+   "word": "述べる",
+   "reading": "のべる",
+   "fr": "exprimer, énoncer, mentionner",
+   "jlpt": null
+  },
+  "habuku": {
+   "word": "省く",
+   "reading": "はぶく",
+   "fr": "omettre, supprimer, faire l'économie de",
+   "jlpt": null
+  },
+  "koutai": {
+   "word": "交代",
+   "reading": "こうたい",
+   "fr": "relève, alternance, remplacement",
+   "jlpt": null
+  },
+  "myouji": {
+   "word": "名字",
+   "reading": "みょうじ",
+   "fr": "nom de famille",
+   "jlpt": null
+  },
+  "kankei": {
+   "word": "関係",
+   "reading": "かんけい",
+   "fr": "relation, lien",
+   "jlpt": null
+  },
+  "zaisan": {
+   "word": "財産",
+   "reading": "ざいさん",
+   "fr": "patrimoine, biens",
+   "jlpt": null
+  },
+  "mitomeru": {
+   "word": "認める",
+   "reading": "みとめる",
+   "fr": "reconnaître, admettre",
+   "jlpt": null
+  },
+  "hyouban": {
+   "word": "評判",
+   "reading": "ひょうばん",
+   "fr": "réputation, renommée",
+   "jlpt": null
+  },
+  "osameru": {
+   "word": "収める",
+   "reading": "おさめる",
+   "fr": "remporter, obtenir (un succès)",
+   "jlpt": null
+  },
+  "sawaru": {
+   "word": "障る",
+   "reading": "さわる",
+   "fr": "nuire à, gêner, incommoder",
+   "jlpt": null
+  },
+  "osowaru": {
+   "word": "教わる",
+   "reading": "おそわる",
+   "fr": "recevoir un enseignement, apprendre de quelqu'un",
+   "jlpt": null
+  },
+  "shisetsu": {
+   "word": "施設",
+   "reading": "しせつ",
+   "fr": "installation, établissement",
+   "jlpt": null
+  },
+  "hanatsu": {
+   "word": "放つ",
+   "reading": "はなつ",
+   "fr": "relâcher, libérer, lancer",
+   "jlpt": null
+  },
+  "seifu": {
+   "word": "政府",
+   "reading": "せいふ",
+   "fr": "gouvernement",
+   "jlpt": null
+  },
+  "fukumu": {
+   "word": "含む",
+   "reading": "ふくむ",
+   "fr": "inclure, comprendre, contenir",
+   "jlpt": null
+  },
+  "chisetsu": {
+   "word": "稚拙",
+   "reading": "ちせつ",
+   "fr": "puéril, maladroit, naïf",
+   "jlpt": null
+  },
+  "susumeru": {
+   "word": "勧める",
+   "reading": "すすめる",
+   "fr": "recommander, conseiller",
+   "jlpt": null
+  },
+  "kireru": {
+   "word": "切れる",
+   "reading": "きれる",
+   "fr": "se couper, s'épuiser, arriver à expiration",
+   "jlpt": null
+  },
+  "gazou": {
+   "word": "画像",
+   "reading": "がぞう",
+   "fr": "image, illustration",
+   "jlpt": null
+  },
+  "kiku": {
+   "word": "利く",
+   "reading": "きく",
+   "fr": "bien fonctionner, être efficace",
+   "jlpt": null
+  },
+  "kiyou": {
+   "word": "器用",
+   "reading": "きよう",
+   "fr": "adroit, habile de ses mains",
+   "jlpt": null
+  },
+  "kibou": {
+   "word": "希望",
+   "reading": "きぼう",
+   "fr": "espoir, souhait",
+   "jlpt": null
+  },
+  "abareru": {
+   "word": "暴れる",
+   "reading": "あばれる",
+   "fr": "s'emporter, se déchaîner",
+   "jlpt": null
+  },
+  "tane": {
+   "word": "種",
+   "reading": "たね",
+   "fr": "graine, source, origine",
+   "jlpt": null
+  },
+  "kigen": {
+   "word": "機嫌",
+   "reading": "きげん",
+   "fr": "humeur, disposition",
+   "jlpt": null
+  },
+  "soushiki": {
+   "word": "総指揮",
+   "reading": "そうしき",
+   "fr": "direction générale, commandement en chef",
+   "jlpt": null
+  },
+  "semeru": {
+   "word": "責める",
+   "reading": "せめる",
+   "fr": "blâmer, reprocher, accuser",
+   "jlpt": null
+  },
+  "shosai": {
+   "word": "所載",
+   "reading": "しょさい",
+   "fr": "publication (paru dans un recueil)",
+   "jlpt": null
+  },
+  "sessuru": {
+   "word": "接する",
+   "reading": "せっする",
+   "fr": "toucher, être contigu à, entrer en contact avec",
+   "jlpt": null
+  },
+  "jijou": {
+   "word": "事情",
+   "reading": "じじょう",
+   "fr": "circonstances, raisons, situation",
+   "jlpt": null
+  },
+  "ganmen": {
+   "word": "顔面",
+   "reading": "がんめん",
+   "fr": "visage",
+   "jlpt": null
+  },
+  "nichijou": {
+   "word": "日常",
+   "reading": "にちじょう",
+   "fr": "vie quotidienne, ordinaire",
+   "jlpt": null
+  },
+  "kanshou": {
+   "word": "干渉",
+   "reading": "かんしょう",
+   "fr": "ingérence, intervention",
+   "jlpt": null
+  },
+  "sumu": {
+   "word": "済む",
+   "reading": "すむ",
+   "fr": "prendre fin, se terminer",
+   "jlpt": null
+  },
+  "etai": {
+   "word": "得体",
+   "reading": "えたい",
+   "fr": "nature réelle, identité (d'une chose inconnue)",
+   "jlpt": null
+  },
+  "shisei": {
+   "word": "姿勢",
+   "reading": "しせい",
+   "fr": "posture, attitude",
+   "jlpt": null
+  },
+  "kouzou": {
+   "word": "構造",
+   "reading": "こうぞう",
+   "fr": "structure",
+   "jlpt": null
+  },
+  "kubaru": {
+   "word": "配る",
+   "reading": "くばる",
+   "fr": "distribuer",
+   "jlpt": null
+  }
+ },
+ "grammar": {
+  "kotonaku": {
+   "pattern": "〜ことなく",
+   "level": "N3",
+   "fr": "« Sans faire… ». Verbe au dictionnaire + ことなく. Plus soutenu que 〜ずに. Ne pas confondre avec 〜ことはない (« ce n'est pas la peine de »).",
+   "examples": [
+    {
+     "ja": "迷うことなく、まっすぐ駅へ向かいました。",
+     "fr": "Sans hésiter, il est allé droit vers la gare."
+    },
+    {
+     "ja": "誰にも言うことなく、会社を辞めました。",
+     "fr": "Il a quitté son entreprise sans en parler à personne."
+    }
+   ]
+  },
+  "koto-ni-suru": {
+   "pattern": "〜ことにする",
+   "level": "N4",
+   "fr": "« Décider de… ». Verbe au dictionnaire + ことにする : une décision prise par le locuteur. Pour une décision venant de l'extérieur, on utilise 〜ことになる.",
+   "examples": [
+    {
+     "ja": "来週から毎朝走ることにしました。",
+     "fr": "J'ai décidé de courir tous les matins à partir de la semaine prochaine."
+    },
+    {
+     "ja": "今日は家で休むことにした。",
+     "fr": "J'ai décidé de me reposer à la maison aujourd'hui."
+    }
+   ]
+  },
+  "nai-you-ni": {
+   "pattern": "〜ないように",
+   "level": "N4",
+   "fr": "« Pour ne pas… / de façon à ne pas… ». Verbe au négatif + ように. Exprime un but que l'on veut éviter. Ne pas confondre avec 〜ように, qui exprime un but positif ou un souhait.",
+   "examples": [
+    {
+     "ja": "遅れないように、早く家を出ました。",
+     "fr": "Je suis parti tôt de chez moi pour ne pas être en retard."
+    },
+    {
+     "ja": "風邪をひかないように、暖かくしてください。",
+     "fr": "Habille-toi chaudement pour ne pas attraper froid, s'il te plaît."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "工房",
+      "r": "こうぼう"
+     },
+     "の",
+     {
+      "w": "朝",
+      "r": "あさ"
+     }
+    ],
+    "fr": "Le matin à l'atelier"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "静",
+         "r": "しず"
+        },
+        "か"
+       ],
+       "v": "shizuka"
+      },
+      "な",
+      {
+       "w": "朝",
+       "r": "あさ"
+      },
+      "、",
+      {
+       "w": "町",
+       "r": "まち"
+      },
+      "の",
+      {
+       "w": "小",
+       "r": "ちい"
+      },
+      "さな",
+      {
+       "w": "工房",
+       "r": "こうぼう"
+      },
+      "で、",
+      {
+       "parts": [
+        {
+         "w": "現役",
+         "r": "げんえき"
+        }
+       ],
+       "v": "genneki"
+      },
+      "の",
+      {
+       "w": "職人",
+       "r": "しょくにん"
+      },
+      "が",
+      {
+       "parts": [
+        {
+         "w": "絡",
+         "r": "から"
+        },
+        "まった"
+       ],
+       "v": "karamaru"
+      },
+      {
+       "w": "糸",
+       "r": "いと"
+      },
+      "を",
+      {
+       "w": "一本",
+       "r": "いっぽん"
+      },
+      "ずつほどいていた。"
+     ],
+     "fr": "Par un matin calme, dans le petit atelier du bourg, un artisan encore en activité démêlait un à un les fils emmêlés."
+    },
+    {
+     "ja": [
+      {
+       "w": "彼",
+       "r": "かれ"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "技",
+         "r": "わざ"
+        }
+       ],
+       "v": "waza"
+      },
+      "は",
+      {
+       "parts": [
+        {
+         "w": "器用",
+         "r": "きよう"
+        },
+        "さ"
+       ],
+       "v": "kiyou"
+      },
+      "と",
+      {
+       "w": "忍耐",
+       "r": "にんたい"
+      },
+      "で",
+      {
+       "parts": [
+        {
+         "w": "評判",
+         "r": "ひょうばん"
+        }
+       ],
+       "v": "hyouban"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "収",
+         "r": "おさ"
+        },
+        "めて"
+       ],
+       "v": "osameru"
+      },
+      "おり、",
+      {
+       "w": "遠",
+       "r": "とお"
+      },
+      "くから",
+      {
+       "parts": [
+        {
+         "w": "教",
+         "r": "おそ"
+        },
+        "わり"
+       ],
+       "v": "osowaru"
+      },
+      "に",
+      {
+       "w": "来",
+       "r": "く"
+      },
+      "る",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "もいた。"
+     ],
+     "fr": "Son savoir-faire, allié à l'adresse et à la patience, lui valait une belle réputation ; des gens venaient de loin apprendre auprès de lui."
+    },
+    {
+     "ja": [
+      {
+       "w": "彼",
+       "r": "かれ"
+      },
+      "は",
+      {
+       "w": "自分",
+       "r": "じぶん"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "名字",
+         "r": "みょうじ"
+        }
+       ],
+       "v": "myouji"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "誇",
+         "r": "ほこ"
+        },
+        "ることなく"
+       ],
+       "g": "kotonaku"
+      },
+      "、",
+      {
+       "parts": [
+        {
+         "w": "顔面",
+         "r": "がんめん"
+        }
+       ],
+       "v": "ganmen"
+      },
+      "に",
+      {
+       "w": "穏",
+       "r": "おだ"
+      },
+      "やかな",
+      {
+       "w": "笑",
+       "r": "え"
+      },
+      "みを",
+      {
+       "w": "浮",
+       "r": "う"
+      },
+      "かべるだけだった。"
+     ],
+     "fr": "Il ne se vantait jamais de son nom de famille et se contentait de sourire doucement."
+    },
+    {
+     "ja": [
+      {
+       "w": "彼",
+       "r": "かれ"
+      },
+      "にとって",
+      {
+       "parts": [
+        {
+         "w": "日常",
+         "r": "にちじょう"
+        }
+       ],
+       "v": "nichijou"
+      },
+      "は",
+      {
+       "w": "地味",
+       "r": "じみ"
+      },
+      "だったが、",
+      {
+       "w": "一日",
+       "r": "いちにち"
+      },
+      "が",
+      {
+       "parts": [
+        {
+         "w": "完結",
+         "r": "かんけつ"
+        }
+       ],
+       "v": "kanketsu"
+      },
+      "する",
+      {
+       "w": "満",
+       "r": "み"
+      },
+      "ち",
+      {
+       "w": "足",
+       "r": "た"
+      },
+      "りた",
+      {
+       "w": "時間",
+       "r": "じかん"
+      },
+      "だった。",
+      {
+       "w": "彼",
+       "r": "かれ"
+      },
+      "は",
+      {
+       "parts": [
+        {
+         "w": "贅沢",
+         "r": "ぜいたく"
+        }
+       ],
+       "v": "zeitaku"
+      },
+      "な",
+      {
+       "w": "暮",
+       "r": "く"
+      },
+      "らしにも",
+      {
+       "w": "興味",
+       "r": "きょうみ"
+      },
+      "がなかった。"
+     ],
+     "fr": "Pour lui, le quotidien était simple, mais chaque journée se terminait sur un moment comblé. Le luxe ne l'attirait pas."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "役人",
+      "r": "やくにん"
+     },
+     "の",
+     {
+      "w": "見学",
+      "r": "けんがく"
+     }
+    ],
+    "fr": "La visite du fonctionnaire"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      "ある",
+      {
+       "w": "日",
+       "r": "ひ"
+      },
+      "、",
+      {
+       "parts": [
+        {
+         "w": "政府",
+         "r": "せいふ"
+        }
+       ],
+       "v": "seifu"
+      },
+      "の",
+      {
+       "w": "役人",
+       "r": "やくにん"
+      },
+      "が",
+      {
+       "parts": [
+        {
+         "w": "施設",
+         "r": "しせつ"
+        }
+       ],
+       "v": "shisetsu"
+      },
+      "の",
+      {
+       "w": "見学",
+       "r": "けんがく"
+      },
+      "にやって",
+      {
+       "w": "来",
+       "r": "き"
+      },
+      "た。"
+     ],
+     "fr": "Un jour, un fonctionnaire du gouvernement vint visiter l'atelier."
+    },
+    {
+     "ja": [
+      {
+       "w": "役人",
+       "r": "やくにん"
+      },
+      "は",
+      {
+       "w": "工房",
+       "r": "こうぼう"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "構造",
+         "r": "こうぞう"
+        }
+       ],
+       "v": "kouzou"
+      },
+      "と",
+      {
+       "w": "道具",
+       "r": "どうぐ"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "配置",
+         "r": "はいち"
+        }
+       ],
+       "v": "haichi"
+      },
+      "を",
+      {
+       "w": "細",
+       "r": "こま"
+      },
+      "かく",
+      {
+       "w": "見",
+       "r": "み"
+      },
+      "て",
+      {
+       "w": "回",
+       "r": "まわ"
+      },
+      "り、",
+      {
+       "parts": [
+        {
+         "w": "説明",
+         "r": "せつめい"
+        }
+       ],
+       "v": "setsumei"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "述",
+         "r": "の"
+        },
+        "べた"
+       ],
+       "v": "noberu"
+      },
+      "。"
+     ],
+     "fr": "Il examina en détail la structure de l'atelier et la disposition des outils, puis exposa ses remarques."
+    },
+    {
+     "ja": [
+      {
+       "w": "役人",
+       "r": "やくにん"
+      },
+      "は「",
+      {
+       "w": "作業",
+       "r": "さぎょう"
+      },
+      "の",
+      {
+       "w": "無駄",
+       "r": "むだ"
+      },
+      "は",
+      {
+       "parts": [
+        {
+         "w": "省",
+         "r": "はぶ"
+        },
+        "く"
+       ],
+       "v": "habuku"
+      },
+      "べきだ」と",
+      {
+       "parts": [
+        {
+         "w": "示",
+         "r": "しめ"
+        },
+        "し"
+       ],
+       "v": "shimesu"
+      },
+      "、",
+      {
+       "w": "新",
+       "r": "あたら"
+      },
+      "しい",
+      {
+       "w": "手順",
+       "r": "てじゅん"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "勧",
+         "r": "すす"
+        },
+        "めた"
+       ],
+       "v": "susumeru"
+      },
+      "。"
+     ],
+     "fr": "Il déclara qu'il fallait supprimer les gestes inutiles, indiqua la voie à suivre et recommanda une nouvelle procédure."
+    },
+    {
+     "ja": [
+      {
+       "w": "職人",
+       "r": "しょくにん"
+      },
+      "は、その",
+      {
+       "w": "助言",
+       "r": "じょげん"
+      },
+      "の",
+      {
+       "w": "価値",
+       "r": "かち"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "認",
+         "r": "みと"
+        },
+        "め"
+       ],
+       "v": "mitomeru"
+      },
+      "、",
+      {
+       "w": "弟子",
+       "r": "でし"
+      },
+      "と",
+      {
+       "parts": [
+        {
+         "w": "交代",
+         "r": "こうたい"
+        }
+       ],
+       "v": "koutai"
+      },
+      "で",
+      {
+       "w": "作業",
+       "r": "さぎょう"
+      },
+      "する",
+      {
+       "w": "仕組",
+       "r": "しく"
+      },
+      "みを",
+      {
+       "parts": [
+        {
+         "w": "試",
+         "r": "ため"
+        },
+        "すことにした"
+       ],
+       "g": "koto-ni-suru"
+      },
+      "。"
+     ],
+     "fr": "L'artisan reconnut la valeur de ces conseils et décida d'essayer un système où il alterne avec son apprenti."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "弟子",
+      "r": "でし"
+     },
+     "との",
+     {
+      "w": "日々",
+      "r": "ひび"
+     }
+    ],
+    "fr": "Les jours avec l'apprenti"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "最初",
+       "r": "さいしょ"
+      },
+      "は",
+      {
+       "parts": [
+        {
+         "w": "機嫌",
+         "r": "きげん"
+        }
+       ],
+       "v": "kigen"
+      },
+      "を",
+      {
+       "w": "損",
+       "r": "そこ"
+      },
+      "ねることもあった。",
+      {
+       "w": "以前",
+       "r": "いぜん"
+      },
+      "は",
+      {
+       "w": "気",
+       "r": "き"
+      },
+      "が",
+      {
+       "w": "立",
+       "r": "た"
+      },
+      "つと",
+      {
+       "w": "道具",
+       "r": "どうぐ"
+      },
+      "を",
+      {
+       "w": "投",
+       "r": "な"
+      },
+      "げて",
+      {
+       "parts": [
+        {
+         "w": "暴",
+         "r": "あば"
+        },
+        "れる"
+       ],
+       "v": "abareru"
+      },
+      "こともあったが、",
+      {
+       "w": "今",
+       "r": "いま"
+      },
+      "はそんなことはない。"
+     ],
+     "fr": "Au début, il lui arrivait de perdre son humeur. Autrefois, quand il s'énervait, il jetait ses outils et s'emportait ; ce n'est plus le cas aujourd'hui."
+    },
+    {
+     "ja": [
+      {
+       "w": "彼",
+       "r": "かれ"
+      },
+      "はもう、",
+      {
+       "w": "自分",
+       "r": "じぶん"
+      },
+      "の",
+      {
+       "w": "失敗",
+       "r": "しっぱい"
+      },
+      "を",
+      {
+       "w": "誰",
+       "r": "だれ"
+      },
+      "かのせいにして",
+      {
+       "parts": [
+        {
+         "w": "責",
+         "r": "せ"
+        },
+        "める"
+       ],
+       "v": "semeru"
+      },
+      "ことはしなかった。",
+      {
+       "w": "作業",
+       "r": "さぎょう"
+      },
+      "の",
+      {
+       "w": "流",
+       "r": "なが"
+      },
+      "れを",
+      {
+       "parts": [
+        {
+         "w": "絞",
+         "r": "しぼ"
+        },
+        "る"
+       ],
+       "v": "shiboru"
+      },
+      "ため、",
+      {
+       "w": "不要",
+       "r": "ふよう"
+      },
+      "な",
+      {
+       "w": "工程",
+       "r": "こうてい"
+      },
+      "を",
+      {
+       "w": "一",
+       "r": "ひと"
+      },
+      "つずつ",
+      {
+       "w": "取",
+       "r": "と"
+      },
+      "り",
+      {
+       "w": "除",
+       "r": "のぞ"
+      },
+      "き、",
+      {
+       "w": "足",
+       "r": "た"
+      },
+      "りない",
+      {
+       "w": "部分",
+       "r": "ぶぶん"
+      },
+      "は",
+      {
+       "w": "道具",
+       "r": "どうぐ"
+      },
+      "で",
+      {
+       "parts": [
+        {
+         "w": "補",
+         "r": "おぎな"
+        },
+        "った"
+       ],
+       "v": "oginau"
+      },
+      "。"
+     ],
+     "fr": "Il ne reprochait plus à personne ses propres erreurs. Pour simplifier le travail, il retirait une à une les étapes superflues et comblait les manques avec des outils."
+    },
+    {
+     "ja": [
+      {
+       "w": "工房",
+       "r": "こうぼう"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "財",
+         "r": "ざい"
+        },
+        {
+         "w": "産",
+         "r": "さん"
+        }
+       ],
+       "v": "zaisan"
+      },
+      "は",
+      {
+       "w": "決",
+       "r": "けっ"
+      },
+      "して",
+      {
+       "w": "多",
+       "r": "おお"
+      },
+      "くないが、",
+      {
+       "parts": [
+        {
+         "w": "希望",
+         "r": "きぼう"
+        }
+       ],
+       "v": "kibou"
+      },
+      "は",
+      {
+       "w": "絶",
+       "r": "た"
+      },
+      "えなかった。",
+      {
+       "w": "弟子",
+       "r": "でし"
+      },
+      "が",
+      {
+       "parts": [
+        "よく",
+        {
+         "w": "利",
+         "r": "き"
+        },
+        "く"
+       ],
+       "v": "kiku"
+      },
+      {
+       "w": "新",
+       "r": "あたら"
+      },
+      "しい",
+      {
+       "w": "道具",
+       "r": "どうぐ"
+      },
+      "を",
+      {
+       "w": "持",
+       "r": "も"
+      },
+      "ってきたとき、",
+      {
+       "w": "職人",
+       "r": "しょくにん"
+      },
+      "は",
+      {
+       "parts": [
+        {
+         "w": "干渉",
+         "r": "かんしょう"
+        }
+       ],
+       "v": "kanshou"
+      },
+      "せず、",
+      {
+       "parts": [
+        {
+         "w": "静",
+         "r": "しず"
+        },
+        "かに"
+       ],
+       "v": "shizuka"
+      },
+      {
+       "w": "見",
+       "r": "み"
+      },
+      {
+       "w": "守",
+       "r": "まも"
+      },
+      "った。"
+     ],
+     "fr": "Le patrimoine de l'atelier n'était pas grand, mais l'espoir ne le quittait jamais. Lorsque l'apprenti apporta un outil nouveau et très pratique, l'artisan le laissa faire sans intervenir et le regarda en silence."
+    },
+    {
+     "ja": [
+      "「",
+      {
+       "parts": [
+        {
+         "w": "得体",
+         "r": "えたい"
+        }
+       ],
+       "v": "etai"
+      },
+      "の",
+      {
+       "w": "知",
+       "r": "し"
+      },
+      "れない",
+      {
+       "w": "道具",
+       "r": "どうぐ"
+      },
+      "だが、",
+      {
+       "w": "使",
+       "r": "つか"
+      },
+      "ってみよう」と",
+      {
+       "w": "彼",
+       "r": "かれ"
+      },
+      "は",
+      {
+       "w": "言",
+       "r": "い"
+      },
+      "った。",
+      {
+       "w": "道具",
+       "r": "どうぐ"
+      },
+      "は",
+      {
+       "w": "作業台",
+       "r": "さぎょうだい"
+      },
+      "に",
+      {
+       "parts": [
+        {
+         "w": "接",
+         "r": "せっ"
+        },
+        "する"
+       ],
+       "v": "sessuru"
+      },
+      "ように",
+      {
+       "w": "置",
+       "r": "お"
+      },
+      "き、",
+      {
+       "w": "埃",
+       "r": "ほこり"
+      },
+      "が",
+      {
+       "w": "精度",
+       "r": "せいど"
+      },
+      "に",
+      {
+       "parts": [
+        {
+         "w": "障",
+         "r": "さわ"
+        },
+        "らないように"
+       ],
+       "v": "sawaru",
+       "g": "nai-you-ni"
+      },
+      {
+       "w": "蓋",
+       "r": "ふた"
+      },
+      "をかぶせた。"
+     ],
+     "fr": "« C'est un outil d'une nature étrange, mais essayons-le », dit-il. Il le posa contre l'établi et couvrit le tout pour que la poussière ne nuise pas à la précision."
+    },
+    {
+     "ja": [
+      {
+       "w": "散",
+       "r": "ち"
+      },
+      "らかって",
+      {
+       "parts": [
+        {
+         "w": "乱",
+         "r": "みだ"
+        },
+        "れていた"
+       ],
+       "v": "midareru"
+      },
+      {
+       "w": "道具箱",
+       "r": "どうぐばこ"
+      },
+      "を",
+      {
+       "w": "整",
+       "r": "ととの"
+      },
+      "えると、",
+      {
+       "parts": [
+        {
+         "w": "姿勢",
+         "r": "しせい"
+        }
+       ],
+       "v": "shisei"
+      },
+      "も",
+      {
+       "w": "自然",
+       "r": "しぜん"
+      },
+      "と",
+      {
+       "w": "正",
+       "r": "ただ"
+      },
+      "された。",
+      {
+       "w": "作業",
+       "r": "さぎょう"
+      },
+      "の",
+      {
+       "w": "記録",
+       "r": "きろく"
+      },
+      "は",
+      {
+       "parts": [
+        {
+         "w": "画像",
+         "r": "がぞう"
+        }
+       ],
+       "v": "gazou"
+      },
+      "と",
+      {
+       "w": "共",
+       "r": "とも"
+      },
+      "に",
+      {
+       "w": "冊子",
+       "r": "さっし"
+      },
+      "に",
+      {
+       "parts": [
+        {
+         "w": "所載",
+         "r": "しょさい"
+        }
+       ],
+       "v": "shosai"
+      },
+      "され、",
+      {
+       "w": "町",
+       "r": "まち"
+      },
+      "の",
+      {
+       "w": "人々",
+       "r": "ひとびと"
+      },
+      "に",
+      {
+       "parts": [
+        {
+         "w": "配",
+         "r": "くば"
+        },
+        "られた"
+       ],
+       "v": "kubaru"
+      },
+      "。"
+     ],
+     "fr": "En rangeant la boîte à outils, qui était en désordre, sa posture de travail se redressa d'elle-même. Le compte rendu du travail fut publié en brochure, avec des images, et distribué aux habitants."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "春",
+      "r": "はる"
+     },
+     "の",
+     {
+      "w": "祝",
+      "r": "いわ"
+     },
+     "い"
+    ],
+    "fr": "La fête du printemps"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "長",
+       "r": "なが"
+      },
+      "い",
+      {
+       "w": "冬",
+       "r": "ふゆ"
+      },
+      "が",
+      {
+       "parts": [
+        {
+         "w": "済",
+         "r": "す"
+        },
+        "み"
+       ],
+       "v": "sumu"
+      },
+      "、",
+      {
+       "w": "春",
+       "r": "はる"
+      },
+      "が",
+      {
+       "w": "来",
+       "r": "き"
+      },
+      "た。",
+      {
+       "w": "春",
+       "r": "はる"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "祝",
+         "r": "いわ"
+        },
+        "い"
+       ],
+       "v": "iwai"
+      },
+      "には、",
+      {
+       "w": "町",
+       "r": "まち"
+      },
+      "の",
+      {
+       "w": "人々",
+       "r": "ひとびと"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "含",
+         "r": "ふく"
+        },
+        "む"
+       ],
+       "v": "fukumu"
+      },
+      {
+       "w": "大勢",
+       "r": "おおぜい"
+      },
+      "が",
+      {
+       "w": "工房",
+       "r": "こうぼう"
+      },
+      "に",
+      {
+       "w": "集",
+       "r": "あつ"
+      },
+      "まった。"
+     ],
+     "fr": "Le long hiver prit fin et le printemps arriva. Pour la fête du printemps, une grande foule, habitants de la ville compris, se rassembla à l'atelier."
+    },
+    {
+     "ja": [
+      {
+       "w": "祭",
+       "r": "まつ"
+      },
+      "りの",
+      {
+       "parts": [
+        {
+         "w": "総",
+         "r": "そう"
+        },
+        {
+         "w": "指揮",
+         "r": "しき"
+        }
+       ],
+       "v": "soushiki"
+      },
+      "は、まだ",
+      {
+       "parts": [
+        {
+         "w": "稚拙",
+         "r": "ちせつ"
+        }
+       ],
+       "v": "chisetsu"
+      },
+      "な",
+      {
+       "w": "手",
+       "r": "て"
+      },
+      "つきの",
+      {
+       "w": "弟子",
+       "r": "でし"
+      },
+      "が",
+      {
+       "w": "担",
+       "r": "にな"
+      },
+      "った。",
+      {
+       "w": "糸",
+       "r": "いと"
+      },
+      "が",
+      {
+       "parts": [
+        {
+         "w": "切",
+         "r": "き"
+        },
+        "れそう"
+       ],
+       "v": "kireru"
+      },
+      "な",
+      {
+       "w": "場面",
+       "r": "ばめん"
+      },
+      "もあったが、",
+      {
+       "w": "皆",
+       "r": "みな"
+      },
+      "で",
+      {
+       "w": "支",
+       "r": "ささ"
+      },
+      "え",
+      {
+       "w": "合",
+       "r": "あ"
+      },
+      "い、",
+      {
+       "w": "職人",
+       "r": "しょくにん"
+      },
+      "と",
+      {
+       "w": "町",
+       "r": "まち"
+      },
+      "の",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "との",
+      {
+       "parts": [
+        {
+         "w": "関",
+         "r": "かん"
+        },
+        {
+         "w": "係",
+         "r": "けい"
+        }
+       ],
+       "v": "kankei"
+      },
+      "はさらに",
+      {
+       "w": "深",
+       "r": "ふか"
+      },
+      "まった。"
+     ],
+     "fr": "La direction générale de la fête fut confiée à un apprenti encore maladroit. Le fil faillit casser à plusieurs reprises, mais tous s'entraidèrent, et les liens entre l'artisan et les habitants se renforcèrent."
+    },
+    {
+     "ja": [
+      {
+       "w": "弟子",
+       "r": "でし"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "事情",
+         "r": "じじょう"
+        }
+       ],
+       "v": "jijou"
+      },
+      "に",
+      {
+       "w": "耳",
+       "r": "みみ"
+      },
+      "を",
+      {
+       "w": "傾",
+       "r": "かたむ"
+      },
+      "け、",
+      {
+       "w": "迷",
+       "r": "まよ"
+      },
+      "いを",
+      {
+       "parts": [
+        {
+         "w": "放",
+         "r": "はな"
+        },
+        "つ"
+       ],
+       "v": "hanatsu"
+      },
+      "よう",
+      {
+       "w": "励",
+       "r": "はげ"
+      },
+      "ました。「その",
+      {
+       "w": "仕事",
+       "r": "しごと"
+      },
+      "が",
+      {
+       "w": "次",
+       "r": "つぎ"
+      },
+      "の",
+      {
+       "w": "職人",
+       "r": "しょくにん"
+      },
+      "を",
+      {
+       "w": "育",
+       "r": "そだ"
+      },
+      "てる",
+      {
+       "parts": [
+        {
+         "w": "種",
+         "r": "たね"
+        }
+       ],
+       "v": "tane"
+      },
+      "になるのです」と",
+      {
+       "w": "職人",
+       "r": "しょくにん"
+      },
+      "は",
+      {
+       "w": "語",
+       "r": "かた"
+      },
+      "った。"
+     ],
+     "fr": "Il écouta les soucis de son apprenti et l'encouragea à laisser partir ses doutes. « Ton travail deviendra la graine qui formera les artisans de demain », dit l'artisan."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": [
+    {
+     "w": "職人",
+     "r": "しょくにん"
+    },
+    "は",
+    {
+     "w": "弟子",
+     "r": "でし"
+    },
+    "と",
+    {
+     "w": "何",
+     "r": "なに"
+    },
+    "をすることにしましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "道具",
+      "r": "どうぐ"
+     },
+     "を",
+     {
+      "w": "全部",
+      "r": "ぜんぶ"
+     },
+     {
+      "w": "捨",
+      "r": "す"
+     },
+     "てる"
+    ],
+    [
+     {
+      "w": "作業",
+      "r": "さぎょう"
+     },
+     "を",
+     {
+      "w": "交代",
+      "r": "こうたい"
+     },
+     "でする",
+     {
+      "w": "仕組",
+      "r": "しく"
+     },
+     "みを",
+     {
+      "w": "試",
+      "r": "ため"
+     },
+     "す"
+    ],
+    [
+     {
+      "w": "工房",
+      "r": "こうぼう"
+     },
+     "を",
+     {
+      "w": "閉",
+      "r": "し"
+     },
+     "める"
+    ]
+   ],
+   "answer": 1,
+   "fr": "Qu'ont-ils décidé ? D'essayer un système où ils travaillent à tour de rôle : « 弟子と交代で作業する仕組みを試すことにした »."
+  },
+  {
+   "q": [
+    {
+     "w": "役人",
+     "r": "やくにん"
+    },
+    "は",
+    {
+     "w": "何",
+     "r": "なに"
+    },
+    "を",
+    {
+     "w": "勧",
+     "r": "すす"
+    },
+    "めましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "無駄",
+      "r": "むだ"
+     },
+     "な",
+     {
+      "w": "作業",
+      "r": "さぎょう"
+     },
+     "を",
+     {
+      "w": "省",
+      "r": "はぶ"
+     },
+     "くこと"
+    ],
+    [
+     {
+      "w": "工房",
+      "r": "こうぼう"
+     },
+     "を",
+     {
+      "w": "大",
+      "r": "おお"
+     },
+     "きくすること"
+    ],
+    [
+     {
+      "w": "道具",
+      "r": "どうぐ"
+     },
+     "を",
+     {
+      "w": "増",
+      "r": "ふ"
+     },
+     "やすこと"
+    ]
+   ],
+   "answer": 0,
+   "fr": "Que recommande-t-il ? De supprimer les gestes inutiles : « 作業の無駄は省くべきだ »."
+  },
+  {
+   "q": [
+    {
+     "w": "以前",
+     "r": "いぜん"
+    },
+    "、",
+    {
+     "w": "職人",
+     "r": "しょくにん"
+    },
+    "は",
+    {
+     "w": "気",
+     "r": "き"
+    },
+    "が",
+    {
+     "w": "立",
+     "r": "た"
+    },
+    "つとどうしましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "道具",
+      "r": "どうぐ"
+     },
+     "を",
+     {
+      "w": "投",
+      "r": "な"
+     },
+     "げて",
+     {
+      "w": "暴",
+      "r": "あば"
+     },
+     "れることもあった"
+    ],
+    [
+     {
+      "w": "静",
+      "r": "しず"
+     },
+     "かに",
+     {
+      "w": "座",
+      "r": "すわ"
+     },
+     "った"
+    ],
+    [
+     {
+      "w": "仕事",
+      "r": "しごと"
+     },
+     "を",
+     {
+      "w": "休",
+      "r": "やす"
+     },
+     "んだ"
+    ]
+   ],
+   "answer": 0,
+   "fr": "Quand il était énervé, il lui arrivait de jeter ses outils et de s'emporter : « 道具を投げて暴れることもあった »."
+  }
+ ]
+}

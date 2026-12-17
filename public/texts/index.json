@@ -24,6 +24,18 @@
   "questionCount": 4
  },
  {
+  "id": "kanji-liste-01",
+  "title": {
+   "ja": "漢字の文章",
+   "fr": "Un texte avec la liste de kanji"
+  },
+  "level": "N2",
+  "description": "Un récit d'atelier qui réunit une cinquantaine de kanji et de mots de la liste, avec vocabulaire, grammaire et quiz.",
+  "vocabCount": 51,
+  "paragraphCount": 16,
+  "questionCount": 3
+ },
+ {
   "id": "kyoto-weekend-01",
   "title": {
    "ja": "京都で過ごした週末",
