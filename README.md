@@ -44,6 +44,7 @@ content/            textes sources, écrits avec le balisage ci-dessous
 public/texts/       JSON finaux générés (lus par l'app) + index.json (bibliothèque)
 schema/             schéma JSON du format final
 docs/prompt-llm.md  prompt universel pour générer un texte avec n'importe quel LLM
+docs/pocketbase-api.md  guide du PocketBase partagé (comptes, API, règles) pour un LLM ou un autre projet
 scripts/            build-texts.ts (balisage → JSON), validate.ts
 src/                l'app Preact (components/, lib/ : markup.ts, compile.ts, import.ts…)
 ```
