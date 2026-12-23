@@ -7,16 +7,22 @@ et option WaniKani.
 ```bash
 npm install
 npm run dev        # compile les textes puis lance le serveur (http://localhost:5173)
+npm test           # tests (synchro, fusion, import, statistiques), lancés aussi avant chaque publication
 npm run build      # textes → validation → TypeScript → dist/
 ```
 
 ## Fonctionnalités
 - **Furigana** : tous · seulement le vocabulaire · kanji non appris (WaniKani) · aucun.
-  Quand une lecture est masquée, toucher le kanji l'affiche.
+  Quand une lecture est masquée, toucher le kanji l'affiche (dans la fiche pour un mot ou un passage de grammaire).
 - **Mots soulignés** (rouge) → fiche : lecture, sens, 🔊.
 - **Passages surlignés** (bleu) → point de grammaire avec explication et exemples.
 - **Traduction** cachée par paragraphe (ou « Tout traduire »).
-- **🔊 Audio** : synthèse vocale japonaise du navigateur, vitesse réglable.
+- **🔊 Audio** : synthèse vocale japonaise du navigateur, vitesse réglable. Le bouton ▶ de la barre lit la suite
+  du texte en continu, en défilant.
+- **À relire** : 5 paragraphes déjà lus, choisis pour leurs mots et leur grammaire peu vus. Un paragraphe revient
+  après 2, 7, 21 puis 60 jours (`src/lib/review.ts`).
+- **Filtre par niveau** dans la bibliothèque et, avec WaniKani, part des kanji connus de chaque texte.
+- **Fiches kanji** (page Statistiques) : lectures, sens, tracé et mots des textes, pour tous les jōyō.
 - **Questions de compréhension** en fin de texte (QCM en japonais avec furigana), corrigées tout de suite
   avec une explication ; le dernier score s'affiche dans la bibliothèque.
 - **Reprise de lecture** : l'app revient au paragraphe où tu t'étais arrêté, et la bibliothèque montre
@@ -28,12 +34,13 @@ npm run build      # textes → validation → TypeScript → dist/
 - **Importer un texte d'un LLM** (bouton « ＋ Importer » de la bibliothèque) : copie un prompt prêt à
   l'emploi (niveau, sujet, longueur), colle la réponse de n'importe quel LLM, l'app la vérifie et
   l'ajoute à la bibliothèque. En cas d'erreur, « Copier une demande de correction » à renvoyer au LLM.
-  Les textes importés restent dans le navigateur (sauvegarde / restauration en .json).
+  Les textes importés restent dans le navigateur. La sauvegarde .json contient les textes, la progression et les réglages.
 - **Thème** clair, sombre ou automatique (suit le système), bouton ☾ rapide dans la bibliothèque.
 - Réglages et progression sauvegardés dans le navigateur (localStorage).
-- **Compte et synchro** (facultatif) : bouton « Se connecter » dans la barre du haut. Création de compte
-  ou connexion par email et mot de passe. Textes importés, progression, paragraphes validés et réglages sont
-  liés au compte et synchronisés entre appareils (fusion par clé, la version la plus récente gagne).
+- **Compte et synchro** (facultatif) : bouton « Se connecter » dans la barre du haut. Connexion par email et mot de passe. Textes importés, progression, paragraphes validés et réglages sont
+  liés au compte et synchronisés entre appareils (fusion élément par élément : deux appareils
+  qui changent des choses différentes gardent tout). La session se renouvelle seule ; si elle expire, l'app redemande
+  le mot de passe sans toucher aux données.
   À la déconnexion, ces données sont envoyées au compte puis retirées de l'appareil. Sans compte, rien ne
   quitte l'appareil.
   Le serveur est un PocketBase auto-hébergé sur `https://pb.bia.is` (voir [`server/README.md`](server/README.md)).
@@ -41,11 +48,13 @@ npm run build      # textes → validation → TypeScript → dist/
 ## Organisation
 ```
 content/            textes sources, écrits avec le balisage ci-dessous
+public/kanji/       fiches kanji : reference.json et strokes.json (scripts/build-kanji.py), words.json (à chaque build)
 public/texts/       JSON finaux générés (lus par l'app) + index.json (bibliothèque)
 schema/             schéma JSON du format final
 docs/prompt-llm.md  prompt universel pour générer un texte avec n'importe quel LLM
 docs/pocketbase-api.md  guide du PocketBase partagé (comptes, API, règles) pour un LLM ou un autre projet
 scripts/            build-texts.ts (balisage → JSON), validate.ts
+tests/              tests Vitest
 src/                l'app Preact (components/, lib/ : markup.ts, compile.ts, import.ts…)
 ```
 

@@ -4,11 +4,16 @@
  * Les dictionnaires (kanji, mots, grammaire) ne sont pas stockés : ils sont calculés à partir
  * des paragraphes cochés « lu », donc ils restent cohérents si on décoche un paragraphe.
  */
-import { get, set, getRaw, useStored } from './store';
+import { get, set, useStored } from './store';
 import { isLink, type Piece, type Text } from './types';
 
-/** gram : pour chaque point de grammaire, nombre de paragraphes cochés ce jour-là qui le contiennent */
-export interface Day { min: number; checks: number; texts: Record<string, number>; gram?: Record<string, number> }
+/**
+ * paras : paragraphes cochés ou relus ce jour-là (« texte/index » → heure). Heure négative : coche annulée.
+ * checks et gram : anciens compteurs, gardés pour les jours enregistrés avant `paras`.
+ */
+export interface Day {
+  min: number; checks: number; texts: Record<string, number>; gram?: Record<string, number>; paras?: Record<string, number>;
+}
 export interface QuizAttempt { textId: string; at: number; score: number; total: number; answers: boolean[] }
 export interface WkSnap { at: number; level: number; guru: number }
 export interface Activity { days: Record<string, Day>; quiz: QuizAttempt[]; wk: WkSnap[] }
@@ -43,18 +48,30 @@ export function addMinutes(textId: string, min: number): void {
   set(KEY, a);
 }
 
-/** Un paragraphe vient d'être coché « lu » ; grammar = points de grammaire présents dans ce paragraphe */
-export function recordCheck(grammar: string[] = []): void {
+/** Des paragraphes viennent d'être cochés « lu » ou relus. Un paragraphe compte une seule fois par jour. */
+export function recordChecks(textId: string, paras: number[]): void {
+  if (!paras.length) return;
   const a = getActivity();
   const d = today(a);
-  d.checks += 1;
-  if (grammar.length) {
-    d.gram = { ...(d.gram ?? {}) };
-    for (const g of new Set(grammar)) d.gram[g] = (d.gram[g] ?? 0) + 1;
-  }
+  d.paras = { ...d.paras };
+  for (const p of paras) d.paras[`${textId}/${p}`] = Date.now();
   a.days[dayKey()] = d;
   set(KEY, a);
 }
+
+/** Coche annulée : le paragraphe ne compte plus pour aujourd'hui (les autres jours ne changent pas) */
+export function undoCheck(textId: string, p: number): void {
+  const a = getActivity();
+  const d = a.days[dayKey()];
+  const k = `${textId}/${p}`;
+  if (!d?.paras?.[k]) return;
+  d.paras = { ...d.paras, [k]: -Date.now() };
+  set(KEY, a);
+}
+
+/** Nombre de paragraphes lus un jour donné */
+export const dayChecks = (d: Day | undefined): number =>
+  d ? d.checks + Object.values(d.paras ?? {}).filter(t => t > 0).length : 0;
 
 export function recordQuiz(att: QuizAttempt): void {
   const a = getActivity();
@@ -71,23 +88,32 @@ export function recordWk(level: number, guru: number): void {
   set(KEY, a);
 }
 
+/** Ordre fixe : deux appareils à jour ont exactement le même journal */
+const sortKeys = <T,>(o: Record<string, T>): Record<string, T> =>
+  Object.fromEntries(Object.entries(o).sort(([x], [y]) => (x < y ? -1 : 1)));
+
 /** Fusion de deux journaux : jours et textes gardent le plus grand total, historiques en union */
 export function mergeActivity(a: Activity, b: Activity): Activity {
-  const days: Record<string, Day> = { ...a.days };
+  const merged: Record<string, Day> = { ...a.days };
   for (const [k, d] of Object.entries(b.days)) {
-    const o = days[k];
-    if (!o) { days[k] = d; continue; }
+    const o = merged[k];
+    if (!o) { merged[k] = d; continue; }
     const texts: Record<string, number> = { ...o.texts };
     for (const [t, m] of Object.entries(d.texts)) texts[t] = Math.max(texts[t] ?? 0, m);
     const gram: Record<string, number> = { ...(o.gram ?? {}) };
     for (const [g, n] of Object.entries(d.gram ?? {})) gram[g] = Math.max(gram[g] ?? 0, n);
-    days[k] = {
-      min: Object.values(texts).reduce((s, m) => s + m, 0),
+    // le dernier geste (coché ou annulé) gagne
+    const paras: Record<string, number> = { ...(o.paras ?? {}) };
+    for (const [p, t] of Object.entries(d.paras ?? {})) if (Math.abs(t) > Math.abs(paras[p] ?? 0)) paras[p] = t;
+    merged[k] = {
+      min: Object.values(sortKeys(texts)).reduce((s, m) => s + m, 0),
       checks: Math.max(o.checks, d.checks),
-      texts,
-      gram,
+      texts: sortKeys(texts),
+      ...(Object.keys(gram).length ? { gram: sortKeys(gram) } : {}),
+      ...(Object.keys(paras).length ? { paras: sortKeys(paras) } : {}),
     };
   }
+  const days = sortKeys(merged);
   const quizMap = new Map<string, QuizAttempt>();
   for (const q of [...a.quiz, ...b.quiz]) quizMap.set(`${q.textId}@${q.at}`, q);
   const wkMap = new Map<number, WkSnap>();
@@ -99,16 +125,10 @@ export function mergeActivity(a: Activity, b: Activity): Activity {
   };
 }
 
-/** Appelé par la synchro : fusionne la valeur distante avec la locale, sans effacer l'une ou l'autre */
-export function mergeRemoteActivity(remoteRaw: string): void {
-  const localRaw = getRaw(KEY);
-  let remote: Partial<Activity>;
-  try { remote = JSON.parse(remoteRaw); } catch { return; }
-  let local: Partial<Activity> = {};
-  try { local = localRaw ? JSON.parse(localRaw) : {}; } catch { /* locale illisible : on prend la distante */ }
-  const merged = mergeActivity(normalize(local), normalize(remote));
-  const json = JSON.stringify(merged);
-  if (json !== localRaw) set(KEY, merged);
+/** Fusion des valeurs JSON brutes, pour la synchro. Un journal illisible est ignoré. */
+export function mergeActivityRaw(localRaw: string, remoteRaw: string): string {
+  const parse = (raw: string): Partial<Activity> | null => { try { return JSON.parse(raw); } catch { return null; } };
+  return JSON.stringify(mergeActivity(normalize(parse(localRaw)), normalize(parse(remoteRaw))));
 }
 
 // ===== Dictionnaires (calculés à partir des paragraphes cochés) =====

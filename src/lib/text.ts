@@ -10,6 +10,9 @@ const pieceKana = (p: Piece) => typeof p === 'string' ? p : p.r;
 export const plain = (segs: Segment[]) =>
   segs.map(s => typeof s === 'object' && 'parts' in s ? s.parts.map(pieceText).join('') : pieceText(s)).join('');
 
+/** « 雨[あめ]が » → « 雨が » : certains LLM balisent aussi les exemples de grammaire, écrits sans furigana */
+export const stripReadings = (s: string) => s.replace(/\[[^\]]*\]/g, '');
+
 /** Texte entièrement en kana — donne une prononciation fiable à la synthèse vocale */
 export const kana = (segs: Segment[]) =>
   segs.map(s => typeof s === 'object' && 'parts' in s ? s.parts.map(pieceKana).join('') : pieceKana(s)).join('');

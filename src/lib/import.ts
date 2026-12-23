@@ -6,7 +6,9 @@ import promptTemplate from '../../docs/prompt-llm.md?raw';
 import existingTemplate from '../../docs/prompt-llm-texte-existant.md?raw';
 import { checkSourceShape, compileText, validateText, estimateLevel, libraryEntry, ID_RE, type Report, type SourceText } from './compile';
 import type { LibraryEntry, Text } from './types';
-import { get, set, useStored } from './store';
+import { DEFAULT_SETTINGS, get, getEntry, set, setEntry, useStored } from './store';
+import { mergeActivityRaw } from './activity';
+import { isItemKey, mergeItems, type Entry } from './merge';
 
 // ===== Prompt =====
 export interface PromptOptions { level: string; subject: string; length: string; words?: string; grammar?: string }
@@ -66,8 +68,8 @@ export const EXAMPLE_TEXT = `{
       "pattern": "〜ている", "level": "N5",
       "fr": "Action en cours ou état qui dure : « est en train de » ou « est ».",
       "examples": [
-        { "ja": "雨[あめ]が降[ふ]っています。", "fr": "Il pleut." },
-        { "ja": "本[ほん]を読[よ]んでいます。", "fr": "Il lit un livre." }
+        { "ja": "雨が降っています。", "fr": "Il pleut." },
+        { "ja": "本を読んでいます。", "fr": "Il lit un livre." }
       ]
     }
   },
@@ -197,10 +199,26 @@ export const importedEntries = (): LibraryEntry[] =>
   getImported().map(t => ({ ...libraryEntry(t), imported: true })).reverse();
 
 // ===== Sauvegarde =====
-export const backupJson = () => JSON.stringify({ shiori: 1, texts: getImported() }, null, 1);
+/** Textes importés, plus la progression (validations, positions, quiz, statistiques) et les réglages */
+const PROGRESS_KEYS = ['settings', 'read', 'positions', 'quiz', 'validated', 'activity'];
 
-/** Restaure une sauvegarde : ajoute ou remplace chaque texte. Renvoie le nombre de textes restaurés. */
-export function restoreBackup(raw: string, builtinIds: string[] = []): number {
+export const backupJson = () => JSON.stringify({
+  shiori: 2,
+  texts: getImported(),
+  progress: Object.fromEntries(PROGRESS_KEYS.flatMap(k => { const e = getEntry(k); return e ? [[k, e]] : []; })),
+}, null, 1);
+
+const isEntry = (e: unknown): e is Entry => {
+  const o = e as Entry | null;
+  if (typeof o?.v !== 'string' || typeof o.t !== 'number') return false;
+  try { return JSON.parse(o.v) !== null; } catch { return false; }
+};
+
+/**
+ * Restaure une sauvegarde : ajoute ou remplace chaque texte, et fusionne la progression avec celle de l'appareil
+ * (la plus récente gagne). Renvoie ce qui a été restauré.
+ */
+export function restoreBackup(raw: string, builtinIds: string[] = []): { texts: number; progress: boolean } {
   const data = JSON.parse(raw);
   const texts: Text[] = Array.isArray(data?.texts) ? data.texts : [];
   let n = 0;
@@ -208,5 +226,15 @@ export function restoreBackup(raw: string, builtinIds: string[] = []): number {
     if (!t?.id || builtinIds.includes(t.id) || validateText(t).errors.length) continue;
     if (saveImported(t)) n++;
   }
-  return n;
+  let progress = false;
+  for (const key of PROGRESS_KEYS) {
+    const saved = data?.progress?.[key];
+    if (!isEntry(saved)) continue;
+    const local = getEntry(key);
+    setEntry(key, isItemKey(key)
+      ? mergeItems(key, local ?? { v: 'null', t: 0 }, saved, key === 'settings' ? { ...DEFAULT_SETTINGS } : {})
+      : { v: mergeActivityRaw(local?.v ?? 'null', saved.v), t: Date.now() });
+    progress = true;
+  }
+  return { texts: n, progress };
 }

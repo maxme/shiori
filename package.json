@@ -7,6 +7,7 @@
     "dev": "npm run texts && vite",
     "texts": "tsx scripts/build-texts.ts",
     "validate": "tsx scripts/validate.ts",
+    "test": "vitest run",
     "build": "npm run texts && npm run validate && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
@@ -18,6 +19,7 @@
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }

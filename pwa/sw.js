@@ -4,6 +4,9 @@
 const BUILD = '__BUILD__';
 const CACHE = 'shiori-' + BUILD;
 const FONTS = 'shiori-fonts';
+// Référence des kanji (2 Mo) : gardée d'un déploiement à l'autre, retéléchargée seulement si elle change
+const KANJI = 'shiori-kanji-__KANJI__';
+const KANJI_FILES = ['kanji/reference.json', 'kanji/strokes.json'];
 
 const assetsIn = html => [...html.matchAll(/(?:src|href)="\.?\/?(assets\/[^"]+)"/g)].map(m => m[1]);
 
@@ -20,8 +23,11 @@ self.addEventListener('install', event => {
       ...assetsIn(html),
       'manifest.webmanifest', 'manifest-dark.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
       ...list.map(t => `texts/${encodeURIComponent(t.id)}.json`),
-      'kanji/data.json', 'kanji/strokes.json',
+      'kanji/words.json',
     ]);
+    const kanji = await caches.open(KANJI);
+    for (const f of KANJI_FILES)
+      if (!await kanji.match(f)) await kanji.add(new Request(f, { cache: 'no-cache' }));
     await self.skipWaiting();
   })());
 });
@@ -29,7 +35,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     for (const key of await caches.keys())
-      if (key !== CACHE && key !== FONTS) await caches.delete(key);
+      if (key !== CACHE && key !== FONTS && key !== KANJI) await caches.delete(key);
     await self.clients.claim();
   })());
 });
@@ -37,7 +43,7 @@ self.addEventListener('activate', event => {
 /** Réponse en cache tout de suite, mise à jour en arrière-plan */
 async function staleWhileRevalidate(cacheName, request) {
   const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
+  const cached = await cache.match(request, { ignoreVary: true });
   const network = fetch(request).then(res => {
     if (res.ok || res.type === 'opaque') cache.put(request, res.clone());
     return res;
@@ -67,6 +73,18 @@ self.addEventListener('fetch', event => {
       } catch {
         return (await caches.match('./')) || Response.error();
       }
+    })());
+    return;
+  }
+
+  if (KANJI_FILES.some(f => url.href === new URL(f, self.registration.scope).href)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(KANJI);
+      const cached = await cache.match(request, { ignoreVary: true });
+      if (cached) return cached;
+      const res = await fetch(request);
+      if (res.ok) cache.put(request, res.clone());
+      return res;
     })());
     return;
   }

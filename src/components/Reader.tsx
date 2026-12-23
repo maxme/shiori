@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState, useCallback, useRef } from 'preact/hooks';
-import type { Text, Paragraph as P } from '../lib/types';
+import type { Text } from '../lib/types';
 import { loadText, plain } from '../lib/text';
 import { useSettings, useReadTexts, usePositions, useValidated, get, set, type FuriganaMode, type Position } from '../lib/store';
 import { useWanikani, knownKanji } from '../lib/wanikani';
 import { speak, stopSpeaking, ttsAvailable } from '../lib/tts';
 import { JaText, type Selection } from './JaText';
-import { Sheet } from './Sheet';
+import { EntrySheet } from './EntrySheet';
+import { Paragraph, PlayIcon, StopIcon } from './Paragraph';
 import { Quiz } from './Quiz';
-import { addMinutes, recordCheck } from '../lib/activity';
+import { addMinutes, recordChecks, undoCheck } from '../lib/activity';
 
 const MODES: { id: FuriganaMode; label: string }[] = [
   { id: 'all', label: 'Tous' },
@@ -26,7 +27,11 @@ export function Reader({ id, para }: { id: string; para?: number }) {
   const [readTexts, setReadTexts] = useReadTexts();
   const [sel, setSel] = useState<Selection | null>(null);
   const [revealAll, setRevealAll] = useState(settings.translations === 'shown');
-  const [speaking, setSpeaking] = useState<string | null>(null);
+  const [speaking, setSpeaking] = useState<number | null>(null); // paragraphe lu à voix haute
+  const [auto, setAuto] = useState(false); // lecture en continu
+  const autoRef = useRef(false);
+  const rate = useRef(settings.ttsRate);
+  rate.current = settings.ttsRate; // la vitesse peut changer pendant la lecture en continu
   const [positions, setPositions] = usePositions();
   const [validated, setValidated] = useValidated();
   const [resumed, setResumed] = useState<number | null>(null);
@@ -100,6 +105,14 @@ export function Reader({ id, para }: { id: string; para?: number }) {
       document.removeEventListener('visibilitychange', onVis);
     };
   }, [text]);
+  // Lecture en continu : l'écran reste allumé, sinon le téléphone se met en veille et coupe la voix
+  useEffect(() => {
+    if (!auto || !('wakeLock' in navigator)) return;
+    let lock: WakeLockSentinel | null = null;
+    let ended = false;
+    navigator.wakeLock.request('screen').then(l => { if (ended) void l.release(); else lock = l; }, () => {});
+    return () => { ended = true; void lock?.release(); };
+  }, [auto]);
   const known = useMemo(() => knownKanji(wk), [wk]);
   const close = useCallback(() => setSel(null), []);
 
@@ -107,14 +120,28 @@ export function Reader({ id, para }: { id: string; para?: number }) {
   if (!text) return <div class="page"><p class="muted">Chargement…</p></div>;
 
   const mode = settings.furigana === 'unknown' && !wk.syncedAt ? 'all' : settings.furigana;
-  const say = (key: string, s: string) => {
-    if (speaking === key) { stopSpeaking(); setSpeaking(null); return; }
-    setSpeaking(key);
-    speak(s, settings.ttsRate, () => setSpeaking(k => (k === key ? null : k)));
-  };
   const isRead = readTexts.includes(text.id);
   const offsets: number[] = [];
   const paraCount = text.sections.reduce((n, sec) => { offsets.push(n); return n + sec.paragraphs.length; }, 0);
+
+  const allParas = text.sections.flatMap(sec => sec.paragraphs);
+  const stop = () => { autoRef.current = false; setAuto(false); setSpeaking(null); stopSpeaking(); };
+  /** Lit le paragraphe i ; en lecture continue, défile jusqu'à lui puis enchaîne sur le suivant */
+  const play = (i: number) => {
+    if (i >= allParas.length) { stop(); return; }
+    stopSpeaking();
+    setSpeaking(i);
+    if (autoRef.current) scrollToPara(i);
+    speak(plain(allParas[i].ja), rate.current, ok => {
+      if (ok && autoRef.current) play(i + 1); else stop();
+    });
+  };
+  const toggleAuto = () => {
+    if (auto) { stop(); return; }
+    autoRef.current = true;
+    setAuto(true);
+    play(currentPara());
+  };
 
   const done = validated[text.id] ?? [];
   const doneSet = new Set(done);
@@ -122,19 +149,12 @@ export function Reader({ id, para }: { id: string; para?: number }) {
     const adding = !doneSet.has(i);
     const next = adding ? [...done, i].sort((a, b) => a - b) : done.filter(x => x !== i);
     setValidated({ ...validated, [text.id]: next });
-    if (adding) {
-      // Points de grammaire présents dans ce paragraphe (pour les stats par jour)
-      const grammar = (text.sections.flatMap(s => s.paragraphs)[i]?.ja ?? [])
-        .flatMap(seg => (typeof seg === 'object' && 'g' in seg && seg.g) ? [text.grammar[seg.g]?.pattern ?? seg.g] : []);
-      recordCheck(grammar);
-    }
+    if (adding) recordChecks(text.id, [i]); else undoCheck(text.id, i);
   };
 
-  const vocab = sel?.kind === 'vocab' ? text.vocab[sel.id] : null;
-  const grammar = sel?.kind === 'grammar' ? text.grammar[sel.id] : null;
   return (
     <div class={`page reader ${mode === 'hover' || mode === 'vocab-hover' ? 'fg-hover' : ''}`} style={{ '--ja-size': `${settings.fontSize}rem` }}>
-      <div class={`reader-bar ${bar.hidden ? 'hide' : ''} ${bar.titled ? 'titled' : ''}`}>
+      <div class={`reader-bar ${bar.hidden && !auto ? 'hide' : ''} ${bar.titled ? 'titled' : ''}`}>
         <a href="#" class="back" aria-label="Retour à la bibliothèque" title="Bibliothèque">←</a>
         <span class="bar-title" lang="ja">{text.title.ja}</span>
         <label class="bar-select" title="Furigana">
@@ -147,6 +167,12 @@ export function Reader({ id, para }: { id: string; para?: number }) {
             {MODES.map(m => <option key={m.id} value={m.id}>{m.label}{m.id === 'unknown' && !wk.syncedAt ? ' (à configurer)' : ''}</option>)}
           </select>
         </label>
+        {ttsAvailable() && (
+          <button class={`bar-btn bar-play ${auto ? 'on' : ''}`} aria-pressed={auto} onClick={toggleAuto}
+            aria-label={auto ? 'Arrêter la lecture' : 'Écouter la suite du texte'} title={auto ? 'Arrêter la lecture' : 'Écouter à partir d\'ici, en continu'}>
+            {auto ? <StopIcon /> : <PlayIcon />}
+          </button>
+        )}
         <button class={`bar-btn ${revealAll ? 'on' : ''}`} aria-pressed={revealAll} onClick={() => setRevealAll(!revealAll)}
           title={revealAll ? 'Masquer les traductions' : 'Afficher toutes les traductions'}>FR</button>
         <span class="bar-group" role="group" aria-label="Taille du texte">
@@ -187,10 +213,10 @@ export function Reader({ id, para }: { id: string; para?: number }) {
               index={offsets[si] + pi}
               p={p} mode={mode} known={known} sel={sel} onSelect={setSel}
               forceReveal={revealAll}
-              speaking={speaking === `${si}-${pi}`}
+              speaking={speaking === offsets[si] + pi}
               done={doneSet.has(offsets[si] + pi)}
               onDone={() => toggleDone(offsets[si] + pi)}
-              onSpeak={ttsAvailable() ? () => say(`${si}-${pi}`, plain(p.ja)) : undefined}
+              onSpeak={ttsAvailable() ? () => (speaking === offsets[si] + pi ? stop() : play(offsets[si] + pi)) : undefined}
             />
           ))}
         </section>
@@ -204,12 +230,10 @@ export function Reader({ id, para }: { id: string; para?: number }) {
           if (isRead) { setReadTexts(readTexts.filter(r => r !== text.id)); return; }
           setReadTexts([...readTexts, text.id]);
           // texte lu : tous les paragraphes sont aussi validés (ceux pas encore validés sont comptés dans les stats)
-          const allParas = text.sections.flatMap(s => s.paragraphs);
           const missing = allParas.map((_, i) => i).filter(i => !doneSet.has(i));
           if (missing.length) {
             setValidated({ ...validated, [text.id]: allParas.map((_, i) => i) });
-            missing.forEach(i => recordCheck((allParas[i]?.ja ?? []).flatMap(seg =>
-              (typeof seg === 'object' && 'g' in seg && seg.g) ? [text.grammar[seg.g]?.pattern ?? seg.g] : [])));
+            recordChecks(text.id, missing);
           }
           // texte terminé : la prochaine ouverture repart du début
           const { [text.id]: _, ...rest } = positions;
@@ -220,41 +244,7 @@ export function Reader({ id, para }: { id: string; para?: number }) {
         {text.source && <p class="muted small">Source : <a href={text.source.url} target="_blank" rel="noopener">{text.source.label}</a></p>}
       </footer>
 
-      <Sheet open={!!sel} onClose={close}>
-        {vocab && (
-          <div class="card">
-            <div class="card-top">
-              <div>
-                <div class="word" lang="ja">{vocab.word}</div>
-                <div class="reading" lang="ja">{vocab.reading}</div>
-              </div>
-              <span class="badge">{vocab.jlpt ?? 'hors JLPT'}</span>
-            </div>
-            <p class="meaning">{vocab.fr}</p>
-            {vocab.note && <p class="muted">{vocab.note}</p>}
-            <div class="actions">
-              {ttsAvailable() && <button class="btn" onClick={() => speak(vocab.word, settings.ttsRate)}>🔊 Écouter</button>}
-            </div>
-          </div>
-        )}
-        {grammar && (
-          <div class="card">
-            <div class="card-top">
-              <div class="word" lang="ja">{grammar.pattern}</div>
-              {grammar.level && <span class="badge grammar-badge">{grammar.level}</span>}
-            </div>
-            <p class="meaning">{grammar.fr}</p>
-            {grammar.examples?.map((ex, i) => (
-              <div class="example" key={i}>
-                <p lang="ja" class="ja">{ex.ja}
-                  {ttsAvailable() && <button class="icon-btn" aria-label="Écouter" onClick={() => speak(ex.ja, settings.ttsRate)}>🔊</button>}
-                </p>
-                <p class="muted">{ex.fr}</p>
-              </div>
-            ))}
-          </div>
-        )}
-      </Sheet>
+      <EntrySheet text={text} sel={sel} onClose={close} />
     </div>
   );
 }
@@ -277,45 +267,6 @@ function currentPara(): number {
     if (el.getBoundingClientRect().bottom > top + 24) return last;
   }
   return last;
-}
-
-function Paragraph({ index, p, mode, known, sel, onSelect, forceReveal, speaking, onSpeak, done, onDone }: {
-  index: number; p: P; mode: FuriganaMode; known: Set<string>; sel: Selection | null; onSelect: (s: Selection) => void;
-  forceReveal: boolean; speaking: boolean; onSpeak?: () => void; done: boolean; onDone: () => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const shown = open || forceReveal;
-  const label = shown ? 'Masquer la traduction' : 'Afficher la traduction';
-  return (
-    <div class={`para ${speaking ? 'speaking' : ''} ${done ? 'done' : ''}`} data-p={index}>
-      <p lang="ja" class="ja">
-        <JaText segs={p.ja} mode={mode} known={known} onSelect={onSelect} active={sel} loc={`p${index}`} />
-      </p>
-      {p.images?.map((im, k) => (
-        <figure class="illus" key={k}>
-          <img src={im.src} alt={im.alt} loading="lazy" referrerPolicy="no-referrer"
-            onError={e => { (e.currentTarget as HTMLElement).style.display = 'none'; }} />
-          {im.fr && shown && <figcaption class="small muted">{im.fr}</figcaption>}
-        </figure>
-      ))}
-      <div class="para-actions">
-        {onSpeak && (
-          <button class={`tr-btn ${speaking ? 'on' : ''}`} onClick={onSpeak}
-            aria-label={speaking ? 'Arrêter la lecture' : 'Écouter le paragraphe'} title={speaking ? 'Arrêter' : 'Écouter'}>
-            {speaking ? <StopIcon /> : <SpeakerIcon />}
-          </button>
-        )}
-        {!forceReveal && (
-          <button class={`tr-btn ${shown ? 'on' : ''}`} onClick={() => setOpen(!open)} aria-label={label} aria-expanded={shown} title={label}>FR</button>
-        )}
-        <button class={`tr-btn ok-btn ${done ? 'on' : ''}`} onClick={onDone} aria-pressed={done}
-          aria-label={done ? 'Annuler la validation' : 'Valider ce paragraphe'} title={done ? 'Validé (toucher pour annuler)' : 'Valider ce paragraphe'}>
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-        </button>
-      </div>
-      {shown && <p class="fr">{p.fr}</p>}
-    </div>
-  );
 }
 
 /** Traduction d'un titre : masquée, révélée par un petit bouton discret « FR » */
@@ -352,13 +303,3 @@ function useScrollBar() {
   }, []);
   return { hidden, titled };
 }
-
-const SpeakerIcon = () => (
-  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke-width="1.5" />
-    <path d="M16.5 8.5a5 5 0 0 1 0 7" /><path d="M19 6a8.5 8.5 0 0 1 0 12" />
-  </svg>
-);
-const StopIcon = () => (
-  <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" /></svg>
-);

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { JaFont } from './fonts';
+import { isItemKey, stampItems, type Entry, type ItemTimes } from './merge';
 
 /** Petit store persistant (localStorage) partagé entre composants */
 const listeners = new Map<string, Set<() => void>>();
@@ -28,6 +29,24 @@ function writeTime(key: string, t: number) {
   try { localStorage.setItem(TIMES_KEY, JSON.stringify({ ...readTimes(), [key]: t })); } catch { /* stockage plein */ }
 }
 
+// Date de modification de chaque élément (texte, paragraphe, réglage…) : voir merge.ts
+const ITEMS_KEY = 'jpr:item-times';
+function readItemTimes(): Record<string, ItemTimes> {
+  try { return JSON.parse(localStorage.getItem(ITEMS_KEY) || '{}'); } catch { return {}; }
+}
+function writeItemTimes(key: string, times: ItemTimes | undefined) {
+  const all = readItemTimes();
+  if (times) all[key] = times; else delete all[key];
+  try { localStorage.setItem(ITEMS_KEY, JSON.stringify(all)); } catch { /* stockage plein */ }
+}
+
+/** Valeur stockée avec ses dates, telle qu'échangée par la synchro et la sauvegarde ; null si la clé est vide */
+export function getEntry(key: string): Entry | null {
+  const v = getRaw(key);
+  const i = readItemTimes()[key];
+  return v === null ? null : { v, t: getTime(key), ...(i ? { i } : {}) };
+}
+
 type ChangeFn = (key: string) => void;
 const changeHandlers = new Set<ChangeFn>();
 /** Appelé à chaque modification locale (pas pour les valeurs reçues de la synchro) */
@@ -45,15 +64,23 @@ export function getRaw(key: string): string | null {
 export function set<T>(key: string, value: T): boolean {
   let ok = true;
   const t = Date.now();
+  const before = getRaw(key);
   try { localStorage.setItem('jpr:' + key, JSON.stringify(value)); writeTime(key, t); } catch { ok = false; }
+  if (ok && isItemKey(key)) {
+    let old: unknown;
+    try { old = JSON.parse(before ?? 'null'); } catch { old = null; }
+    if (key === 'settings') old = { ...DEFAULT_SETTINGS, ...(old as object | null) };
+    writeItemTimes(key, stampItems(key, old, value, readItemTimes()[key] ?? {}, t));
+  }
   listeners.get(key)?.forEach(fn => fn());
   if (ok) changeHandlers.forEach(fn => fn(key));
   return ok;
 }
 
-/** Valeur reçue de la synchro : on l'écrit avec sa date d'origine, sans la renvoyer au serveur */
-export function setFromRemote(key: string, raw: string, t: number): void {
-  try { localStorage.setItem('jpr:' + key, raw); writeTime(key, t); } catch { return; }
+/** Valeur issue de la synchro : écrite avec ses dates d'origine, sans déclencher un nouvel envoi */
+export function setEntry(key: string, e: Entry): void {
+  try { localStorage.setItem('jpr:' + key, e.v); writeTime(key, e.t); } catch { return; }
+  if (e.i) writeItemTimes(key, e.i);
   listeners.get(key)?.forEach(fn => fn());
 }
 
@@ -65,8 +92,14 @@ export function clearKey(key: string): void {
     delete times[key];
     localStorage.setItem(TIMES_KEY, JSON.stringify(times));
   } catch { /* stockage indisponible */ }
+  writeItemTimes(key, undefined);
   listeners.get(key)?.forEach(fn => fn());
 }
+
+// Un autre onglet a modifié une clé : sans relecture, cet onglet réécrirait son ancienne valeur par-dessus
+if (typeof window !== 'undefined') window.addEventListener('storage', e => {
+  if (e.key?.startsWith('jpr:')) listeners.get(e.key.slice(4))?.forEach(fn => fn());
+});
 
 export function useStored<T>(key: string, fallback: T): [T, (v: T) => void] {
   const [value, setValue] = useState<T>(() => get(key, fallback));

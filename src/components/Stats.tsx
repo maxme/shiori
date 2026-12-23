@@ -5,7 +5,7 @@ import { useReadTexts, usePositions, useValidated, useQuizResults } from '../lib
 import { useWanikani, knownKanji } from '../lib/wanikani';
 import { getImported } from '../lib/import';
 import { JOYO_KANJI, JOYO_KANJI_TOTAL } from '../lib/joyo';
-import { useActivity, computeDictionaries, dayKey, type DictEntry, type Spot } from '../lib/activity';
+import { useActivity, computeDictionaries, dayChecks, dayKey, type DictEntry, type Spot } from '../lib/activity';
 import { KanjiCard } from './Kanji';
 
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
@@ -190,7 +190,7 @@ export function Stats({ view = 'home' }: { view?: StatsView }) {
   const days = activity.days;
   const todayKey = dayKey();
   const minOf = (k: string) => days[k]?.min ?? 0;
-  const checksOf = (k: string) => days[k]?.checks ?? 0;
+  const checksOf = (k: string) => dayChecks(days[k]);
   const last14 = Array.from({ length: 14 }, (_, i) => shiftDay(todayKey, i - 13));
   const last7 = last14.slice(-7);
   const weekMin = last7.reduce((s, k) => s + minOf(k), 0);

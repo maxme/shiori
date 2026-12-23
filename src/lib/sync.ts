@@ -2,22 +2,26 @@
  * Compte et synchro (PocketBase, auto-hébergé). Facultatif : sans compte, tout reste dans le navigateur.
  *
  * Modèle : une seule ligne par utilisateur dans la collection `shiori_sync`, dont le champ `data`
- * contient, pour chaque clé synchronisée, { v: valeur JSON brute, t: date de modification }.
- * Fusion : clé par clé, la version la plus récente gagne.
+ * contient, pour chaque clé synchronisée, { v: valeur JSON brute, t: date de modification, i: date par élément }.
+ * Fusion : élément par élément (voir merge.ts), la modification la plus récente gagne.
+ *
+ * Session : le jeton PocketBase expire (7 jours par défaut). Il est renouvelé une fois par jour d'utilisation.
+ * S'il expire quand même, l'app le dit et demande le mot de passe, sans toucher aux données de l'appareil.
  */
 import { useEffect, useState } from 'preact/hooks';
-import { clearKey, getRaw, getTime, onLocalChange, setFromRemote } from './store';
-import { mergeRemoteActivity } from './activity';
+import { clearKey, getEntry, onLocalChange, setEntry, DEFAULT_SETTINGS } from './store';
+import { mergeActivityRaw } from './activity';
+import { isItemKey, mergeItems, sameEntry, type Entry } from './merge';
 
-const BASE = ((import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_PB_URL ?? '').replace(/\/$/, '');
+const BASE = (import.meta.env.VITE_PB_URL ?? '').replace(/\/$/, '');
 const COLLECTION = 'shiori_sync';
 const ACCOUNT_KEY = 'jpr:account';
 
 /** Clés des données de l'utilisateur synchronisées (les autres restent locales, ex. token WaniKani) */
 export const SYNC_KEYS = ['settings', 'read', 'positions', 'quiz', 'validated', 'imported', 'activity'] as const;
 
-interface Session { token: string; id: string; email: string }
-interface Entry { v: string; t: number }
+/** renewedAt : dernier renouvellement du jeton. expired : il faut redonner le mot de passe. */
+interface Session { token: string; id: string; email: string; renewedAt?: number; expired?: boolean }
 type Remote = Record<string, Entry>;
 
 export interface SyncState {
@@ -96,7 +100,10 @@ export async function login(email: string, password: string): Promise<void> {
       '/api/collections/users/auth-with-password',
       { method: 'POST', body: { identity: email.trim(), password }, auth: false },
     );
-    const session = { token: r.token, id: r.record.id, email: r.record.email };
+    // Reconnexion après expiration : les données de l'appareil appartiennent au compte précédent
+    if (state.session && state.session.id !== r.record.id)
+      throw new Error(`Cet appareil contient les données de ${state.session.email}. Déconnecte d'abord ce compte.`);
+    const session: Session = { token: r.token, id: r.record.id, email: r.record.email, renewedAt: Date.now() };
     saveSession(session);
     update({ session, status: 'idle', error: '' });
   } catch (e) {
@@ -117,6 +124,7 @@ export async function register(email: string, password: string): Promise<void> {
     });
   } catch (e) {
     const err = e as HttpError;
+    if (err.status === 403) throw new Error('Les inscriptions sont fermées sur ce serveur.');
     throw new Error(err.status === 400 ? `Impossible de créer le compte : ${err.message}` : err.message);
   }
   await login(email, password);
@@ -131,8 +139,9 @@ export async function register(email: string, password: string): Promise<void> {
 export async function logout(): Promise<boolean> {
   if (state.session) {
     await syncNow();
-    if (state.status === 'error' && !window.confirm(
-      "Les données n'ont pas pu être envoyées à ton compte. Les déconnecter maintenant les effacera de cet appareil. Continuer ?",
+    if (state.status === 'error' && !window.confirm(state.session?.expired
+      ? "Ta session a expiré : tes dernières modifications n'ont pas été envoyées. Annule et reconnecte-toi pour les garder. Se déconnecter quand même et les effacer de cet appareil ?"
+      : "Les données n'ont pas pu être envoyées à ton compte. Se déconnecter maintenant les effacera de cet appareil. Continuer ?",
     )) return false;
     for (const key of SYNC_KEYS) clearKey(key);
   }
@@ -185,36 +194,58 @@ export function syncNow(): Promise<void> {
   return running;
 }
 
+const EXPIRED = 'Session expirée : reconnecte-toi.';
+const RENEW_AFTER = 24 * 3600_000;
+
+function markExpired(): void {
+  if (!state.session) return;
+  const session = { ...state.session, expired: true };
+  saveSession(session);
+  update({ session, status: 'error', error: EXPIRED });
+}
+
+/**
+ * Renouvelle le jeton s'il a plus d'un jour. Il faut le faire avant de lire les données : avec un jeton expiré,
+ * PocketBase ne répond pas 401 à une lecture, il renvoie une liste vide comme à un visiteur.
+ */
+async function renewSession(session: Session): Promise<void> {
+  if (Date.now() - (session.renewedAt ?? 0) < RENEW_AFTER) return;
+  const r = await api<{ token: string }>('/api/collections/users/auth-refresh', { method: 'POST' });
+  if (state.session?.id !== session.id) return; // déconnecté entre-temps
+  const renewed = { ...state.session, token: r.token, renewedAt: Date.now() };
+  saveSession(renewed);
+  update({ session: renewed });
+}
+
+function mergeKey(key: string, local: Entry | null, remote: Entry | undefined): Entry | null {
+  if (!remote) return local;
+  if (!isItemKey(key)) return local ? { v: mergeActivityRaw(local.v, remote.v), t: Math.max(local.t, remote.t) } : remote;
+  return mergeItems(key, local ?? { v: 'null', t: 0 }, remote, key === 'settings' ? { ...DEFAULT_SETTINGS } : {});
+}
+
 async function runOnce(): Promise<void> {
   const session = state.session;
   if (!session) return;
+  if (session.expired) { update({ status: 'error', error: EXPIRED }); return; }
   update({ status: 'syncing', error: '' });
   try {
-    const list = await api<{ items: { id: string; data: Remote }[] }>(
+    await renewSession(session);
+    const list = await api<{ items: { id: string; data: Remote | null }[] }>(
       `/api/collections/${COLLECTION}/records?perPage=1`,
     );
+    if (state.session?.id !== session.id) return;
     const rec = list.items[0];
     const remote: Remote = rec?.data ?? {};
 
-    // 1. Les valeurs distantes plus récentes remplacent les locales
-    for (const key of SYNC_KEYS) {
-      const r = remote[key];
-      if (!r) continue;
-      // Journal d'activité : fusionné (les deux appareils gardent leurs données), jamais écrasé
-      if (key === 'activity' && getRaw(key) !== null) { mergeRemoteActivity(r.v); continue; }
-      if (r.t > getTime(key)) setFromRemote(key, r.v, r.t);
-    }
-
-    // 2. Le résultat (local après fusion) est renvoyé s'il diffère du serveur
     const merged: Remote = { ...remote };
     let changed = !rec;
     for (const key of SYNC_KEYS) {
-      const raw = getRaw(key);
-      if (raw === null) continue;
-      const entry = { v: raw, t: getTime(key) };
+      const local = getEntry(key);
+      const entry = mergeKey(key, local, remote[key]);
+      if (!entry) continue;
       merged[key] = entry;
-      const r = remote[key];
-      if (!r || r.v !== entry.v || r.t !== entry.t) changed = true;
+      if (!local || !sameEntry(entry, local)) setEntry(key, entry);
+      if (!sameEntry(entry, remote[key])) changed = true;
     }
     if (changed) {
       if (rec) await api(`/api/collections/${COLLECTION}/records/${rec.id}`, { method: 'PATCH', body: { data: merged } });
@@ -223,12 +254,8 @@ async function runOnce(): Promise<void> {
     update({ status: 'idle', lastSync: Date.now() });
   } catch (e) {
     const err = e as HttpError;
-    if (err.status === 401 || err.status === 403) {
-      saveSession(null);
-      update({ session: null, status: 'error', error: 'Session expirée : reconnecte-toi.' });
-    } else {
-      update({ status: 'error', error: err.message || 'Échec de la synchro' });
-    }
+    if (err.status === 401 || err.status === 403) markExpired();
+    else update({ status: 'error', error: err.message || 'Échec de la synchro' });
   }
 }
 

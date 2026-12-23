@@ -14,5 +14,5 @@
     "types": ["node", "vite/client"],
     "lib": ["ES2022", "DOM", "DOM.Iterable"]
   },
-  "include": ["src", "scripts"]
+  "include": ["src", "scripts", "tests"]
 }

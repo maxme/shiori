@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
 """
-Génère les fiches kanji hors ligne : public/kanji/data.json et public/kanji/strokes.json.
+Génère la référence des kanji (hors ligne) : public/kanji/reference.json et public/kanji/strokes.json.
 
-Sources (à télécharger une fois dans scripts/.cache/, voir fetch() ci-dessous) :
-- KANJIDIC (via https://github.com/davidluzgouveia/kanji-data, kanji.json) : lectures on/kun,
-  niveau JLPT, année scolaire (grade), nombre de traits. CC BY-SA (EDRDG).
-- KanjiVG (https://github.com/KanjiVG/kanjivg, kanji/<codepoint>.svg) : ordre des traits et
-  composants (éléments de premier niveau). CC BY-SA 3.0, Ulrich Apel.
-- Traductions françaises : scripts/kanji-fr.tsv (écrites à la main).
+Couvre tous les jōyō et les kanji des textes intégrés : un nouveau texte, intégré ou importé, trouve
+donc presque toutes ses fiches sans relancer ce script. `npm run validate`
+signale un kanji de texte sans fiche ; dans ce cas seulement, relancer :
+    python3 scripts/build-kanji.py
+Les mots des textes liés à chaque kanji sont, eux, calculés à chaque build (scripts/build-texts.ts).
 
-Seuls les kanji présents dans public/texts/*.json reçoivent une fiche.
-Lancer depuis la racine du dépôt : python3 scripts/build-kanji.py
+Sources (téléchargées une fois dans scripts/.cache/) :
+- KANJIDIC (via https://github.com/davidluzgouveia/kanji-data) : lectures, JLPT, année scolaire, traits.
+  CC BY-SA (EDRDG).
+- KANJIDIC2 (via le paquet npm kanjidic2-json) : sens en français. CC BY-SA (EDRDG).
+- KanjiVG (https://github.com/KanjiVG/kanjivg, via le paquet npm kanjivg-js) : ordre des traits et composants. CC BY-SA 3.0, Ulrich Apel.
+- scripts/kanji-fr.tsv : traductions écrites à la main, prioritaires sur celles de KANJIDIC2.
 """
+import io
 import json
 import os
 import re
 import sys
+import tarfile
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import OrderedDict
@@ -25,7 +30,8 @@ CACHE = os.path.join(ROOT, 'scripts', '.cache')
 TEXTS = os.path.join(ROOT, 'public', 'texts')
 OUT = os.path.join(ROOT, 'public', 'kanji')
 KANJIDIC_URL = 'https://raw.githubusercontent.com/davidluzgouveia/kanji-data/master/kanji.json'
-KANJIVG_URL = 'https://raw.githubusercontent.com/KanjiVG/kanjivg/master/kanji/{cp}.svg'
+KANJIDIC2_URL = 'https://registry.npmjs.org/kanjidic2-json/-/kanjidic2-json-0.1.0.tgz'
+KANJIVG_URL = 'https://registry.npmjs.org/kanjivg-js/-/kanjivg-js-1.1.5.tgz'  # une seule archive, pas 2000 requêtes
 
 KANJI_RE = re.compile(r'[一-鿿㐀-䶿]')
 
@@ -69,15 +75,29 @@ def load_texts():
     return texts
 
 
-def count_occurrences(text):
-    """Kanji présents dans les paragraphes et questions (pas dans le lexique ni les titres)."""
-    body = {k: v for k, v in text.items() if k not in ('vocab', 'grammar', 'title', 'description', 'source')}
-    return KANJI_RE.findall(json.dumps(body, ensure_ascii=False))
+def load_kanjidic2():
+    """Sens français de chaque kanji"""
+    path = os.path.join(CACHE, 'kanjidic2.tgz')
+    fetch(KANJIDIC2_URL, path)
+    with tarfile.open(path) as tar:
+        rows = json.load(io.TextIOWrapper(tar.extractfile('package/KANJIS.json'), encoding='utf8'))
+    return {r['literal']: r for r in rows}
 
 
-def components_and_strokes(svg_path):
-    tree = ET.parse(svg_path)
-    root = tree.getroot()
+def load_kanjivg(chars):
+    path = os.path.join(CACHE, 'kanjivg.tgz')
+    fetch(KANJIVG_URL, path)
+    wanted = {f'package/kanji/{ord(c):05x}.svg': c for c in chars}
+    with tarfile.open(path) as tar:
+        found = {wanted[m.name]: tar.extractfile(m).read() for m in tar if m.name in wanted}
+    absent = [c for c in chars if c not in found]
+    if absent:
+        sys.exit(f'Absent de KanjiVG : {"".join(absent)}')
+    return found
+
+
+def components_and_strokes(svg):
+    root = ET.fromstring(svg)
 
     def attr(el, name):
         for k, v in el.attrib.items():
@@ -107,62 +127,46 @@ def main():
     fetch(KANJIDIC_URL, kd_path)
     with open(kd_path, encoding='utf8') as f:
         kanjidic = json.load(f)
-
+    kd2 = load_kanjidic2()
     french = load_french()
-    texts = load_texts()
 
-    # Caractères utilisés dans les textes, dans l'ordre d'apparition
-    seen = OrderedDict()
-    for t in texts:  # tous les kanji du texte, lexique compris
-        for c in KANJI_RE.findall(json.dumps(t, ensure_ascii=False)):
-            seen.setdefault(c, 0)
-    chars = list(seen)
-    for t in texts:
-        for c in count_occurrences(t):
-            seen[c] += 1
+    in_texts = set(KANJI_RE.findall(json.dumps(load_texts(), ensure_ascii=False)))
+    joyo = {c for c, e in kanjidic.items() if (e.get('grade') or 99) <= 8}
+    chars = sorted(joyo | in_texts)
 
-    missing_fr = [c for c in chars if c not in french]
+    def meaning(c):
+        return french.get(c) or ', '.join((kd2.get(c, {}).get('meanings') or {}).get('fr', [])[:5])
+
+    missing = [c for c in chars if c not in kanjidic]
+    if missing:
+        sys.exit(f'Absent de KANJIDIC : {"".join(missing)}')
+    missing_fr = [c for c in chars if not meaning(c)]
     if missing_fr:
-        sys.exit(f'Traduction française manquante : {"".join(missing_fr)}')
+        sys.exit(f'Traduction française manquante (à ajouter dans kanji-fr.tsv) : {"".join(missing_fr)}')
 
-    words = {c: [] for c in chars}
-    for t in texts:
-        for v in t.get('vocab', {}).values():
-            for c in set(KANJI_RE.findall(v['word'])):
-                if c in words and not any(w['w'] == v['word'] and w['t'] == t['id'] for w in words[c]):
-                    words[c].append({'w': v['word'], 'r': v['reading'], 'fr': v['fr'], 't': t['id']})
+    svgs = load_kanjivg(chars)
 
     os.makedirs(OUT, exist_ok=True)
     data = OrderedDict()
     strokes_out = OrderedDict()
     for c in chars:
-        entry = kanjidic.get(c)
-        if entry is None:
-            sys.exit(f'Absent de KANJIDIC : {c}')
-        svg = os.path.join(CACHE, 'kanjivg', f'{ord(c):05x}.svg')
-        fetch(KANJIVG_URL.format(cp=f'{ord(c):05x}'), svg)
-        paths, comps = components_and_strokes(svg)
-        strokes_out[c] = paths
+        entry = kanjidic[c]
+        strokes_out[c], comps = components_and_strokes(svgs[c])
         data[c] = OrderedDict([
             ('s', entry['strokes']),
             ('g', entry.get('grade')),             # année scolaire ; ≤ 8 = jōyō
-            ('j', entry.get('jlpt_new')),          # ancien système N1-N4 (nouveau = 5 niveaux)
+            ('j', entry.get('jlpt_new')),          # 5 = N5 … 1 = N1
             ('on', entry.get('readings_on', [])),
             ('kun', [kana_reading(r) for r in entry.get('readings_kun', [])]),
-            ('fr', french[c]),
+            ('fr', meaning(c)),
             ('comp', comps),
-            ('n', seen[c]),
-            ('w', words[c]),
         ])
 
-    meta_texts = {t['id']: {'ja': t['title']['ja'], 'fr': t['title']['fr'], 'level': t.get('level')} for t in texts}
-    with open(os.path.join(OUT, 'data.json'), 'w', encoding='utf8') as f:
-        json.dump({'texts': meta_texts, 'kanji': data}, f, ensure_ascii=False, separators=(',', ':'))
-        f.write('\n')
-    with open(os.path.join(OUT, 'strokes.json'), 'w', encoding='utf8') as f:
-        json.dump(strokes_out, f, ensure_ascii=False, separators=(',', ':'))
-        f.write('\n')
-    print(f'✓ {len(chars)} kanji → public/kanji/data.json, strokes.json')
+    for name, content in (('reference.json', data), ('strokes.json', strokes_out)):
+        with open(os.path.join(OUT, name), 'w', encoding='utf8') as f:
+            json.dump(content, f, ensure_ascii=False, separators=(',', ':'))
+            f.write('\n')
+    print(f'✓ {len(chars)} kanji → public/kanji/reference.json, strokes.json')
 
 
 if __name__ == '__main__':

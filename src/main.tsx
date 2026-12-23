@@ -6,6 +6,7 @@ import { Account } from './components/Account';
 import { Settings } from './components/Settings';
 import { Import } from './components/Import';
 import { Stats } from './components/Stats';
+import { Review } from './components/Review';
 import { useSettings } from './lib/store';
 import { useSync, resetToken } from './lib/sync';
 import { fontDef, fontStack, loadFont, loadUiFonts } from './lib/fonts';
@@ -73,6 +74,7 @@ function App() {
   const page = text ? <Reader key={hash} id={text[1]} para={text[2] !== undefined ? Number(text[2]) : undefined} />
     : hash === '#reglages' ? <Settings />
     : hash === '#importer' ? <Import />
+    : hash === '#relire' ? <Review />
     : hash === '#stats' ? <Stats />
     : hash === '#stats/mots' ? <Stats view="words" />
     : hash === '#stats/grammaire' ? <Stats view="grammar" />
@@ -86,7 +88,7 @@ function App() {
         <Tabs tab={tab} className="tabs-top" />
         <button class={`acct-btn ${sync.session ? 'in' : ''}`} aria-expanded={accountOpen}
           onClick={() => setAccountOpen(o => !o)}>
-          {sync.session ? `👤 ${who}` : 'Se connecter'}
+          {sync.session?.expired ? '⚠ Se reconnecter' : sync.session ? `👤 ${who}` : 'Se connecter'}
         </button>
       </header>
       {accountOpen && (

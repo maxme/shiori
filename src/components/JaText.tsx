@@ -3,7 +3,7 @@ import type { Piece, Segment, Ruby } from '../lib/types';
 import type { FuriganaMode } from '../lib/store';
 
 /** `at` identifie l'occurrence touchée : seule celle-ci est surlignée, même si la fiche revient ailleurs */
-export type Selection = { kind: 'vocab'; id: string; at: string } | { kind: 'grammar'; id: string; at: string };
+export interface Selection { v?: string; g?: string; at: string; parts: Piece[] }
 
 interface Ctx { mode: FuriganaMode; known: Set<string> }
 
@@ -61,11 +61,12 @@ export function JaText({ segs, mode, known, onSelect, active, loc = '' }: Props)
             class={cls}
             role="button"
             tabIndex={0}
-            onClick={() => {
-              if (!s.v) return onSelect?.({ kind: 'grammar', id: s.g!, at });
-              onSelect?.({ kind: 'vocab', id: s.v, at });
+            onClick={() => onSelect?.({ v: s.v, g: s.g, at, parts: s.parts })}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter' && e.key !== ' ') return;
+              e.preventDefault(); // Espace ferait défiler la page
+              (e.currentTarget as HTMLElement).click();
             }}
-            onKeyDown={(e) => { if (e.key === 'Enter') (e.currentTarget as HTMLElement).click(); }}
           >
             {renderPieces(s.parts, !!s.v, ctx, false)}
           </span>

@@ -4,6 +4,7 @@ import { analyze, buildPrompt, buildPromptExisting, buildPromptHtml, correctionP
 import { loadBuiltinLibrary } from '../lib/text';
 import { download } from '../lib/download';
 import { useStored } from '../lib/store';
+import { syncNow, useSync } from '../lib/sync';
 
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
@@ -18,6 +19,7 @@ export function Import() {
   const [result, setResult] = useState<Analysis | null>(null);
   const [builtinIds, setBuiltinIds] = useState<string[]>([]);
   const [imported] = useImported();
+  const sync = useSync();
   const [msg, setMsg] = useState({ prompt: '', fix: '', save: '', backup: '', example: '' });
   const [confirmDel, setConfirmDel] = useState('');
   const [mode, setMode] = useState<'generate' | 'existing' | 'html'>('generate');
@@ -48,7 +50,11 @@ export function Import() {
   };
   const restore = async (f?: File) => {
     if (!f) return;
-    try { flash('backup')(`✓ ${restoreBackup(await f.text(), builtinIds)} texte(s) restauré(s)`); }
+    try {
+      const r = restoreBackup(await f.text(), builtinIds);
+      flash('backup')(`✓ ${r.texts} texte(s) restauré(s)${r.progress ? ', progression et réglages fusionnés' : ''}`);
+      void syncNow();
+    }
     catch { flash('backup')('✗ Fichier de sauvegarde illisible'); }
   };
 
@@ -203,7 +209,9 @@ export function Import() {
 
       <section class="panel">
         <h2>Mes textes importés <span class="muted small">({imported.length})</span></h2>
-        <p class="muted small">Ils sont enregistrés dans ce navigateur uniquement. Exporte une sauvegarde pour les retrouver sur un autre appareil.</p>
+        <p class="muted small">{sync.session
+          ? 'Ils sont liés à ton compte et synchronisés entre tes appareils.'
+          : 'Ils sont enregistrés dans ce navigateur uniquement. Exporte une sauvegarde pour les retrouver sur un autre appareil.'} La sauvegarde contient aussi ta progression et tes réglages.</p>
         {imported.length > 0 && (
           <ul class="word-list">
             {[...imported].reverse().map(t => (
@@ -222,8 +230,8 @@ export function Import() {
           </ul>
         )}
         <div class="actions">
-          <button class="btn" disabled={!imported.length}
-            onClick={() => download(`shiori-textes-${new Date().toISOString().slice(0, 10)}.json`, backupJson())}>⬇ Exporter la sauvegarde</button>
+          <button class="btn"
+            onClick={() => download(`shiori-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`, backupJson())}>⬇ Exporter la sauvegarde</button>
           <label class="btn">
             ⬆ Restaurer
             <input type="file" accept=".json,application/json" hidden onChange={e => restore((e.target as HTMLInputElement).files?.[0])} />

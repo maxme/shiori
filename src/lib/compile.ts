@@ -168,11 +168,21 @@ export function estimateLevel(t: Text): { level: string; tags: number } | null {
   return { level: best, tags };
 }
 
+/** Kanji distincts des paragraphes, dans l'ordre d'apparition (sans 々, 〆 et ヶ) */
+export function textKanji(text: Text): string {
+  const out = new Set<string>();
+  const add = (p: Piece) => { if (typeof p !== 'string') for (const c of p.w) if (KANJI.test(c) && !/[々〆ヶ]/.test(c)) out.add(c); };
+  for (const sec of text.sections) for (const p of sec.paragraphs)
+    for (const s of p.ja) if (typeof s === 'object' && 'parts' in s) s.parts.forEach(add); else add(s);
+  return [...out].join('');
+}
+
 export function libraryEntry(text: Text): LibraryEntry {
   return {
     id: text.id, title: text.title, level: text.level, description: text.description,
     vocabCount: Object.keys(text.vocab).length,
     paragraphCount: text.sections.reduce((n, s) => n + s.paragraphs.length, 0),
+    kanji: textKanji(text),
     ...(text.questions?.length ? { questionCount: text.questions.length } : {}),
   };
 }

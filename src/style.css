@@ -688,3 +688,32 @@ body {
 .kw-fr { font-size: .9rem; }
 .kw-src { grid-column: 1 / -1; }
 .kanji-credit { margin: 16px 0 0; line-height: 1.5; }
+
+/* ---------- À relire ---------- */
+.review-card {
+  display: flex; align-items: center; gap: 14px; margin: 18px 0 0; padding: 12px 16px; text-decoration: none; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.review-card:hover { border-color: var(--accent); }
+.review-card > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.review-card b { font: 600 1.1rem var(--serif); }
+.review-mark { font-family: var(--ja-font); font-size: 1.7rem; line-height: 1; color: var(--accent); }
+.review-from { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin: 22px 2px 6px; }
+.review-from a { color: inherit; }
+.review-end { text-align: center; margin: 28px 0; }
+.review-end .btn { display: inline-block; text-decoration: none; }
+
+/* Filtre par niveau */
+.level-filter { margin: 18px 0 0; }
+
+/* Lecture en continu */
+.bar-play { display: inline-grid; place-items: center; }
+
+/* Fiche : grammaire à la suite du mot, passage du texte avec ses furigana */
+.sheet:focus { outline: none; }
+.card-next { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 14px; }
+.passage { display: flex; align-items: baseline; gap: 10px; margin: 10px 0 0; }
+.passage .ja { font-size: 1.35rem; line-height: 2; }
+
+/* Paragraphe lu à voix haute : passe devant l'ombre des cartes du lecteur */
+.reader .para.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }

@@ -64,6 +64,7 @@ export interface LibraryEntry {
   vocabCount: number;
   paragraphCount: number;
   questionCount?: number;
+  kanji?: string;       // kanji distincts des paragraphes
   imported?: boolean;
 }
 

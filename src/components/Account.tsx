@@ -36,6 +36,18 @@ export function Account() {
     } finally { setBusy(false); }
   };
 
+  const reconnect = async (e: Event) => {
+    e.preventDefault();
+    if (!sync.session) return;
+    setBusy(true); setError('');
+    try {
+      await login(sync.session.email, password);
+      setPassword('');
+    } catch (err) {
+      setError((err as Error).message);
+    } finally { setBusy(false); }
+  };
+
   const sendReset = async (e: Event) => {
     e.preventDefault();
     setBusy(true); setError(''); setNotice('');
@@ -87,6 +99,24 @@ export function Account() {
               {busy ? 'Enregistrement…' : 'Enregistrer le mot de passe'}
             </button>
             <button class="btn" type="button" onClick={() => { setToken(null); setError(''); }}>Annuler</button>
+          </div>
+          {error && <p class="small">✗ {error}</p>}
+        </form>
+      ) : sync.session?.expired ? (
+        <form onSubmit={reconnect}>
+          <p class="small"><b>Ta session a expiré.</b> Tes données sont toujours sur cet appareil. Redonne ton mot de passe pour reprendre la synchro.</p>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" autocomplete="username" readOnly value={sync.session.email} />
+          </label>
+          <label class="field">
+            <span>Mot de passe</span>
+            <input type="password" autocomplete="current-password" required value={password}
+              onInput={e => setPassword((e.target as HTMLInputElement).value)} />
+          </label>
+          <div class="actions">
+            <button class="btn primary" type="submit" disabled={busy || !password}>{busy ? 'Connexion…' : 'Se reconnecter'}</button>
+            <button class="btn" type="button" onClick={() => void logout()}>Se déconnecter</button>
           </div>
           {error && <p class="small">✗ {error}</p>}
         </form>

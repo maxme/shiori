@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import { kanjiWords, type KanjiWords } from '../lib/kanji-words';
+import { useImported } from '../lib/import';
 
-/** Données des kanji présents dans les textes intégrés (générées par scripts/build-kanji.py) */
+/** Référence des kanji : tous les jōyō et ceux des textes intégrés (générée par scripts/build-kanji.py) */
 interface KanjiInfo {
   s: number;                 // nombre de traits
   g: number | null;          // année scolaire (1-6 primaire, 7-8 collège, 9-10 prénoms) ; null = hors jōyō
@@ -9,12 +11,10 @@ interface KanjiInfo {
   kun: string[];             // lectures kun ; (…) = okurigana
   fr: string;                // sens en français
   comp: string[];            // composants (premier niveau)
-  n: number;                 // occurrences dans les textes
-  w: { w: string; r: string; fr: string; t: string }[];  // mots du lexique des textes qui contiennent ce kanji
 }
 interface KanjiData {
-  texts: Record<string, { ja: string; fr: string; level?: string }>;
   kanji: Record<string, KanjiInfo>;
+  words: KanjiWords;         // mots des textes intégrés
 }
 
 const base = import.meta.env.BASE_URL;
@@ -25,7 +25,9 @@ const getJson = <T,>(path: string): Promise<T> =>
   fetch(`${base}${path}`).then(r => { if (!r.ok) throw new Error(`Impossible de charger ${path}`); return r.json() as Promise<T>; });
 
 /** Chargé une fois puis gardé en mémoire ; mis en cache hors ligne par le service worker */
-export const loadKanjiData = (): Promise<KanjiData> => (dataP ??= getJson<KanjiData>('kanji/data.json').catch(e => { dataP = null; throw e; }));
+export const loadKanjiData = (): Promise<KanjiData> => (dataP ??= Promise.all([
+  getJson<Record<string, KanjiInfo>>('kanji/reference.json'), getJson<KanjiWords>('kanji/words.json'),
+]).then(([kanji, words]) => ({ kanji, words })).catch(e => { dataP = null; throw e; }));
 const loadStrokes = (): Promise<Record<string, string[]>> => (strokesP ??= getJson<Record<string, string[]>>('kanji/strokes.json').catch(e => { strokesP = null; throw e; }));
 
 /** Hook : données kanji (null pendant le chargement) */
@@ -45,6 +47,8 @@ const gradeLabel = (info: KanjiInfo) => {
 /** Fiche d'un kanji : lectures, sens, composants, ordre des traits, mots des textes */
 export function KanjiCard({ char, onOpen }: { char: string; onOpen: (c: string) => void }) {
   const { data, error } = useKanjiData();
+  const [imported] = useImported();
+  const own = useMemo(() => kanjiWords(imported), [imported]);
   if (error) return <div class="card kanji-card"><p class="error">{error}</p></div>;
   if (!data) return <div class="card kanji-card"><p class="muted">Chargement…</p></div>;
   const info = data.kanji[char];
@@ -52,10 +56,12 @@ export function KanjiCard({ char, onOpen }: { char: string; onOpen: (c: string) 
     return (
       <div class="card kanji-card">
         <div class="kanji-glyph" lang="ja">{char}</div>
-        <p class="muted">Pas de fiche détaillée pour ce kanji : il n'apparaît pas dans les textes intégrés.</p>
+        <p class="muted">Pas de fiche détaillée pour ce kanji : il ne fait pas partie des jōyō.</p>
       </div>
     );
   }
+  const words = [...(own[char]?.w ?? []), ...(data.words[char]?.w ?? [])];
+  const inTexts = (own[char]?.in ?? 0) + (data.words[char]?.in ?? 0);
   const joyo = info.g != null && info.g <= 8;
   return (
     <div class="card kanji-card">
@@ -83,16 +89,18 @@ export function KanjiCard({ char, onOpen }: { char: string; onOpen: (c: string) 
       <StrokeOrder char={char} />
       <section class="kanji-words">
         <h3 class="kanji-sub">Dans tes textes</h3>
-        {info.w.length === 0
-          ? <p class="muted small">Aucun mot du lexique des textes n'utilise ce kanji. Il apparaît {info.n} fois dans les paragraphes.</p>
+        {words.length === 0
+          ? <p class="muted small">{inTexts
+            ? `Aucun mot du lexique n'utilise ce kanji. Il apparaît dans ${inTexts} texte${inTexts > 1 ? 's' : ''}.`
+            : "Ce kanji n'apparaît pas encore dans tes textes."}</p>
           : <ul class="kanji-word-list">
-            {info.w.map((w, i) => (
+            {words.map((w, i) => (
               <li key={i}>
                 <a href={`#t-${w.t}`}>
                   <span class="kw-ja" lang="ja">{w.w}</span>
                   <span class="kw-r" lang="ja">{w.r}</span>
                   <span class="kw-fr">{w.fr}</span>
-                  <span class="kw-src small muted">{data.texts[w.t]?.fr ?? w.t}</span>
+                  <span class="kw-src small muted">{w.tt}</span>
                 </a>
               </li>
             ))}
