@@ -1,0 +1,264 @@
+{
+ "id": "yuki-no-densha-01",
+ "title": {
+  "ja": "雪で止まった電車",
+  "fr": "Le train arrêté par la neige"
+ },
+ "level": "N3",
+ "description": "Un train s'arrête deux heures dans la neige et les voyageurs, inconnus au départ, finissent par s'entraider.",
+ "vocab": {
+  "ooyuki": {
+   "word": "大雪",
+   "reading": "おおゆき",
+   "fr": "fortes chutes de neige",
+   "jlpt": "N3"
+  },
+  "joukyaku": {
+   "word": "乗客",
+   "reading": "じょうきゃく",
+   "fr": "passager, voyageur",
+   "jlpt": "N3"
+  },
+  "kyuuni": {
+   "word": "急に",
+   "reading": "きゅうに",
+   "fr": "soudain",
+   "jlpt": "N4"
+  },
+  "housou": {
+   "word": "放送",
+   "reading": "ほうそう",
+   "fr": "annonce, diffusion",
+   "jlpt": "N4"
+  },
+  "anzen": {
+   "word": "安全",
+   "reading": "あんぜん",
+   "fr": "sécurité",
+   "jlpt": "N4"
+  },
+  "fuan": {
+   "word": "不安",
+   "reading": "ふあん",
+   "fr": "inquiet, anxieux",
+   "jlpt": "N3"
+  },
+  "iraira": {
+   "word": "いらいらする",
+   "reading": "いらいらする",
+   "fr": "s'énerver, s'impatienter",
+   "jlpt": "N3"
+  },
+  "tonari": {
+   "word": "隣",
+   "reading": "となり",
+   "fr": "voisin, à côté",
+   "jlpt": "N5"
+  },
+  "wakeru": {
+   "word": "分ける",
+   "reading": "わける",
+   "fr": "partager, diviser",
+   "jlpt": "N3"
+  },
+  "juuden": {
+   "word": "充電",
+   "reading": "じゅうでん",
+   "fr": "recharge (de batterie)",
+   "jlpt": null
+  },
+  "kasu": {
+   "word": "貸す",
+   "reading": "かす",
+   "fr": "prêter",
+   "jlpt": "N5"
+  },
+  "funiki": {
+   "word": "雰囲気",
+   "reading": "ふんいき",
+   "fr": "ambiance, atmosphère",
+   "jlpt": "N3"
+  },
+  "hakushu": {
+   "word": "拍手",
+   "reading": "はくしゅ",
+   "fr": "applaudissements",
+   "jlpt": "N3"
+  },
+  "tasukeau": {
+   "word": "助け合う",
+   "reading": "たすけあう",
+   "fr": "s'entraider",
+   "jlpt": "N3"
+  }
+ },
+ "grammar": {
+  "tabi-ni": {
+   "pattern": "〜たびに",
+   "level": "N3",
+   "fr": "« Chaque fois que… ». Verbe au dictionnaire / nom + の + たびに.",
+   "examples": [
+    {
+     "ja": "この歌を聞くたびに、母を思い出す。",
+     "fr": "Chaque fois que j'entends cette chanson, je pense à ma mère."
+    },
+    {
+     "ja": "旅行のたびに、お土産を買います。",
+     "fr": "À chaque voyage, j'achète des souvenirs."
+    }
+   ]
+  },
+  "ippou-da": {
+   "pattern": "〜一方だ",
+   "level": "N3",
+   "fr": "« Ne faire que (augmenter, empirer…) » : un changement continue dans un seul sens. Verbe de changement au dictionnaire + 一方だ.",
+   "examples": [
+    {
+     "ja": "物の値段は上がる一方だ。",
+     "fr": "Les prix ne font qu'augmenter."
+    },
+    {
+     "ja": "仕事は増える一方です。",
+     "fr": "Le travail ne cesse d'augmenter."
+    }
+   ]
+  },
+  "dake-de-naku": {
+   "pattern": "〜だけでなく",
+   "level": "N3",
+   "fr": "« Non seulement… mais aussi ». Forme neutre / nom + だけでなく, suivi de も.",
+   "examples": [
+    {
+     "ja": "彼は英語だけでなく、中国語も話せる。",
+     "fr": "Il parle non seulement anglais, mais aussi chinois."
+    },
+    {
+     "ja": "安いだけでなく、おいしい店です。",
+     "fr": "C'est un restaurant non seulement bon marché, mais bon."
+    }
+   ]
+  },
+  "ni-tsurete": {
+   "pattern": "〜につれて",
+   "level": "N3",
+   "fr": "« À mesure que… » : deux changements vont ensemble. Verbe au dictionnaire / nom + につれて.",
+   "examples": [
+    {
+     "ja": "年をとるにつれて、朝早く起きるようになった。",
+     "fr": "En vieillissant, je me suis mis à me lever tôt."
+    },
+    {
+     "ja": "暗くなるにつれて、寒くなってきた。",
+     "fr": "À mesure que la nuit tombait, il s'est mis à faire froid."
+    }
+   ]
+  },
+  "to-iu-yori": {
+   "pattern": "〜というより",
+   "level": "N3",
+   "fr": "« Plutôt que… » : le second mot décrit mieux la situation. Forme neutre / nom + というより.",
+   "examples": [
+    {
+     "ja": "寒いというより、痛いです。",
+     "fr": "Plutôt que froid, ça fait mal."
+    },
+    {
+     "ja": "彼は先生というより、友達のようだ。",
+     "fr": "Il est comme un ami, plutôt qu'un professeur."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": "動[うご]かない電車[でんしゃ]",
+    "fr": "Un train immobile"
+   },
+   "paragraphs": [
+    {
+     "ja": "去年[きょねん]の冬[ふゆ]、{大雪[おおゆき]#ooyuki}の日[ひ]に電車[でんしゃ]で実家[じっか]に帰[かえ]りました。駅[えき]に{止[と]まるたびに@tabi-ni}、冷[つめ]たい風[かぜ]が入[はい]ってきます。窓[まど]の外[そと]の雪[ゆき]は、{強[つよ]くなる一方[いっぽう]でした@ippou-da}。",
+     "fr": "L'hiver dernier, je suis rentré chez mes parents en train un jour de fortes neiges. À chaque arrêt en gare, un vent froid entrait. Dehors, la neige ne faisait que redoubler."
+    },
+    {
+     "ja": "山[やま]の近[ちか]くまで来[き]たとき、電車[でんしゃ]が{急[きゅう]に#kyuuni}止[と]まりました。「{安全[あんぜん]#anzen}のため、しばらく止[と]まります」という{放送[ほうそう]#housou}が流[なが]れました。でも、いつ動[うご]くかはだれにも分[わ]かりません。",
+     "fr": "Alors que nous approchions des montagnes, le train s'est soudain arrêté. Une annonce a été diffusée : « Pour des raisons de sécurité, nous restons arrêtés un moment. » Mais personne ne savait quand il repartirait."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "知[し]らない人[ひと]と人[ひと]",
+    "fr": "Des inconnus"
+   },
+   "paragraphs": [
+    {
+     "ja": "一時間[いちじかん]が過[す]ぎました。時間[じかん]が{たつにつれて@ni-tsurete}、{乗客[じょうきゃく]#joukyaku}はだんだん静[しず]かになりました。{いらいらして#iraira}、何度[なんど]も時計[とけい]を見[み]る人[ひと]もいました。私[わたし]も少[すこ]し{不安[ふあん]#fuan}でした。",
+     "fr": "Une heure a passé. À mesure que le temps s'écoulait, les voyageurs devenaient de plus en plus silencieux. Certains, agacés, regardaient sans cesse leur montre. Moi aussi, j'étais un peu inquiet."
+    },
+    {
+     "ja": "そのとき、{隣[となり]#tonari}に座[すわ]っていたおばあさんが、みかんをたくさん出[だ]して、周[まわ]りの人[ひと]に{分[わ]けて#wakeru}くれました。すると、高校生[こうこうせい]が、電話[でんわ]の{充電[じゅうでん]#juuden}がなくなった人[ひと]にバッテリーを{貸[か]しました#kasu}。みかん{だけでなく@dake-de-naku}、お茶[ちゃ]やお菓子[かし]を出[だ]す人[ひと]もいました。",
+     "fr": "C'est alors que la vieille dame assise à côté de moi a sorti une quantité de mandarines et les a partagées avec les gens autour d'elle. Puis un lycéen a prêté sa batterie à quelqu'un dont le téléphone était déchargé. Outre les mandarines, certains ont sorti du thé et des gâteaux."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "二時間後[にじかんご]",
+    "fr": "Deux heures plus tard"
+   },
+   "paragraphs": [
+    {
+     "ja": "車内[しゃない]の{雰囲気[ふんいき]#funiki}はすっかり変[か]わりました。事故[じこ]で止[と]まった電車[でんしゃ]{というより@to-iu-yori}、小[ちい]さなパーティーのようでした。二時間後[にじかんご]に電車[でんしゃ]が動[うご]き始[はじ]めると、みんなで{拍手[はくしゅ]#hakushu}をしました。",
+     "fr": "L'ambiance dans le wagon avait complètement changé. On aurait dit une petite fête plutôt qu'un train arrêté par un incident. Quand le train s'est remis en marche deux heures plus tard, tout le monde a applaudi."
+    },
+    {
+     "ja": "降[お]りるとき、おばあさんは「長[なが]かったけど、楽[たの]しかったね」と笑[わら]いました。困[こま]ったときに{助[たす]け合[あ]う#tasukeau}ことの大切[たいせつ]さを、私[わたし]はこの日[ひ]に知[し]りました。",
+     "fr": "En descendant, la vieille dame a dit en riant : « C'était long, mais on s'est bien amusés, hein ? » Ce jour-là, j'ai compris combien il est important de s'entraider dans les moments difficiles."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "電車[でんしゃ]はどうして止[と]まりましたか。",
+   "choices": [
+    "乗客[じょうきゃく]が多[おお]すぎたから",
+    "大雪[おおゆき]で危[あぶ]なかったから",
+    "駅[えき]で事故[じこ]があったから"
+   ],
+   "answer": 1,
+   "fr": "Pourquoi le train s'est-il arrêté ? La neige redoublait et l'annonce parle de sécurité : « 安全のため、しばらく止まります »."
+  },
+  {
+   "q": "隣[となり]のおばあさんは何[なに]をしましたか。",
+   "choices": [
+    "みかんを周[まわ]りの人[ひと]に分[わ]けた",
+    "電話[でんわ]のバッテリーを貸[か]した",
+    "車内[しゃない]で歌[うた]を歌[うた]った"
+   ],
+   "answer": 0,
+   "fr": "Qu'a fait la vieille dame ? Elle a partagé ses mandarines : « みかんをたくさん出して、周りの人に分けてくれました »."
+  },
+  {
+   "q": "電車[でんしゃ]はどのくらい止[と]まっていましたか。",
+   "choices": [
+    "三十分[さんじゅっぷん]ぐらい",
+    "一時間[いちじかん]ぐらい",
+    "二時間[にじかん]ぐらい"
+   ],
+   "answer": 2,
+   "fr": "Combien de temps le train est-il resté arrêté ? Environ deux heures : « 二時間後に電車が動き始めると »."
+  },
+  {
+   "q": "車内[しゃない]の雰囲気[ふんいき]はどう変[か]わりましたか。",
+   "choices": [
+    "だんだん暗[くら]くなった",
+    "小[ちい]さなパーティーのようになった",
+    "みんなが怒[おこ]り始[はじ]めた"
+   ],
+   "answer": 1,
+   "fr": "Comment l'ambiance a-t-elle changé ? Elle est devenue celle d'une petite fête : « 小さなパーティーのようでした »."
+  }
+ ]
+}

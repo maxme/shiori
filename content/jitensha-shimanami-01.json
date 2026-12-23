@@ -1,0 +1,264 @@
+{
+ "id": "jitensha-shimanami-01",
+ "title": {
+  "ja": "自転車で島を渡る",
+  "fr": "D'île en île à vélo"
+ },
+ "level": "N3",
+ "description": "Deux amis traversent la mer intérieure à vélo par la Shimanami Kaidō, avec plus d'efforts que prévu.",
+ "vocab": {
+  "hashi": {
+   "word": "橋",
+   "reading": "はし",
+   "fr": "pont",
+   "jlpt": "N5"
+  },
+  "shima": {
+   "word": "島",
+   "reading": "しま",
+   "fr": "île",
+   "jlpt": "N4"
+  },
+  "wataru": {
+   "word": "渡る",
+   "reading": "わたる",
+   "fr": "traverser",
+   "jlpt": "N4"
+  },
+  "keikaku": {
+   "word": "計画",
+   "reading": "けいかく",
+   "fr": "plan, projet",
+   "jlpt": "N4"
+  },
+  "tairyoku": {
+   "word": "体力",
+   "reading": "たいりょく",
+   "fr": "endurance, force physique",
+   "jlpt": "N3"
+  },
+  "jishin": {
+   "word": "自信",
+   "reading": "じしん",
+   "fr": "confiance (en soi)",
+   "jlpt": "N3"
+  },
+  "saka": {
+   "word": "坂",
+   "reading": "さか",
+   "fr": "côte, pente",
+   "jlpt": "N4"
+  },
+  "keshiki": {
+   "word": "景色",
+   "reading": "けしき",
+   "fr": "paysage",
+   "jlpt": "N4"
+  },
+  "mukaikaze": {
+   "word": "向かい風",
+   "reading": "むかいかぜ",
+   "fr": "vent de face",
+   "jlpt": null
+  },
+  "kyuukei": {
+   "word": "休憩",
+   "reading": "きゅうけい",
+   "fr": "pause, repos",
+   "jlpt": "N3"
+  },
+  "hagemasu": {
+   "word": "励ます",
+   "reading": "はげます",
+   "fr": "encourager",
+   "jlpt": "N3"
+  },
+  "goal": {
+   "word": "ゴール",
+   "reading": "ゴール",
+   "fr": "arrivée, ligne d'arrivée",
+   "jlpt": null
+  },
+  "yuuhi": {
+   "word": "夕日",
+   "reading": "ゆうひ",
+   "fr": "soleil couchant",
+   "jlpt": "N3"
+  },
+  "tassei": {
+   "word": "達成感",
+   "reading": "たっせいかん",
+   "fr": "sentiment d'accomplissement",
+   "jlpt": null
+  }
+ },
+ "grammar": {
+  "tsumori": {
+   "pattern": "〜つもりだったが",
+   "level": "N3",
+   "fr": "« J'avais l'intention de…, mais » : le projet ne s'est pas passé comme prévu. Verbe au dictionnaire + つもりだった.",
+   "examples": [
+    {
+     "ja": "早く寝るつもりだったが、映画を見てしまった。",
+     "fr": "Je comptais me coucher tôt, mais j'ai regardé un film."
+    },
+    {
+     "ja": "買うつもりだったが、高すぎた。",
+     "fr": "J'avais l'intention de l'acheter, mais c'était trop cher."
+    }
+   ]
+  },
+  "ta-totan": {
+   "pattern": "〜たとたん",
+   "level": "N3",
+   "fr": "« À peine… que » : la suite, inattendue, se produit aussitôt. Verbe en た + とたん(に).",
+   "examples": [
+    {
+     "ja": "外に出たとたん、雨が降り出した。",
+     "fr": "À peine étais-je sorti qu'il s'est mis à pleuvoir."
+    },
+    {
+     "ja": "立ったとたんに、頭が痛くなった。",
+     "fr": "Dès que je me suis levé, j'ai eu mal à la tête."
+    }
+   ]
+  },
+  "kurai": {
+   "pattern": "〜くらい",
+   "level": "N3",
+   "fr": "« Au point de… » : degré d'un état, illustré par un exemple. Forme neutre + くらい（ぐらい）.",
+   "examples": [
+    {
+     "ja": "泣きたいくらい、うれしかった。",
+     "fr": "J'étais heureux au point d'en pleurer."
+    },
+    {
+     "ja": "声が出ないくらい驚いた。",
+     "fr": "J'étais surpris au point d'en rester sans voix."
+    }
+   ]
+  },
+  "nagara-mo": {
+   "pattern": "〜ながらも",
+   "level": "N2",
+   "fr": "« Bien que, tout en… » : opposition entre deux faits. Verbe en ます sans ます / adjectif / nom + ながらも.",
+   "examples": [
+    {
+     "ja": "狭いながらも、楽しい家です。",
+     "fr": "C'est une maison petite, mais où il fait bon vivre."
+    },
+    {
+     "ja": "迷いながらも、行くことに決めた。",
+     "fr": "Tout en hésitant, j'ai décidé d'y aller."
+    }
+   ]
+  },
+  "koso": {
+   "pattern": "〜からこそ",
+   "level": "N3",
+   "fr": "« C'est justement parce que… » : insiste sur la raison. Forme neutre + からこそ.",
+   "examples": [
+    {
+     "ja": "友達だからこそ、本当のことを言うんだ。",
+     "fr": "C'est justement parce que tu es mon ami que je te dis la vérité."
+    },
+    {
+     "ja": "難しいからこそ、おもしろい。",
+     "fr": "C'est justement parce que c'est difficile que c'est intéressant."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": "楽[らく]な旅行[りょこう]の計画[けいかく]",
+    "fr": "Un projet de voyage facile"
+   },
+   "paragraphs": [
+    {
+     "ja": "広島県[ひろしまけん]と愛媛県[えひめけん]の間[あいだ]には、六[むっ]つの{島[しま]#shima}をつなぐ道[みち]があります。大[おお]きな{橋[はし]#hashi}を自転車[じてんしゃ]で{渡[わた]れる#wataru}ので、とても人気[にんき]があります。長[なが]さは約[やく]七十[ななじゅっ]キロです。",
+     "fr": "Entre les préfectures de Hiroshima et d'Ehime, une route relie six îles. Elle est très appréciée, car on peut y franchir de grands ponts à vélo. Elle mesure environ soixante-dix kilomètres."
+    },
+    {
+     "ja": "五月[ごがつ]に、友人[ゆうじん]の健[けん]とこの道[みち]を走[はし]りました。私[わたし]は{体力[たいりょく]#tairyoku}に{自信[じしん]#jishin}がなかったので、{景色[けしき]#keshiki}を楽[たの]しみながらゆっくり{走[はし]るつもりでしたが@tsumori}、{計画[けいかく]#keikaku}どおりにはいきませんでした。",
+     "fr": "En mai, j'ai parcouru cette route avec mon ami Ken. Peu sûr de mon endurance, j'avais l'intention de rouler lentement en profitant du paysage, mais tout ne s'est pas passé comme prévu."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "風[かぜ]と坂[さか]",
+    "fr": "Le vent et les côtes"
+   },
+   "paragraphs": [
+    {
+     "ja": "最初[さいしょ]の{橋[はし]#hashi}に{出[で]たとたん@ta-totan}、強[つよ]い{向[む]かい風[かぜ]#mukaikaze}が吹[ふ]いてきました。自転車[じてんしゃ]が前[まえ]に{進[すす]まないくらい@kurai}の風[かぜ]です。{橋[はし]#hashi}の前[まえ]には、いつも長[なが]い{坂[さか]#saka}もありました。",
+     "fr": "À peine arrivés sur le premier pont, un fort vent de face s'est levé. Un vent tel que le vélo n'avançait plus. Et avant chaque pont, il y avait toujours une longue côte."
+    },
+    {
+     "ja": "三[みっ]つ目[め]の{島[しま]#shima}で、私[わたし]の足[あし]は動[うご]かなくなりました。「バスで帰[かえ]ろうか」と言[い]うと、健[けん]は「{休憩[きゅうけい]#kyuukei}してから決[き]めよう」と{励[はげ]まして#hagemasu}くれました。海[うみ]の前[まえ]で食[た]べたレモンのアイスクリームの味[あじ]は、今[いま]でも忘[わす]れられません。",
+     "fr": "Sur la troisième île, mes jambes ne répondaient plus. Quand j'ai proposé de rentrer en bus, Ken m'a encouragé : « Faisons une pause, on décidera après. » Je n'ai toujours pas oublié le goût de la glace au citron que nous avons mangée face à la mer."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": "最後[さいご]の橋[はし]",
+    "fr": "Le dernier pont"
+   },
+   "paragraphs": [
+    {
+     "ja": "{疲[つか]れながらも@nagara-mo}、私[わたし]たちは少[すこ]しずつ進[すす]みました。最後[さいご]の{橋[はし]#hashi}に着[つ]いたとき、ちょうど{夕日[ゆうひ]#yuuhi}が海[うみ]に沈[しず]むところでした。二人[ふたり]とも、しばらく何[なに]も言[い]わずに見[み]ていました。",
+     "fr": "Malgré la fatigue, nous avancions petit à petit. Quand nous avons atteint le dernier pont, le soleil était justement en train de se coucher dans la mer. Nous l'avons regardé tous les deux un moment, sans rien dire."
+    },
+    {
+     "ja": "{ゴール#goal}に着[つ]いたのは、夜[よる]の七時[しちじ]でした。バスに乗[の]っていたら、もっと楽[らく]だったでしょう。しかし、{大変[たいへん]だったからこそ@koso}、あの{達成感[たっせいかん]#tassei}を味[あじ]わえたのだと思[おも]います。",
+     "fr": "Nous sommes arrivés au but à sept heures du soir. En prenant le bus, cela aurait sans doute été plus facile. Mais je crois que c'est justement parce que c'était dur que nous avons pu savourer ce sentiment d'accomplissement."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "この道[みち]は、どうして人気[にんき]がありますか。",
+   "choices": [
+    "大[おお]きな橋[はし]を自転車[じてんしゃ]で渡[わた]れるから",
+    "坂[さか]がなくて楽[らく]だから",
+    "バスが無料[むりょう]だから"
+   ],
+   "answer": 0,
+   "fr": "Pourquoi cette route est-elle appréciée ? On peut franchir de grands ponts à vélo : « 大きな橋を自転車で渡れるので »."
+  },
+  {
+   "q": "最初[さいしょ]の橋[はし]で何[なに]がありましたか。",
+   "choices": [
+    "自転車[じてんしゃ]が壊[こわ]れた",
+    "雨[あめ]が降[ふ]り出[だ]した",
+    "強[つよ]い風[かぜ]が前[まえ]から吹[ふ]いてきた"
+   ],
+   "answer": 2,
+   "fr": "Que s'est-il passé sur le premier pont ? Un fort vent de face s'est levé : « 強い向かい風が吹いてきました »."
+  },
+  {
+   "q": "三[みっ]つ目[め]の島[しま]で、健[けん]さんは何[なん]と言[い]いましたか。",
+   "choices": [
+    "バスで帰[かえ]ろう",
+    "休[やす]んでから決[き]めよう",
+    "明日[あした]また来[こ]よう"
+   ],
+   "answer": 1,
+   "fr": "Qu'a dit Ken sur la troisième île ? De se reposer avant de décider : « 休憩してから決めよう »."
+  },
+  {
+   "q": "筆者[ひっしゃ]はこの旅行[りょこう]をどう思[おも]っていますか。",
+   "choices": [
+    "バスに乗[の]ればよかった",
+    "もう二度[にど]と行[い]きたくない",
+    "大変[たいへん]だったが、やってよかった"
+   ],
+   "answer": 2,
+   "fr": "Que pense l'auteur de ce voyage ? C'est l'effort qui lui a donné ce sentiment d'accomplissement : « 大変だったからこそ、あの達成感を味わえた »."
+  }
+ ]
+}

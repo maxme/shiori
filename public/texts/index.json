@@ -1,5 +1,18 @@
 [
  {
+  "id": "chiisana-toshokan-01",
+  "title": {
+   "ja": "古い家の小さな図書館",
+   "fr": "La petite bibliothèque dans la vieille maison"
+  },
+  "level": "N3",
+  "description": "Dans un village qui se vide, une ancienne maison devient une bibliothèque tenue par ses habitants.",
+  "vocabCount": 14,
+  "paragraphCount": 6,
+  "kanji": "私住村若人町出毎年口減空家多三前図書館使言元小学校先生田中初考対来一掃除始姿見手伝民二増古具片付木棚作本全部寄新聞紹介遠届今千冊以上話午後子集宿題昔読所居場気限続活動隣広",
+  "questionCount": 4
+ },
+ {
   "id": "gateau-de-trop",
   "title": {
    "ja": "ケーキの誘惑",
@@ -9,6 +22,7 @@
   "description": "Quelqu'un décide de manger sainement, mais finit par avaler tout le gâteau d'un collègue.",
   "vocabCount": 4,
   "paragraphCount": 8,
+  "kanji": "来月健康診断前体重減決毎晩夕食甘同僚誕生日大会社届一切思始手止気全部笑明買言次朝計乗増以",
   "questionCount": 4
  },
  {
@@ -21,6 +35,20 @@
   "description": "Une semaine avant de déménager, une personne range ses affaires, rencontre ses voisins et s'installe dans son nouvel appartement.",
   "vocabCount": 10,
   "paragraphCount": 10,
+  "kanji": "引越来週土曜日今毎箱荷物入最初本服思時間月夜隣部屋人挨拶行近所話親切鍵預言水古家具捨大二運片付広見朝新住雨降友達手伝助寝前玄関確認音楽聞一心配町",
+  "questionCount": 4
+ },
+ {
+  "id": "jitensha-shimanami-01",
+  "title": {
+   "ja": "自転車で島を渡る",
+   "fr": "D'île en île à vélo"
+  },
+  "level": "N3",
+  "description": "Deux amis traversent la mer intérieure à vélo par la Shimanami Kaidō, avec plus d'efforts que prévu.",
+  "vocabCount": 14,
+  "paragraphCount": 6,
+  "kanji": "広島県愛媛間六道大橋自転車渡人気長約七十五月友健走私体力信景色楽計画最初出強向風吹前進坂三目足動帰言休憩決励海食味今忘疲少後着夕日沈二何見夜時乗変達成感思",
   "questionCount": 4
  },
  {
@@ -33,6 +61,7 @@
   "description": "Récit d'un week-end d'automne à Kyoto : ryokan, temple, tofu et souvenirs.",
   "vocabCount": 14,
   "paragraphCount": 7,
+  "kanji": "先週金曜日仕事後新幹線京都行東二時間駅近旅館予約部屋畳静温泉入寝朝早起清水寺観光客多前写真撮見景色紅葉季節山赤黄昼飯湯豆腐食店人百年以上雨降博物帰家族土産買来思",
   "questionCount": 4
  },
  {
@@ -45,6 +74,7 @@
   "description": "Un récit d'atelier qui réunit une cinquantaine de kanji et de mots de la liste, avec vocabulaire, grammaire et quiz.",
   "vocabCount": 51,
   "paragraphCount": 16,
+  "kanji": "静朝町小工房現役職人絡糸一本彼技器用忍耐評判収遠教来自分名字誇顔面穏笑浮日常地味完結満足時間贅沢暮興政府施設見学構造道具配置細回説明述作業無駄省示新手順勧助言価値認弟子交代仕組試最初機嫌損以前気立投暴今失敗誰責流絞不要程取除部補財産決多希望絶利持干渉守得体知使台接埃精度障蓋散乱箱整姿勢然正記録画像共冊所載長冬済春祝含大集祭総指揮稚拙担切場皆支合関係深事情耳傾迷放励次育種語",
   "questionCount": 3
  },
  {
@@ -57,6 +87,7 @@
   "description": "Une journée à Nara : les daims du parc, le grand Bouddha du Tōdai-ji, une spécialité locale et un retour au coucher du soleil.",
   "vocabCount": 13,
   "paragraphCount": 11,
+  "kanji": "日曜朝京都電車奈良行三十分着駅出鹿道真中立大切動物聞少驚公園散歩東寺両側古店並仏写見殿静観光客夕方町一疲通沿柿葉食暗旅前人今好戻次春来思",
   "questionCount": 4
  },
  {
@@ -69,6 +100,7 @@
   "description": "Un premier séjour dans une auberge traditionnelle au bord d'une source chaude : arrivée, bain du soir, dîner kaiseki et baignade du matin.",
   "vocabCount": 10,
   "paragraphCount": 16,
+  "kanji": "金曜日夕方私初旅館着玄関女将笑顔迎遠言嬉部屋入浴衣用意荷物置温泉行脱所服忘気露天風呂山景色見湯少熱船浸体冷持食堂料理懐石順番一品運最小器前菜季節魚幸事後散歩戻次朝度空青鳥声聞",
   "questionCount": 4
  },
  {
@@ -81,6 +113,20 @@
   "description": "Le dernier jour de l'année, une famille prépare ensemble l'osechi : haricots noirs, kazunoko, jūbako, puis le matin du Nouvel An.",
   "vocabCount": 12,
   "paragraphCount": 16,
+  "kanji": "今日大晦私朝六時起毎年家族料理作祖母方見一緒準備始台所掃除手伝最初黒豆煮働意味正月食数子卵孫増願塩抜変水必要昼全部重箱四段目二詰三伊達巻蒲鉾並物入色野菜形崩置言十新祝健康祈来早思",
+  "questionCount": 4
+ },
+ {
+  "id": "otoshimono-saifu-01",
+  "title": {
+   "ja": "財布を落とした日",
+   "fr": "Le jour où j'ai perdu mon portefeuille"
+  },
+  "level": "N3",
+  "description": "Un employé perd son portefeuille dans le train et découvre l'honnêteté d'une inconnue.",
+  "vocabCount": 14,
+  "paragraphCount": 6,
+  "kanji": "先週月曜日会社帰駅改札出中財布気私慌一度全部見電車席置降違員話名前番号紙書金入夜心配眠戻諦次昼連絡女人拾届身礼言当断正直本助落物思感謝持忘",
   "questionCount": 4
  },
  {
@@ -93,6 +139,7 @@
   "description": "Un débutant suit un cours de cuisine japonaise avec des amis : préparer le dashi, la soupe miso et la tempura.",
   "vocabCount": 11,
   "paragraphCount": 11,
+  "kanji": "友達誘土曜日料理教室申込正直言苦手包丁持最初少怖先生出汁作方見昆布水入火沸前鰹節葉聞味違分練習思次噌説明後香残天衣油揚簡単温度大事自食帰来月授業鍋予定上今家呼一緒多信",
   "questionCount": 4
  },
  {
@@ -105,6 +152,20 @@
   "description": "Un employé oublie son portefeuille un matin de retard, puis enchaîne les petits ennuis avant de tirer une leçon de sa journée.",
   "vocabCount": 11,
   "paragraphCount": 8,
+  "kanji": "今朝寝坊急家出財布机上置忘駅着電車乗気戻結局会社九時過遅刻司謝次言昼飯食金同僚貸夜見物多一日思明前確",
+  "questionCount": 4
+ },
+ {
+  "id": "yuki-no-densha-01",
+  "title": {
+   "ja": "雪で止まった電車",
+   "fr": "Le train arrêté par la neige"
+  },
+  "level": "N3",
+  "description": "Un train s'arrête deux heures dans la neige et les voyageurs, inconnus au départ, finissent par s'entraider.",
+  "vocabCount": 14,
+  "paragraphCount": 6,
+  "kanji": "去年冬大雪日電車実家帰駅止冷風入窓外強一方山近来急安全放送流動分時間過乗客静何度計見人私少不隣座出周高校生話充貸茶菓子内雰囲気変事故小二後始拍手降長楽笑困助合切知",
   "questionCount": 4
  },
  {
@@ -117,6 +178,7 @@
   "description": "Un employé raconte ce qui a changé dans sa vie après un an de travail à domicile.",
   "vocabCount": 12,
   "paragraphCount": 5,
+  "kanji": "去年在宅勤務通時間朝過家座体重三増仕事量人違私場合前少忙毎近公園散歩続所話完璧今生活満足",
   "questionCount": 4
  }
 ]

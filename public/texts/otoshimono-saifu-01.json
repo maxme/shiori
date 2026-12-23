@@ -1,0 +1,949 @@
+{
+ "id": "otoshimono-saifu-01",
+ "title": {
+  "ja": "財布を落とした日",
+  "fr": "Le jour où j'ai perdu mon portefeuille"
+ },
+ "level": "N3",
+ "description": "Un employé perd son portefeuille dans le train et découvre l'honnêteté d'une inconnue.",
+ "vocab": {
+  "kaisatsu": {
+   "word": "改札",
+   "reading": "かいさつ",
+   "fr": "portillon (de gare)",
+   "jlpt": "N3"
+  },
+  "saifu": {
+   "word": "財布",
+   "reading": "さいふ",
+   "fr": "portefeuille",
+   "jlpt": "N4"
+  },
+  "kizuku": {
+   "word": "気づく",
+   "reading": "きづく",
+   "fr": "remarquer, se rendre compte",
+   "jlpt": "N3"
+  },
+  "awateru": {
+   "word": "慌てる",
+   "reading": "あわてる",
+   "fr": "paniquer, se précipiter",
+   "jlpt": "N3"
+  },
+  "todokeru": {
+   "word": "届ける",
+   "reading": "とどける",
+   "fr": "remettre, livrer ; déclarer",
+   "jlpt": "N4"
+  },
+  "ekiin": {
+   "word": "駅員",
+   "reading": "えきいん",
+   "fr": "employé de gare",
+   "jlpt": "N3"
+  },
+  "akirameru": {
+   "word": "諦める",
+   "reading": "あきらめる",
+   "fr": "renoncer, abandonner",
+   "jlpt": "N3"
+  },
+  "renraku": {
+   "word": "連絡",
+   "reading": "れんらく",
+   "fr": "contact, message",
+   "jlpt": "N4"
+  },
+  "hirou": {
+   "word": "拾う",
+   "reading": "ひろう",
+   "fr": "ramasser, trouver par terre",
+   "jlpt": "N4"
+  },
+  "nakami": {
+   "word": "中身",
+   "reading": "なかみ",
+   "fr": "contenu",
+   "jlpt": "N3"
+  },
+  "orei": {
+   "word": "お礼",
+   "reading": "おれい",
+   "fr": "remerciement, récompense",
+   "jlpt": "N4"
+  },
+  "kotowaru": {
+   "word": "断る",
+   "reading": "ことわる",
+   "fr": "refuser, décliner",
+   "jlpt": "N3"
+  },
+  "shoujiki": {
+   "word": "正直",
+   "reading": "しょうじき",
+   "fr": "honnête",
+   "jlpt": "N3"
+  },
+  "kansha": {
+   "word": "感謝",
+   "reading": "かんしゃ",
+   "fr": "gratitude",
+   "jlpt": "N3"
+  }
+ },
+ "grammar": {
+  "to-shita-toki": {
+   "pattern": "〜(よ)うとする",
+   "level": "N3",
+   "fr": "« Être sur le point de, essayer de… ». Forme volitive + とする. Souvent, quelque chose interrompt l'action.",
+   "examples": [
+    {
+     "ja": "出かけようとしたとき、電話が鳴った。",
+     "fr": "Au moment où j'allais sortir, le téléphone a sonné."
+    },
+    {
+     "ja": "赤ちゃんが立とうとしています。",
+     "fr": "Le bébé essaie de se lever."
+    }
+   ]
+  },
+  "ni-chigainai": {
+   "pattern": "〜に違いない",
+   "level": "N3",
+   "fr": "« C'est sûrement… » : forte conviction de celui qui parle. Forme neutre + に違いない (nom et な-adjectif sans だ).",
+   "examples": [
+    {
+     "ja": "かぎは家にあるに違いない。",
+     "fr": "La clé est sûrement à la maison."
+    },
+    {
+     "ja": "彼は疲れているに違いありません。",
+     "fr": "Il est sûrement fatigué."
+    }
+   ]
+  },
+  "okage-de": {
+   "pattern": "〜おかげで",
+   "level": "N3",
+   "fr": "« Grâce à… » : cause d'un bon résultat. Nom + の / forme neutre + おかげで. Pour un mauvais résultat, on emploie せいで.",
+   "examples": [
+    {
+     "ja": "先生のおかげで、合格できました。",
+     "fr": "Grâce à mon professeur, j'ai pu réussir l'examen."
+    },
+    {
+     "ja": "薬を飲んだおかげで、元気になった。",
+     "fr": "Grâce au médicament, je vais mieux."
+    }
+   ]
+  },
+  "mama": {
+   "pattern": "〜まま",
+   "level": "N3",
+   "fr": "« En laissant tel quel » : un état ne change pas. Verbe en た / nom + の + まま.",
+   "examples": [
+    {
+     "ja": "電気をつけたまま、寝てしまった。",
+     "fr": "Je me suis endormi en laissant la lumière allumée."
+    },
+    {
+     "ja": "このままでいいです。",
+     "fr": "C'est bien comme ça."
+    }
+   ]
+  },
+  "beki": {
+   "pattern": "〜べきだ",
+   "level": "N3",
+   "fr": "« On doit, il faut » : ce qui est juste selon celui qui parle. Verbe au dictionnaire + べきだ (する → すべき ou するべき).",
+   "examples": [
+    {
+     "ja": "約束は守るべきだ。",
+     "fr": "On doit tenir ses promesses."
+    },
+    {
+     "ja": "もっと早く言うべきでした。",
+     "fr": "J'aurais dû le dire plus tôt."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "改札",
+      "r": "かいさつ"
+     },
+     "の",
+     {
+      "w": "前",
+      "r": "まえ"
+     },
+     "で"
+    ],
+    "fr": "Devant le portillon"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "先週",
+       "r": "せんしゅう"
+      },
+      "の",
+      {
+       "w": "月曜日",
+       "r": "げつようび"
+      },
+      "、",
+      {
+       "w": "会社",
+       "r": "かいしゃ"
+      },
+      "から",
+      {
+       "w": "帰",
+       "r": "かえ"
+      },
+      "るときのことです。",
+      {
+       "w": "駅",
+       "r": "えき"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "改札",
+         "r": "かいさつ"
+        }
+       ],
+       "v": "kaisatsu"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "出",
+         "r": "で"
+        },
+        "ようとしたとき"
+       ],
+       "g": "to-shita-toki"
+      },
+      "、かばんの",
+      {
+       "w": "中",
+       "r": "なか"
+      },
+      "に",
+      {
+       "parts": [
+        {
+         "w": "財布",
+         "r": "さいふ"
+        }
+       ],
+       "v": "saifu"
+      },
+      "がないことに",
+      {
+       "parts": [
+        {
+         "w": "気",
+         "r": "き"
+        },
+        "づきました"
+       ],
+       "v": "kizuku"
+      },
+      "。"
+     ],
+     "fr": "C'était lundi dernier, alors que je rentrais du travail. Au moment de franchir le portillon de la gare, je me suis aperçu que mon portefeuille n'était pas dans mon sac."
+    },
+    {
+     "ja": [
+      {
+       "w": "私",
+       "r": "わたし"
+      },
+      "は",
+      {
+       "parts": [
+        {
+         "w": "慌",
+         "r": "あわ"
+        },
+        "てて"
+       ],
+       "v": "awateru"
+      },
+      "、もう",
+      {
+       "w": "一度",
+       "r": "いちど"
+      },
+      "かばんの",
+      {
+       "w": "中",
+       "r": "なか"
+      },
+      "を",
+      {
+       "w": "全部",
+       "r": "ぜんぶ"
+      },
+      {
+       "w": "見",
+       "r": "み"
+      },
+      "ました。でも、ありません。",
+      {
+       "w": "電車",
+       "r": "でんしゃ"
+      },
+      "の",
+      {
+       "w": "席",
+       "r": "せき"
+      },
+      "に",
+      {
+       "parts": [
+        {
+         "w": "置",
+         "r": "お"
+        },
+        "いたまま"
+       ],
+       "g": "mama"
+      },
+      "、",
+      {
+       "w": "降",
+       "r": "お"
+      },
+      "りてしまった",
+      {
+       "parts": [
+        "に",
+        {
+         "w": "違",
+         "r": "ちが"
+        },
+        "いありません"
+       ],
+       "g": "ni-chigainai"
+      },
+      "。"
+     ],
+     "fr": "Pris de panique, j'ai de nouveau fouillé tout mon sac. Mais rien. J'étais sûrement descendu en le laissant sur le siège du train."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "一本",
+      "r": "いっぽん"
+     },
+     "の",
+     {
+      "w": "電話",
+      "r": "でんわ"
+     }
+    ],
+    "fr": "Un coup de téléphone"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      "すぐに",
+      {
+       "parts": [
+        {
+         "w": "駅員",
+         "r": "えきいん"
+        }
+       ],
+       "v": "ekiin"
+      },
+      "さんに",
+      {
+       "w": "話",
+       "r": "はな"
+      },
+      "して、",
+      {
+       "w": "名前",
+       "r": "なまえ"
+      },
+      "と",
+      {
+       "w": "電話番号",
+       "r": "でんわばんごう"
+      },
+      "を",
+      {
+       "w": "紙",
+       "r": "かみ"
+      },
+      "に",
+      {
+       "w": "書",
+       "r": "か"
+      },
+      "きました。お",
+      {
+       "w": "金",
+       "r": "かね"
+      },
+      "だけではなく、カードも",
+      {
+       "w": "入",
+       "r": "はい"
+      },
+      "っていたので、その",
+      {
+       "w": "夜",
+       "r": "よる"
+      },
+      "は",
+      {
+       "w": "心配",
+       "r": "しんぱい"
+      },
+      "でよく",
+      {
+       "w": "眠",
+       "r": "ねむ"
+      },
+      "れませんでした。"
+     ],
+     "fr": "J'en ai tout de suite parlé à un employé de la gare et j'ai écrit mon nom et mon numéro sur un papier. Il contenait non seulement de l'argent, mais aussi mes cartes : cette nuit-là, l'inquiétude m'a empêché de bien dormir."
+    },
+    {
+     "ja": [
+      "「もう",
+      {
+       "w": "戻",
+       "r": "もど"
+      },
+      "ってこないだろう」と",
+      {
+       "parts": [
+        {
+         "w": "諦",
+         "r": "あきら"
+        },
+        "めていた"
+       ],
+       "v": "akirameru"
+      },
+      {
+       "w": "次",
+       "r": "つぎ"
+      },
+      "の",
+      {
+       "w": "日",
+       "r": "ひ"
+      },
+      "の",
+      {
+       "w": "昼",
+       "r": "ひる"
+      },
+      "、",
+      {
+       "w": "駅",
+       "r": "えき"
+      },
+      "から",
+      {
+       "parts": [
+        {
+         "w": "連絡",
+         "r": "れんらく"
+        }
+       ],
+       "v": "renraku"
+      },
+      "がありました。",
+      {
+       "w": "女",
+       "r": "おんな"
+      },
+      "の",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "が",
+      {
+       "parts": [
+        {
+         "w": "財布",
+         "r": "さいふ"
+        }
+       ],
+       "v": "saifu"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "拾",
+         "r": "ひろ"
+        },
+        "って"
+       ],
+       "v": "hirou"
+      },
+      "、",
+      {
+       "parts": [
+        {
+         "w": "届",
+         "r": "とど"
+        },
+        "けて"
+       ],
+       "v": "todokeru"
+      },
+      "くれたそうです。",
+      {
+       "parts": [
+        {
+         "w": "中身",
+         "r": "なかみ"
+        }
+       ],
+       "v": "nakami"
+      },
+      "も",
+      {
+       "w": "全部",
+       "r": "ぜんぶ"
+      },
+      "そのままでした。"
+     ],
+     "fr": "Le lendemain midi, alors que je m'étais résigné en me disant « il ne reviendra sans doute pas », la gare m'a contacté. Une femme avait ramassé le portefeuille et l'avait rapporté. Tout le contenu était intact."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "私",
+      "r": "わたし"
+     },
+     "も",
+     {
+      "w": "同",
+      "r": "おな"
+     },
+     "じように"
+    ],
+    "fr": "Faire de même"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "私",
+       "r": "わたし"
+      },
+      "はその",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "に",
+      {
+       "w": "電話",
+       "r": "でんわ"
+      },
+      "をして、",
+      {
+       "parts": [
+        "お",
+        {
+         "w": "礼",
+         "r": "れい"
+        }
+       ],
+       "v": "orei"
+      },
+      "をしたいと",
+      {
+       "w": "言",
+       "r": "い"
+      },
+      "いました。しかし、「",
+      {
+       "w": "当",
+       "r": "あ"
+      },
+      "たり",
+      {
+       "w": "前",
+       "r": "まえ"
+      },
+      "のことをしただけですから」と",
+      {
+       "parts": [
+        {
+         "w": "断",
+         "r": "ことわ"
+        },
+        "られました"
+       ],
+       "v": "kotowaru"
+      },
+      "。",
+      {
+       "parts": [
+        {
+         "w": "正直",
+         "r": "しょうじき"
+        }
+       ],
+       "v": "shoujiki"
+      },
+      "な",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "の",
+      {
+       "parts": [
+        "おかげで"
+       ],
+       "g": "okage-de"
+      },
+      "、",
+      {
+       "w": "私",
+       "r": "わたし"
+      },
+      "は",
+      {
+       "w": "本当",
+       "r": "ほんとう"
+      },
+      "に",
+      {
+       "w": "助",
+       "r": "たす"
+      },
+      "かりました。"
+     ],
+     "fr": "J'ai téléphoné à cette personne et lui ai dit que je voulais la remercier. Mais elle a décliné : « Je n'ai fait que ce qui est normal. » Grâce à une personne honnête, j'ai vraiment été tiré d'affaire."
+    },
+    {
+     "ja": [
+      {
+       "w": "落",
+       "r": "お"
+      },
+      "とした",
+      {
+       "w": "物",
+       "r": "もの"
+      },
+      "が",
+      {
+       "w": "戻",
+       "r": "もど"
+      },
+      "ってくるのは、",
+      {
+       "w": "当",
+       "r": "あ"
+      },
+      "たり",
+      {
+       "w": "前",
+       "r": "まえ"
+      },
+      "のことではないと",
+      {
+       "w": "思",
+       "r": "おも"
+      },
+      "います。",
+      {
+       "parts": [
+        {
+         "w": "感謝",
+         "r": "かんしゃ"
+        }
+       ],
+       "v": "kansha"
+      },
+      "の",
+      {
+       "w": "気持",
+       "r": "きも"
+      },
+      "ちを",
+      {
+       "w": "忘",
+       "r": "わす"
+      },
+      "れないで、",
+      {
+       "w": "私",
+       "r": "わたし"
+      },
+      "もだれかの",
+      {
+       "w": "物",
+       "r": "もの"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "拾",
+         "r": "ひろ"
+        },
+        "ったら"
+       ],
+       "v": "hirou"
+      },
+      "、すぐに",
+      {
+       "parts": [
+        {
+         "w": "届",
+         "r": "とど"
+        },
+        "けるべきだ"
+       ],
+       "g": "beki"
+      },
+      "と",
+      {
+       "w": "思",
+       "r": "おも"
+      },
+      "いました。"
+     ],
+     "fr": "Je pense qu'il n'a rien d'évident qu'un objet perdu nous revienne. Je me suis dit que je ne devais pas oublier cette gratitude et que, si je trouvais un jour l'objet de quelqu'un, je devrais moi aussi le rapporter aussitôt."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": [
+    "いつ",
+    {
+     "w": "財布",
+     "r": "さいふ"
+    },
+    "がないことに",
+    {
+     "w": "気",
+     "r": "き"
+    },
+    "づきましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "家",
+      "r": "いえ"
+     },
+     "に",
+     {
+      "w": "着",
+      "r": "つ"
+     },
+     "いたとき"
+    ],
+    [
+     {
+      "w": "電車",
+      "r": "でんしゃ"
+     },
+     "に",
+     {
+      "w": "乗",
+      "r": "の"
+     },
+     "ったとき"
+    ],
+    [
+     {
+      "w": "改札",
+      "r": "かいさつ"
+     },
+     "を",
+     {
+      "w": "出",
+      "r": "で"
+     },
+     "ようとしたとき"
+    ]
+   ],
+   "answer": 2,
+   "fr": "Quand s'est-il aperçu que le portefeuille manquait ? Au moment de franchir le portillon : « 改札を出ようとしたとき »."
+  },
+  {
+   "q": [
+    {
+     "w": "財布",
+     "r": "さいふ"
+    },
+    "は、だれが",
+    {
+     "w": "届",
+     "r": "とど"
+    },
+    "けましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "女",
+      "r": "おんな"
+     },
+     "の",
+     {
+      "w": "人",
+      "r": "ひと"
+     }
+    ],
+    [
+     {
+      "w": "駅員",
+      "r": "えきいん"
+     },
+     "さん"
+    ],
+    [
+     {
+      "w": "会社",
+      "r": "かいしゃ"
+     },
+     "の",
+     {
+      "w": "人",
+      "r": "ひと"
+     }
+    ]
+   ],
+   "answer": 0,
+   "fr": "Qui a rapporté le portefeuille ? Une femme : « 女の人が財布を拾って、届けてくれたそうです »."
+  },
+  {
+   "q": [
+    {
+     "w": "財布",
+     "r": "さいふ"
+    },
+    "の",
+    {
+     "w": "中身",
+     "r": "なかみ"
+    },
+    "はどうなっていましたか。"
+   ],
+   "choices": [
+    [
+     "カードだけなくなっていた"
+    ],
+    [
+     {
+      "w": "全部",
+      "r": "ぜんぶ"
+     },
+     {
+      "w": "残",
+      "r": "のこ"
+     },
+     "っていた"
+    ],
+    [
+     "お",
+     {
+      "w": "金",
+      "r": "かね"
+     },
+     "だけなくなっていた"
+    ]
+   ],
+   "answer": 1,
+   "fr": "Qu'était devenu le contenu ? Tout y était : « 中身も全部そのままでした »."
+  },
+  {
+   "q": [
+    {
+     "w": "女",
+     "r": "おんな"
+    },
+    "の",
+    {
+     "w": "人",
+     "r": "ひと"
+    },
+    "は、どうしてお",
+    {
+     "w": "礼",
+     "r": "れい"
+    },
+    "を",
+    {
+     "w": "断",
+     "r": "ことわ"
+    },
+    "りましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "忙",
+      "r": "いそが"
+     },
+     "しくて",
+     {
+      "w": "会",
+      "r": "あ"
+     },
+     "えないから"
+    ],
+    [
+     "もう",
+     {
+      "w": "駅",
+      "r": "えき"
+     },
+     "でもらったから"
+    ],
+    [
+     {
+      "w": "当",
+      "r": "あ"
+     },
+     "たり",
+     {
+      "w": "前",
+      "r": "まえ"
+     },
+     "のことをしただけだから"
+    ]
+   ],
+   "answer": 2,
+   "fr": "Pourquoi la femme a-t-elle refusé d'être remerciée ? Elle estime n'avoir fait que son devoir : « 当たり前のことをしただけですから »."
+  }
+ ]
+}

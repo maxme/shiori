@@ -1,0 +1,1054 @@
+{
+ "id": "jitensha-shimanami-01",
+ "title": {
+  "ja": "自転車で島を渡る",
+  "fr": "D'île en île à vélo"
+ },
+ "level": "N3",
+ "description": "Deux amis traversent la mer intérieure à vélo par la Shimanami Kaidō, avec plus d'efforts que prévu.",
+ "vocab": {
+  "hashi": {
+   "word": "橋",
+   "reading": "はし",
+   "fr": "pont",
+   "jlpt": "N5"
+  },
+  "shima": {
+   "word": "島",
+   "reading": "しま",
+   "fr": "île",
+   "jlpt": "N4"
+  },
+  "wataru": {
+   "word": "渡る",
+   "reading": "わたる",
+   "fr": "traverser",
+   "jlpt": "N4"
+  },
+  "keikaku": {
+   "word": "計画",
+   "reading": "けいかく",
+   "fr": "plan, projet",
+   "jlpt": "N4"
+  },
+  "tairyoku": {
+   "word": "体力",
+   "reading": "たいりょく",
+   "fr": "endurance, force physique",
+   "jlpt": "N3"
+  },
+  "jishin": {
+   "word": "自信",
+   "reading": "じしん",
+   "fr": "confiance (en soi)",
+   "jlpt": "N3"
+  },
+  "saka": {
+   "word": "坂",
+   "reading": "さか",
+   "fr": "côte, pente",
+   "jlpt": "N4"
+  },
+  "keshiki": {
+   "word": "景色",
+   "reading": "けしき",
+   "fr": "paysage",
+   "jlpt": "N4"
+  },
+  "mukaikaze": {
+   "word": "向かい風",
+   "reading": "むかいかぜ",
+   "fr": "vent de face",
+   "jlpt": null
+  },
+  "kyuukei": {
+   "word": "休憩",
+   "reading": "きゅうけい",
+   "fr": "pause, repos",
+   "jlpt": "N3"
+  },
+  "hagemasu": {
+   "word": "励ます",
+   "reading": "はげます",
+   "fr": "encourager",
+   "jlpt": "N3"
+  },
+  "goal": {
+   "word": "ゴール",
+   "reading": "ゴール",
+   "fr": "arrivée, ligne d'arrivée",
+   "jlpt": null
+  },
+  "yuuhi": {
+   "word": "夕日",
+   "reading": "ゆうひ",
+   "fr": "soleil couchant",
+   "jlpt": "N3"
+  },
+  "tassei": {
+   "word": "達成感",
+   "reading": "たっせいかん",
+   "fr": "sentiment d'accomplissement",
+   "jlpt": null
+  }
+ },
+ "grammar": {
+  "tsumori": {
+   "pattern": "〜つもりだったが",
+   "level": "N3",
+   "fr": "« J'avais l'intention de…, mais » : le projet ne s'est pas passé comme prévu. Verbe au dictionnaire + つもりだった.",
+   "examples": [
+    {
+     "ja": "早く寝るつもりだったが、映画を見てしまった。",
+     "fr": "Je comptais me coucher tôt, mais j'ai regardé un film."
+    },
+    {
+     "ja": "買うつもりだったが、高すぎた。",
+     "fr": "J'avais l'intention de l'acheter, mais c'était trop cher."
+    }
+   ]
+  },
+  "ta-totan": {
+   "pattern": "〜たとたん",
+   "level": "N3",
+   "fr": "« À peine… que » : la suite, inattendue, se produit aussitôt. Verbe en た + とたん(に).",
+   "examples": [
+    {
+     "ja": "外に出たとたん、雨が降り出した。",
+     "fr": "À peine étais-je sorti qu'il s'est mis à pleuvoir."
+    },
+    {
+     "ja": "立ったとたんに、頭が痛くなった。",
+     "fr": "Dès que je me suis levé, j'ai eu mal à la tête."
+    }
+   ]
+  },
+  "kurai": {
+   "pattern": "〜くらい",
+   "level": "N3",
+   "fr": "« Au point de… » : degré d'un état, illustré par un exemple. Forme neutre + くらい（ぐらい）.",
+   "examples": [
+    {
+     "ja": "泣きたいくらい、うれしかった。",
+     "fr": "J'étais heureux au point d'en pleurer."
+    },
+    {
+     "ja": "声が出ないくらい驚いた。",
+     "fr": "J'étais surpris au point d'en rester sans voix."
+    }
+   ]
+  },
+  "nagara-mo": {
+   "pattern": "〜ながらも",
+   "level": "N2",
+   "fr": "« Bien que, tout en… » : opposition entre deux faits. Verbe en ます sans ます / adjectif / nom + ながらも.",
+   "examples": [
+    {
+     "ja": "狭いながらも、楽しい家です。",
+     "fr": "C'est une maison petite, mais où il fait bon vivre."
+    },
+    {
+     "ja": "迷いながらも、行くことに決めた。",
+     "fr": "Tout en hésitant, j'ai décidé d'y aller."
+    }
+   ]
+  },
+  "koso": {
+   "pattern": "〜からこそ",
+   "level": "N3",
+   "fr": "« C'est justement parce que… » : insiste sur la raison. Forme neutre + からこそ.",
+   "examples": [
+    {
+     "ja": "友達だからこそ、本当のことを言うんだ。",
+     "fr": "C'est justement parce que tu es mon ami que je te dis la vérité."
+    },
+    {
+     "ja": "難しいからこそ、おもしろい。",
+     "fr": "C'est justement parce que c'est difficile que c'est intéressant."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "楽",
+      "r": "らく"
+     },
+     "な",
+     {
+      "w": "旅行",
+      "r": "りょこう"
+     },
+     "の",
+     {
+      "w": "計画",
+      "r": "けいかく"
+     }
+    ],
+    "fr": "Un projet de voyage facile"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "広島県",
+       "r": "ひろしまけん"
+      },
+      "と",
+      {
+       "w": "愛媛県",
+       "r": "えひめけん"
+      },
+      "の",
+      {
+       "w": "間",
+       "r": "あいだ"
+      },
+      "には、",
+      {
+       "w": "六",
+       "r": "むっ"
+      },
+      "つの",
+      {
+       "parts": [
+        {
+         "w": "島",
+         "r": "しま"
+        }
+       ],
+       "v": "shima"
+      },
+      "をつなぐ",
+      {
+       "w": "道",
+       "r": "みち"
+      },
+      "があります。",
+      {
+       "w": "大",
+       "r": "おお"
+      },
+      "きな",
+      {
+       "parts": [
+        {
+         "w": "橋",
+         "r": "はし"
+        }
+       ],
+       "v": "hashi"
+      },
+      "を",
+      {
+       "w": "自転車",
+       "r": "じてんしゃ"
+      },
+      "で",
+      {
+       "parts": [
+        {
+         "w": "渡",
+         "r": "わた"
+        },
+        "れる"
+       ],
+       "v": "wataru"
+      },
+      "ので、とても",
+      {
+       "w": "人気",
+       "r": "にんき"
+      },
+      "があります。",
+      {
+       "w": "長",
+       "r": "なが"
+      },
+      "さは",
+      {
+       "w": "約",
+       "r": "やく"
+      },
+      {
+       "w": "七十",
+       "r": "ななじゅっ"
+      },
+      "キロです。"
+     ],
+     "fr": "Entre les préfectures de Hiroshima et d'Ehime, une route relie six îles. Elle est très appréciée, car on peut y franchir de grands ponts à vélo. Elle mesure environ soixante-dix kilomètres."
+    },
+    {
+     "ja": [
+      {
+       "w": "五月",
+       "r": "ごがつ"
+      },
+      "に、",
+      {
+       "w": "友人",
+       "r": "ゆうじん"
+      },
+      "の",
+      {
+       "w": "健",
+       "r": "けん"
+      },
+      "とこの",
+      {
+       "w": "道",
+       "r": "みち"
+      },
+      "を",
+      {
+       "w": "走",
+       "r": "はし"
+      },
+      "りました。",
+      {
+       "w": "私",
+       "r": "わたし"
+      },
+      "は",
+      {
+       "parts": [
+        {
+         "w": "体力",
+         "r": "たいりょく"
+        }
+       ],
+       "v": "tairyoku"
+      },
+      "に",
+      {
+       "parts": [
+        {
+         "w": "自信",
+         "r": "じしん"
+        }
+       ],
+       "v": "jishin"
+      },
+      "がなかったので、",
+      {
+       "parts": [
+        {
+         "w": "景色",
+         "r": "けしき"
+        }
+       ],
+       "v": "keshiki"
+      },
+      "を",
+      {
+       "w": "楽",
+       "r": "たの"
+      },
+      "しみながらゆっくり",
+      {
+       "parts": [
+        {
+         "w": "走",
+         "r": "はし"
+        },
+        "るつもりでしたが"
+       ],
+       "g": "tsumori"
+      },
+      "、",
+      {
+       "parts": [
+        {
+         "w": "計画",
+         "r": "けいかく"
+        }
+       ],
+       "v": "keikaku"
+      },
+      "どおりにはいきませんでした。"
+     ],
+     "fr": "En mai, j'ai parcouru cette route avec mon ami Ken. Peu sûr de mon endurance, j'avais l'intention de rouler lentement en profitant du paysage, mais tout ne s'est pas passé comme prévu."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "風",
+      "r": "かぜ"
+     },
+     "と",
+     {
+      "w": "坂",
+      "r": "さか"
+     }
+    ],
+    "fr": "Le vent et les côtes"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "最初",
+       "r": "さいしょ"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "橋",
+         "r": "はし"
+        }
+       ],
+       "v": "hashi"
+      },
+      "に",
+      {
+       "parts": [
+        {
+         "w": "出",
+         "r": "で"
+        },
+        "たとたん"
+       ],
+       "g": "ta-totan"
+      },
+      "、",
+      {
+       "w": "強",
+       "r": "つよ"
+      },
+      "い",
+      {
+       "parts": [
+        {
+         "w": "向",
+         "r": "む"
+        },
+        "かい",
+        {
+         "w": "風",
+         "r": "かぜ"
+        }
+       ],
+       "v": "mukaikaze"
+      },
+      "が",
+      {
+       "w": "吹",
+       "r": "ふ"
+      },
+      "いてきました。",
+      {
+       "w": "自転車",
+       "r": "じてんしゃ"
+      },
+      "が",
+      {
+       "w": "前",
+       "r": "まえ"
+      },
+      "に",
+      {
+       "parts": [
+        {
+         "w": "進",
+         "r": "すす"
+        },
+        "まないくらい"
+       ],
+       "g": "kurai"
+      },
+      "の",
+      {
+       "w": "風",
+       "r": "かぜ"
+      },
+      "です。",
+      {
+       "parts": [
+        {
+         "w": "橋",
+         "r": "はし"
+        }
+       ],
+       "v": "hashi"
+      },
+      "の",
+      {
+       "w": "前",
+       "r": "まえ"
+      },
+      "には、いつも",
+      {
+       "w": "長",
+       "r": "なが"
+      },
+      "い",
+      {
+       "parts": [
+        {
+         "w": "坂",
+         "r": "さか"
+        }
+       ],
+       "v": "saka"
+      },
+      "もありました。"
+     ],
+     "fr": "À peine arrivés sur le premier pont, un fort vent de face s'est levé. Un vent tel que le vélo n'avançait plus. Et avant chaque pont, il y avait toujours une longue côte."
+    },
+    {
+     "ja": [
+      {
+       "w": "三",
+       "r": "みっ"
+      },
+      "つ",
+      {
+       "w": "目",
+       "r": "め"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "島",
+         "r": "しま"
+        }
+       ],
+       "v": "shima"
+      },
+      "で、",
+      {
+       "w": "私",
+       "r": "わたし"
+      },
+      "の",
+      {
+       "w": "足",
+       "r": "あし"
+      },
+      "は",
+      {
+       "w": "動",
+       "r": "うご"
+      },
+      "かなくなりました。「バスで",
+      {
+       "w": "帰",
+       "r": "かえ"
+      },
+      "ろうか」と",
+      {
+       "w": "言",
+       "r": "い"
+      },
+      "うと、",
+      {
+       "w": "健",
+       "r": "けん"
+      },
+      "は「",
+      {
+       "parts": [
+        {
+         "w": "休憩",
+         "r": "きゅうけい"
+        }
+       ],
+       "v": "kyuukei"
+      },
+      "してから",
+      {
+       "w": "決",
+       "r": "き"
+      },
+      "めよう」と",
+      {
+       "parts": [
+        {
+         "w": "励",
+         "r": "はげ"
+        },
+        "まして"
+       ],
+       "v": "hagemasu"
+      },
+      "くれました。",
+      {
+       "w": "海",
+       "r": "うみ"
+      },
+      "の",
+      {
+       "w": "前",
+       "r": "まえ"
+      },
+      "で",
+      {
+       "w": "食",
+       "r": "た"
+      },
+      "べたレモンのアイスクリームの",
+      {
+       "w": "味",
+       "r": "あじ"
+      },
+      "は、",
+      {
+       "w": "今",
+       "r": "いま"
+      },
+      "でも",
+      {
+       "w": "忘",
+       "r": "わす"
+      },
+      "れられません。"
+     ],
+     "fr": "Sur la troisième île, mes jambes ne répondaient plus. Quand j'ai proposé de rentrer en bus, Ken m'a encouragé : « Faisons une pause, on décidera après. » Je n'ai toujours pas oublié le goût de la glace au citron que nous avons mangée face à la mer."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "最後",
+      "r": "さいご"
+     },
+     "の",
+     {
+      "w": "橋",
+      "r": "はし"
+     }
+    ],
+    "fr": "Le dernier pont"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "parts": [
+        {
+         "w": "疲",
+         "r": "つか"
+        },
+        "れながらも"
+       ],
+       "g": "nagara-mo"
+      },
+      "、",
+      {
+       "w": "私",
+       "r": "わたし"
+      },
+      "たちは",
+      {
+       "w": "少",
+       "r": "すこ"
+      },
+      "しずつ",
+      {
+       "w": "進",
+       "r": "すす"
+      },
+      "みました。",
+      {
+       "w": "最後",
+       "r": "さいご"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "橋",
+         "r": "はし"
+        }
+       ],
+       "v": "hashi"
+      },
+      "に",
+      {
+       "w": "着",
+       "r": "つ"
+      },
+      "いたとき、ちょうど",
+      {
+       "parts": [
+        {
+         "w": "夕日",
+         "r": "ゆうひ"
+        }
+       ],
+       "v": "yuuhi"
+      },
+      "が",
+      {
+       "w": "海",
+       "r": "うみ"
+      },
+      "に",
+      {
+       "w": "沈",
+       "r": "しず"
+      },
+      "むところでした。",
+      {
+       "w": "二人",
+       "r": "ふたり"
+      },
+      "とも、しばらく",
+      {
+       "w": "何",
+       "r": "なに"
+      },
+      "も",
+      {
+       "w": "言",
+       "r": "い"
+      },
+      "わずに",
+      {
+       "w": "見",
+       "r": "み"
+      },
+      "ていました。"
+     ],
+     "fr": "Malgré la fatigue, nous avancions petit à petit. Quand nous avons atteint le dernier pont, le soleil était justement en train de se coucher dans la mer. Nous l'avons regardé tous les deux un moment, sans rien dire."
+    },
+    {
+     "ja": [
+      {
+       "parts": [
+        "ゴール"
+       ],
+       "v": "goal"
+      },
+      "に",
+      {
+       "w": "着",
+       "r": "つ"
+      },
+      "いたのは、",
+      {
+       "w": "夜",
+       "r": "よる"
+      },
+      "の",
+      {
+       "w": "七時",
+       "r": "しちじ"
+      },
+      "でした。バスに",
+      {
+       "w": "乗",
+       "r": "の"
+      },
+      "っていたら、もっと",
+      {
+       "w": "楽",
+       "r": "らく"
+      },
+      "だったでしょう。しかし、",
+      {
+       "parts": [
+        {
+         "w": "大変",
+         "r": "たいへん"
+        },
+        "だったからこそ"
+       ],
+       "g": "koso"
+      },
+      "、あの",
+      {
+       "parts": [
+        {
+         "w": "達成感",
+         "r": "たっせいかん"
+        }
+       ],
+       "v": "tassei"
+      },
+      "を",
+      {
+       "w": "味",
+       "r": "あじ"
+      },
+      "わえたのだと",
+      {
+       "w": "思",
+       "r": "おも"
+      },
+      "います。"
+     ],
+     "fr": "Nous sommes arrivés au but à sept heures du soir. En prenant le bus, cela aurait sans doute été plus facile. Mais je crois que c'est justement parce que c'était dur que nous avons pu savourer ce sentiment d'accomplissement."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": [
+    "この",
+    {
+     "w": "道",
+     "r": "みち"
+    },
+    "は、どうして",
+    {
+     "w": "人気",
+     "r": "にんき"
+    },
+    "がありますか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "大",
+      "r": "おお"
+     },
+     "きな",
+     {
+      "w": "橋",
+      "r": "はし"
+     },
+     "を",
+     {
+      "w": "自転車",
+      "r": "じてんしゃ"
+     },
+     "で",
+     {
+      "w": "渡",
+      "r": "わた"
+     },
+     "れるから"
+    ],
+    [
+     {
+      "w": "坂",
+      "r": "さか"
+     },
+     "がなくて",
+     {
+      "w": "楽",
+      "r": "らく"
+     },
+     "だから"
+    ],
+    [
+     "バスが",
+     {
+      "w": "無料",
+      "r": "むりょう"
+     },
+     "だから"
+    ]
+   ],
+   "answer": 0,
+   "fr": "Pourquoi cette route est-elle appréciée ? On peut franchir de grands ponts à vélo : « 大きな橋を自転車で渡れるので »."
+  },
+  {
+   "q": [
+    {
+     "w": "最初",
+     "r": "さいしょ"
+    },
+    "の",
+    {
+     "w": "橋",
+     "r": "はし"
+    },
+    "で",
+    {
+     "w": "何",
+     "r": "なに"
+    },
+    "がありましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "自転車",
+      "r": "じてんしゃ"
+     },
+     "が",
+     {
+      "w": "壊",
+      "r": "こわ"
+     },
+     "れた"
+    ],
+    [
+     {
+      "w": "雨",
+      "r": "あめ"
+     },
+     "が",
+     {
+      "w": "降",
+      "r": "ふ"
+     },
+     "り",
+     {
+      "w": "出",
+      "r": "だ"
+     },
+     "した"
+    ],
+    [
+     {
+      "w": "強",
+      "r": "つよ"
+     },
+     "い",
+     {
+      "w": "風",
+      "r": "かぜ"
+     },
+     "が",
+     {
+      "w": "前",
+      "r": "まえ"
+     },
+     "から",
+     {
+      "w": "吹",
+      "r": "ふ"
+     },
+     "いてきた"
+    ]
+   ],
+   "answer": 2,
+   "fr": "Que s'est-il passé sur le premier pont ? Un fort vent de face s'est levé : « 強い向かい風が吹いてきました »."
+  },
+  {
+   "q": [
+    {
+     "w": "三",
+     "r": "みっ"
+    },
+    "つ",
+    {
+     "w": "目",
+     "r": "め"
+    },
+    "の",
+    {
+     "w": "島",
+     "r": "しま"
+    },
+    "で、",
+    {
+     "w": "健",
+     "r": "けん"
+    },
+    "さんは",
+    {
+     "w": "何",
+     "r": "なん"
+    },
+    "と",
+    {
+     "w": "言",
+     "r": "い"
+    },
+    "いましたか。"
+   ],
+   "choices": [
+    [
+     "バスで",
+     {
+      "w": "帰",
+      "r": "かえ"
+     },
+     "ろう"
+    ],
+    [
+     {
+      "w": "休",
+      "r": "やす"
+     },
+     "んでから",
+     {
+      "w": "決",
+      "r": "き"
+     },
+     "めよう"
+    ],
+    [
+     {
+      "w": "明日",
+      "r": "あした"
+     },
+     "また",
+     {
+      "w": "来",
+      "r": "こ"
+     },
+     "よう"
+    ]
+   ],
+   "answer": 1,
+   "fr": "Qu'a dit Ken sur la troisième île ? De se reposer avant de décider : « 休憩してから決めよう »."
+  },
+  {
+   "q": [
+    {
+     "w": "筆者",
+     "r": "ひっしゃ"
+    },
+    "はこの",
+    {
+     "w": "旅行",
+     "r": "りょこう"
+    },
+    "をどう",
+    {
+     "w": "思",
+     "r": "おも"
+    },
+    "っていますか。"
+   ],
+   "choices": [
+    [
+     "バスに",
+     {
+      "w": "乗",
+      "r": "の"
+     },
+     "ればよかった"
+    ],
+    [
+     "もう",
+     {
+      "w": "二度",
+      "r": "にど"
+     },
+     "と",
+     {
+      "w": "行",
+      "r": "い"
+     },
+     "きたくない"
+    ],
+    [
+     {
+      "w": "大変",
+      "r": "たいへん"
+     },
+     "だったが、やってよかった"
+    ]
+   ],
+   "answer": 2,
+   "fr": "Que pense l'auteur de ce voyage ? C'est l'effort qui lui a donné ce sentiment d'accomplissement : « 大変だったからこそ、あの達成感を味わえた »."
+  }
+ ]
+}

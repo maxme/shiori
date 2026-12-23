@@ -1,0 +1,1072 @@
+{
+ "id": "chiisana-toshokan-01",
+ "title": {
+  "ja": "古い家の小さな図書館",
+  "fr": "La petite bibliothèque dans la vieille maison"
+ },
+ "level": "N3",
+ "description": "Dans un village qui se vide, une ancienne maison devient une bibliothèque tenue par ses habitants.",
+ "vocab": {
+  "jinkou": {
+   "word": "人口",
+   "reading": "じんこう",
+   "fr": "population",
+   "jlpt": "N3"
+  },
+  "heru": {
+   "word": "減る",
+   "reading": "へる",
+   "fr": "diminuer",
+   "jlpt": "N3"
+  },
+  "akiya": {
+   "word": "空き家",
+   "reading": "あきや",
+   "fr": "maison inoccupée",
+   "jlpt": null
+  },
+  "juumin": {
+   "word": "住民",
+   "reading": "じゅうみん",
+   "fr": "habitant",
+   "jlpt": "N3"
+  },
+  "kifu": {
+   "word": "寄付",
+   "reading": "きふ",
+   "fr": "don",
+   "jlpt": "N3"
+  },
+  "atsumaru": {
+   "word": "集まる",
+   "reading": "あつまる",
+   "fr": "se rassembler",
+   "jlpt": "N4"
+  },
+  "souji": {
+   "word": "掃除",
+   "reading": "そうじ",
+   "fr": "ménage, nettoyage",
+   "jlpt": "N4"
+  },
+  "tana": {
+   "word": "棚",
+   "reading": "たな",
+   "fr": "étagère",
+   "jlpt": "N3"
+  },
+  "katazukeru": {
+   "word": "片付ける",
+   "reading": "かたづける",
+   "fr": "ranger",
+   "jlpt": "N4"
+  },
+  "toshiyori": {
+   "word": "お年寄り",
+   "reading": "おとしより",
+   "fr": "personne âgée",
+   "jlpt": "N3"
+  },
+  "kodomotachi": {
+   "word": "子どもたち",
+   "reading": "こどもたち",
+   "fr": "les enfants",
+   "jlpt": null
+  },
+  "mukashibanashi": {
+   "word": "昔話",
+   "reading": "むかしばなし",
+   "fr": "conte, histoire du temps passé",
+   "jlpt": "N3"
+  },
+  "ibasho": {
+   "word": "居場所",
+   "reading": "いばしょ",
+   "fr": "lieu où l'on se sent à sa place",
+   "jlpt": null
+  },
+  "hirogaru": {
+   "word": "広がる",
+   "reading": "ひろがる",
+   "fr": "s'étendre, se répandre",
+   "jlpt": "N3"
+  }
+ },
+ "grammar": {
+  "ni-taishite": {
+   "pattern": "〜に対して",
+   "level": "N3",
+   "fr": "« Envers, face à… » : la cible d'une action ou d'une attitude. Nom + に対して.",
+   "examples": [
+    {
+     "ja": "先生に対して、そんな言い方はよくない。",
+     "fr": "Il ne faut pas parler ainsi à un professeur."
+    },
+    {
+     "ja": "その意見に対して、反対する人もいた。",
+     "fr": "Certains se sont opposés à cette opinion."
+    }
+   ]
+  },
+  "toshite": {
+   "pattern": "〜として",
+   "level": "N3",
+   "fr": "« En tant que, comme… » : rôle ou fonction. Nom + として.",
+   "examples": [
+    {
+     "ja": "彼は医者として働いている。",
+     "fr": "Il travaille comme médecin."
+    },
+    {
+     "ja": "この部屋は教室として使われています。",
+     "fr": "Cette pièce sert de salle de classe."
+    }
+   ]
+  },
+  "kagiri": {
+   "pattern": "〜限り",
+   "level": "N3",
+   "fr": "« Tant que… » : la condition tient aussi longtemps que dure l'état. Forme neutre + 限り. Avec un verbe potentiel, 限り signifie aussi « autant que possible ».",
+   "examples": [
+    {
+     "ja": "生きている限り、忘れません。",
+     "fr": "Je ne l'oublierai pas tant que je vivrai."
+    },
+    {
+     "ja": "雨が降らない限り、試合があります。",
+     "fr": "Le match a lieu, à moins qu'il ne pleuve."
+    }
+   ]
+  },
+  "koto-de": {
+   "pattern": "〜ことで",
+   "level": "N3",
+   "fr": "« En faisant…, par le fait de… » : moyen ou cause d'un résultat. Verbe en forme neutre + ことで.",
+   "examples": [
+    {
+     "ja": "毎日話すことで、日本語が上手になります。",
+     "fr": "On progresse en japonais en parlant tous les jours."
+    },
+    {
+     "ja": "彼が来たことで、クラスが明るくなった。",
+     "fr": "Son arrivée a égayé la classe."
+    }
+   ]
+  },
+  "hodo": {
+   "pattern": "〜ば〜ほど",
+   "level": "N3",
+   "fr": "« Plus… plus… ». Forme en ば + même verbe au dictionnaire + ほど.",
+   "examples": [
+    {
+     "ja": "考えれば考えるほど、分からなくなる。",
+     "fr": "Plus j'y pense, moins je comprends."
+    },
+    {
+     "ja": "駅に近ければ近いほど、家賃が高い。",
+     "fr": "Plus c'est près de la gare, plus le loyer est cher."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "静",
+      "r": "しず"
+     },
+     "かになった",
+     {
+      "w": "村",
+      "r": "むら"
+     }
+    ],
+    "fr": "Un village devenu silencieux"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "私",
+       "r": "わたし"
+      },
+      "が",
+      {
+       "w": "住",
+       "r": "す"
+      },
+      "んでいる",
+      {
+       "w": "村",
+       "r": "むら"
+      },
+      "では、",
+      {
+       "w": "若",
+       "r": "わか"
+      },
+      "い",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "が",
+      {
+       "w": "町",
+       "r": "まち"
+      },
+      "へ",
+      {
+       "w": "出",
+       "r": "で"
+      },
+      "ていって、",
+      {
+       "w": "毎年",
+       "r": "まいとし"
+      },
+      {
+       "parts": [
+        {
+         "w": "人口",
+         "r": "じんこう"
+        }
+       ],
+       "v": "jinkou"
+      },
+      "が",
+      {
+       "parts": [
+        {
+         "w": "減",
+         "r": "へ"
+        },
+        "っています"
+       ],
+       "v": "heru"
+      },
+      "。だれも",
+      {
+       "w": "住",
+       "r": "す"
+      },
+      "んでいない",
+      {
+       "parts": [
+        {
+         "w": "空",
+         "r": "あ"
+        },
+        "き",
+        {
+         "w": "家",
+         "r": "や"
+        }
+       ],
+       "v": "akiya"
+      },
+      "も",
+      {
+       "w": "多",
+       "r": "おお"
+      },
+      "くなりました。"
+     ],
+     "fr": "Dans le village où j'habite, les jeunes partent en ville et la population diminue chaque année. Les maisons inoccupées sont aussi devenues nombreuses."
+    },
+    {
+     "ja": [
+      {
+       "w": "三年前",
+       "r": "さんねんまえ"
+      },
+      "、「",
+      {
+       "parts": [
+        {
+         "w": "空",
+         "r": "あ"
+        },
+        "き",
+        {
+         "w": "家",
+         "r": "や"
+        }
+       ],
+       "v": "akiya"
+      },
+      "を",
+      {
+       "w": "図書館",
+       "r": "としょかん"
+      },
+      {
+       "parts": [
+        "として"
+       ],
+       "g": "toshite"
+      },
+      {
+       "w": "使",
+       "r": "つか"
+      },
+      "おう」と",
+      {
+       "w": "言",
+       "r": "い"
+      },
+      "い",
+      {
+       "w": "出",
+       "r": "だ"
+      },
+      "した",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "がいました。",
+      {
+       "w": "元",
+       "r": "もと"
+      },
+      {
+       "w": "小学校",
+       "r": "しょうがっこう"
+      },
+      "の",
+      {
+       "w": "先生",
+       "r": "せんせい"
+      },
+      "の",
+      {
+       "w": "田中",
+       "r": "たなか"
+      },
+      "さんです。",
+      {
+       "w": "初",
+       "r": "はじ"
+      },
+      "めは、この",
+      {
+       "w": "考",
+       "r": "かんが"
+      },
+      "えに",
+      {
+       "parts": [
+        {
+         "w": "対",
+         "r": "たい"
+        },
+        "して"
+       ],
+       "g": "ni-taishite"
+      },
+      "「だれも",
+      {
+       "w": "来",
+       "r": "こ"
+      },
+      "ないだろう」と",
+      {
+       "w": "言",
+       "r": "い"
+      },
+      "う",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "もいました。"
+     ],
+     "fr": "Il y a trois ans, quelqu'un a lancé l'idée : « Utilisons une maison vide comme bibliothèque. » C'était M. Tanaka, un ancien instituteur. Au début, certains réagissaient à cette idée en disant : « Personne ne viendra. »"
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     "みんなで",
+     {
+      "w": "作",
+      "r": "つく"
+     },
+     "る"
+    ],
+    "fr": "Construire ensemble"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "田中",
+       "r": "たなか"
+      },
+      "さんは",
+      {
+       "w": "一人",
+       "r": "ひとり"
+      },
+      "で",
+      {
+       "w": "家",
+       "r": "いえ"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "掃除",
+         "r": "そうじ"
+        }
+       ],
+       "v": "souji"
+      },
+      "を",
+      {
+       "w": "始",
+       "r": "はじ"
+      },
+      "めました。その",
+      {
+       "w": "姿",
+       "r": "すがた"
+      },
+      "を",
+      {
+       "w": "見",
+       "r": "み"
+      },
+      "て、",
+      {
+       "w": "手伝",
+       "r": "てつだ"
+      },
+      "う",
+      {
+       "parts": [
+        {
+         "w": "住民",
+         "r": "じゅうみん"
+        }
+       ],
+       "v": "juumin"
+      },
+      "が",
+      {
+       "w": "一人",
+       "r": "ひとり"
+      },
+      "、",
+      {
+       "w": "二人",
+       "r": "ふたり"
+      },
+      "と",
+      {
+       "w": "増",
+       "r": "ふ"
+      },
+      "えていきました。",
+      {
+       "w": "古",
+       "r": "ふる"
+      },
+      "い",
+      {
+       "w": "家具",
+       "r": "かぐ"
+      },
+      "を",
+      {
+       "parts": [
+        {
+         "w": "片付",
+         "r": "かたづ"
+        },
+        "けて"
+       ],
+       "v": "katazukeru"
+      },
+      "、",
+      {
+       "w": "木",
+       "r": "き"
+      },
+      "で",
+      {
+       "parts": [
+        {
+         "w": "棚",
+         "r": "たな"
+        }
+       ],
+       "v": "tana"
+      },
+      "も",
+      {
+       "w": "作",
+       "r": "つく"
+      },
+      "りました。"
+     ],
+     "fr": "M. Tanaka a commencé seul à nettoyer la maison. En le voyant faire, les habitants venus l'aider sont devenus de plus en plus nombreux, un par un. Ils ont débarrassé les vieux meubles et fabriqué des étagères en bois."
+    },
+    {
+     "ja": [
+      {
+       "w": "本",
+       "r": "ほん"
+      },
+      "は",
+      {
+       "w": "全部",
+       "r": "ぜんぶ"
+      },
+      "、",
+      {
+       "parts": [
+        {
+         "w": "寄付",
+         "r": "きふ"
+        }
+       ],
+       "v": "kifu"
+      },
+      "されたものです。",
+      {
+       "w": "新聞",
+       "r": "しんぶん"
+      },
+      "で",
+      {
+       "w": "紹介",
+       "r": "しょうかい"
+      },
+      "された",
+      {
+       "parts": [
+        "ことで"
+       ],
+       "g": "koto-de"
+      },
+      "、",
+      {
+       "w": "遠",
+       "r": "とお"
+      },
+      "くの",
+      {
+       "w": "町",
+       "r": "まち"
+      },
+      "からも",
+      {
+       "w": "本",
+       "r": "ほん"
+      },
+      "が",
+      {
+       "w": "届",
+       "r": "とど"
+      },
+      "きました。",
+      {
+       "w": "今",
+       "r": "いま"
+      },
+      "では",
+      {
+       "w": "三千冊",
+       "r": "さんぜんさつ"
+      },
+      {
+       "w": "以上",
+       "r": "いじょう"
+      },
+      "あります。"
+     ],
+     "fr": "Tous les livres proviennent de dons. Après un article dans le journal, des livres sont arrivés même de villes lointaines. Il y en a aujourd'hui plus de trois mille."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "本",
+      "r": "ほん"
+     },
+     "より",
+     {
+      "w": "大切",
+      "r": "たいせつ"
+     },
+     "なもの"
+    ],
+    "fr": "Plus important que les livres"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      "この",
+      {
+       "w": "図書館",
+       "r": "としょかん"
+      },
+      "では、",
+      {
+       "w": "話",
+       "r": "はな"
+      },
+      "してもかまいません。",
+      {
+       "w": "午後",
+       "r": "ごご"
+      },
+      "になると、",
+      {
+       "parts": [
+        {
+         "w": "子",
+         "r": "こ"
+        },
+        "どもたち"
+       ],
+       "v": "kodomotachi"
+      },
+      "が",
+      {
+       "parts": [
+        {
+         "w": "集",
+         "r": "あつ"
+        },
+        "まって"
+       ],
+       "v": "atsumaru"
+      },
+      {
+       "w": "宿題",
+       "r": "しゅくだい"
+      },
+      "をします。",
+      {
+       "parts": [
+        "お",
+        {
+         "w": "年寄",
+         "r": "としよ"
+        },
+        "り"
+       ],
+       "v": "toshiyori"
+      },
+      "は",
+      {
+       "parts": [
+        {
+         "w": "子",
+         "r": "こ"
+        },
+        "どもたち"
+       ],
+       "v": "kodomotachi"
+      },
+      "に",
+      {
+       "parts": [
+        {
+         "w": "昔話",
+         "r": "むかしばなし"
+        }
+       ],
+       "v": "mukashibanashi"
+      },
+      "をします。",
+      {
+       "parts": [
+        {
+         "w": "聞",
+         "r": "き"
+        },
+        "けば",
+        {
+         "w": "聞",
+         "r": "き"
+        },
+        "くほど"
+       ],
+       "g": "hodo"
+      },
+      "おもしろい",
+      {
+       "w": "話",
+       "r": "はなし"
+      },
+      "ばかりです。"
+     ],
+     "fr": "Dans cette bibliothèque, on a le droit de parler. L'après-midi, les enfants se réunissent pour faire leurs devoirs. Les personnes âgées leur racontent des histoires d'autrefois. Plus on les écoute, plus elles sont passionnantes."
+    },
+    {
+     "ja": [
+      "「ここは",
+      {
+       "w": "本",
+       "r": "ほん"
+      },
+      "を",
+      {
+       "w": "読",
+       "r": "よ"
+      },
+      "む",
+      {
+       "w": "所",
+       "r": "ところ"
+      },
+      "ですが、みんなの",
+      {
+       "parts": [
+        {
+         "w": "居場所",
+         "r": "いばしょ"
+        }
+       ],
+       "v": "ibasho"
+      },
+      "でもあります。",
+      {
+       "parts": [
+        {
+         "w": "元気",
+         "r": "げんき"
+        },
+        "な",
+        {
+         "w": "限",
+         "r": "かぎ"
+        },
+        "り"
+       ],
+       "g": "kagiri"
+      },
+      {
+       "w": "続",
+       "r": "つづ"
+      },
+      "けますよ」と",
+      {
+       "w": "田中",
+       "r": "たなか"
+      },
+      "さんは",
+      {
+       "w": "言",
+       "r": "い"
+      },
+      "います。この",
+      {
+       "w": "活動",
+       "r": "かつどう"
+      },
+      "は",
+      {
+       "w": "今",
+       "r": "いま"
+      },
+      "、",
+      {
+       "w": "隣",
+       "r": "となり"
+      },
+      "の",
+      {
+       "w": "村",
+       "r": "むら"
+      },
+      "にも",
+      {
+       "parts": [
+        {
+         "w": "広",
+         "r": "ひろ"
+        },
+        "がっています"
+       ],
+       "v": "hirogaru"
+      },
+      "。"
+     ],
+     "fr": "« C'est un endroit pour lire, mais aussi un endroit où chacun a sa place. Je continuerai tant que j'aurai la santé », dit M. Tanaka. L'initiative s'étend aujourd'hui au village voisin."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": [
+    "この",
+    {
+     "w": "村",
+     "r": "むら"
+    },
+    "では、どんな",
+    {
+     "w": "問題",
+     "r": "もんだい"
+    },
+    "がありますか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "若",
+      "r": "わか"
+     },
+     "い",
+     {
+      "w": "人",
+      "r": "ひと"
+     },
+     "が",
+     {
+      "w": "減",
+      "r": "へ"
+     },
+     "って、",
+     {
+      "w": "空",
+      "r": "あ"
+     },
+     "き",
+     {
+      "w": "家",
+      "r": "や"
+     },
+     "が",
+     {
+      "w": "増",
+      "r": "ふ"
+     },
+     "えた"
+    ],
+    [
+     {
+      "w": "子",
+      "r": "こ"
+     },
+     "どもが",
+     {
+      "w": "本",
+      "r": "ほん"
+     },
+     "を",
+     {
+      "w": "読",
+      "r": "よ"
+     },
+     "まなくなった"
+    ],
+    [
+     {
+      "w": "古",
+      "r": "ふる"
+     },
+     "い",
+     {
+      "w": "図書館",
+      "r": "としょかん"
+     },
+     "が",
+     {
+      "w": "壊",
+      "r": "こわ"
+     },
+     "れた"
+    ]
+   ],
+   "answer": 0,
+   "fr": "Quel est le problème du village ? Les jeunes partent et les maisons vides se multiplient : « 空き家も多くなりました »."
+  },
+  {
+   "q": [
+    {
+     "w": "図書館",
+     "r": "としょかん"
+    },
+    "の",
+    {
+     "w": "本",
+     "r": "ほん"
+    },
+    "は、どうやって",
+    {
+     "w": "集",
+     "r": "あつ"
+    },
+    "めましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "村",
+      "r": "むら"
+     },
+     "のお",
+     {
+      "w": "金",
+      "r": "かね"
+     },
+     "で",
+     {
+      "w": "買",
+      "r": "か"
+     },
+     "った"
+    ],
+    [
+     {
+      "w": "小学校",
+      "r": "しょうがっこう"
+     },
+     "からもらった"
+    ],
+    [
+     "いろいろな",
+     {
+      "w": "人",
+      "r": "ひと"
+     },
+     "が",
+     {
+      "w": "寄付",
+      "r": "きふ"
+     },
+     "した"
+    ]
+   ],
+   "answer": 2,
+   "fr": "Comment les livres ont-ils été réunis ? Par des dons : « 本は全部、寄付されたものです »."
+  },
+  {
+   "q": [
+    "この",
+    {
+     "w": "図書館",
+     "r": "としょかん"
+    },
+    "について、",
+    {
+     "w": "正",
+     "r": "ただ"
+    },
+    "しいものはどれですか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "静",
+      "r": "しず"
+     },
+     "かにしなければならない"
+    ],
+    [
+     {
+      "w": "話",
+      "r": "はな"
+     },
+     "してもいい"
+    ],
+    [
+     {
+      "w": "子",
+      "r": "こ"
+     },
+     "どもは",
+     {
+      "w": "入",
+      "r": "はい"
+     },
+     "れない"
+    ]
+   ],
+   "answer": 1,
+   "fr": "Quelle affirmation est vraie ? On peut y parler : « 話してもかまいません »."
+  },
+  {
+   "q": [
+    {
+     "w": "田中",
+     "r": "たなか"
+    },
+    "さんは、これからどうするつもりですか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "町",
+      "r": "まち"
+     },
+     "に",
+     {
+      "w": "引",
+      "r": "ひ"
+     },
+     "っ",
+     {
+      "w": "越",
+      "r": "こ"
+     },
+     "す"
+    ],
+    [
+     {
+      "w": "学校",
+      "r": "がっこう"
+     },
+     "の",
+     {
+      "w": "先生",
+      "r": "せんせい"
+     },
+     "に",
+     {
+      "w": "戻",
+      "r": "もど"
+     },
+     "る"
+    ],
+    [
+     {
+      "w": "元気",
+      "r": "げんき"
+     },
+     "な",
+     {
+      "w": "間",
+      "r": "あいだ"
+     },
+     "は",
+     {
+      "w": "図書館",
+      "r": "としょかん"
+     },
+     "を",
+     {
+      "w": "続",
+      "r": "つづ"
+     },
+     "ける"
+    ]
+   ],
+   "answer": 2,
+   "fr": "Que compte faire M. Tanaka ? Continuer tant qu'il aura la santé : « 元気な限り続けますよ »."
+  }
+ ]
+}

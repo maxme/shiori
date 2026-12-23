@@ -1,0 +1,972 @@
+{
+ "id": "yuki-no-densha-01",
+ "title": {
+  "ja": "雪で止まった電車",
+  "fr": "Le train arrêté par la neige"
+ },
+ "level": "N3",
+ "description": "Un train s'arrête deux heures dans la neige et les voyageurs, inconnus au départ, finissent par s'entraider.",
+ "vocab": {
+  "ooyuki": {
+   "word": "大雪",
+   "reading": "おおゆき",
+   "fr": "fortes chutes de neige",
+   "jlpt": "N3"
+  },
+  "joukyaku": {
+   "word": "乗客",
+   "reading": "じょうきゃく",
+   "fr": "passager, voyageur",
+   "jlpt": "N3"
+  },
+  "kyuuni": {
+   "word": "急に",
+   "reading": "きゅうに",
+   "fr": "soudain",
+   "jlpt": "N4"
+  },
+  "housou": {
+   "word": "放送",
+   "reading": "ほうそう",
+   "fr": "annonce, diffusion",
+   "jlpt": "N4"
+  },
+  "anzen": {
+   "word": "安全",
+   "reading": "あんぜん",
+   "fr": "sécurité",
+   "jlpt": "N4"
+  },
+  "fuan": {
+   "word": "不安",
+   "reading": "ふあん",
+   "fr": "inquiet, anxieux",
+   "jlpt": "N3"
+  },
+  "iraira": {
+   "word": "いらいらする",
+   "reading": "いらいらする",
+   "fr": "s'énerver, s'impatienter",
+   "jlpt": "N3"
+  },
+  "tonari": {
+   "word": "隣",
+   "reading": "となり",
+   "fr": "voisin, à côté",
+   "jlpt": "N5"
+  },
+  "wakeru": {
+   "word": "分ける",
+   "reading": "わける",
+   "fr": "partager, diviser",
+   "jlpt": "N3"
+  },
+  "juuden": {
+   "word": "充電",
+   "reading": "じゅうでん",
+   "fr": "recharge (de batterie)",
+   "jlpt": null
+  },
+  "kasu": {
+   "word": "貸す",
+   "reading": "かす",
+   "fr": "prêter",
+   "jlpt": "N5"
+  },
+  "funiki": {
+   "word": "雰囲気",
+   "reading": "ふんいき",
+   "fr": "ambiance, atmosphère",
+   "jlpt": "N3"
+  },
+  "hakushu": {
+   "word": "拍手",
+   "reading": "はくしゅ",
+   "fr": "applaudissements",
+   "jlpt": "N3"
+  },
+  "tasukeau": {
+   "word": "助け合う",
+   "reading": "たすけあう",
+   "fr": "s'entraider",
+   "jlpt": "N3"
+  }
+ },
+ "grammar": {
+  "tabi-ni": {
+   "pattern": "〜たびに",
+   "level": "N3",
+   "fr": "« Chaque fois que… ». Verbe au dictionnaire / nom + の + たびに.",
+   "examples": [
+    {
+     "ja": "この歌を聞くたびに、母を思い出す。",
+     "fr": "Chaque fois que j'entends cette chanson, je pense à ma mère."
+    },
+    {
+     "ja": "旅行のたびに、お土産を買います。",
+     "fr": "À chaque voyage, j'achète des souvenirs."
+    }
+   ]
+  },
+  "ippou-da": {
+   "pattern": "〜一方だ",
+   "level": "N3",
+   "fr": "« Ne faire que (augmenter, empirer…) » : un changement continue dans un seul sens. Verbe de changement au dictionnaire + 一方だ.",
+   "examples": [
+    {
+     "ja": "物の値段は上がる一方だ。",
+     "fr": "Les prix ne font qu'augmenter."
+    },
+    {
+     "ja": "仕事は増える一方です。",
+     "fr": "Le travail ne cesse d'augmenter."
+    }
+   ]
+  },
+  "dake-de-naku": {
+   "pattern": "〜だけでなく",
+   "level": "N3",
+   "fr": "« Non seulement… mais aussi ». Forme neutre / nom + だけでなく, suivi de も.",
+   "examples": [
+    {
+     "ja": "彼は英語だけでなく、中国語も話せる。",
+     "fr": "Il parle non seulement anglais, mais aussi chinois."
+    },
+    {
+     "ja": "安いだけでなく、おいしい店です。",
+     "fr": "C'est un restaurant non seulement bon marché, mais bon."
+    }
+   ]
+  },
+  "ni-tsurete": {
+   "pattern": "〜につれて",
+   "level": "N3",
+   "fr": "« À mesure que… » : deux changements vont ensemble. Verbe au dictionnaire / nom + につれて.",
+   "examples": [
+    {
+     "ja": "年をとるにつれて、朝早く起きるようになった。",
+     "fr": "En vieillissant, je me suis mis à me lever tôt."
+    },
+    {
+     "ja": "暗くなるにつれて、寒くなってきた。",
+     "fr": "À mesure que la nuit tombait, il s'est mis à faire froid."
+    }
+   ]
+  },
+  "to-iu-yori": {
+   "pattern": "〜というより",
+   "level": "N3",
+   "fr": "« Plutôt que… » : le second mot décrit mieux la situation. Forme neutre / nom + というより.",
+   "examples": [
+    {
+     "ja": "寒いというより、痛いです。",
+     "fr": "Plutôt que froid, ça fait mal."
+    },
+    {
+     "ja": "彼は先生というより、友達のようだ。",
+     "fr": "Il est comme un ami, plutôt qu'un professeur."
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "動",
+      "r": "うご"
+     },
+     "かない",
+     {
+      "w": "電車",
+      "r": "でんしゃ"
+     }
+    ],
+    "fr": "Un train immobile"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "去年",
+       "r": "きょねん"
+      },
+      "の",
+      {
+       "w": "冬",
+       "r": "ふゆ"
+      },
+      "、",
+      {
+       "parts": [
+        {
+         "w": "大雪",
+         "r": "おおゆき"
+        }
+       ],
+       "v": "ooyuki"
+      },
+      "の",
+      {
+       "w": "日",
+       "r": "ひ"
+      },
+      "に",
+      {
+       "w": "電車",
+       "r": "でんしゃ"
+      },
+      "で",
+      {
+       "w": "実家",
+       "r": "じっか"
+      },
+      "に",
+      {
+       "w": "帰",
+       "r": "かえ"
+      },
+      "りました。",
+      {
+       "w": "駅",
+       "r": "えき"
+      },
+      "に",
+      {
+       "parts": [
+        {
+         "w": "止",
+         "r": "と"
+        },
+        "まるたびに"
+       ],
+       "g": "tabi-ni"
+      },
+      "、",
+      {
+       "w": "冷",
+       "r": "つめ"
+      },
+      "たい",
+      {
+       "w": "風",
+       "r": "かぜ"
+      },
+      "が",
+      {
+       "w": "入",
+       "r": "はい"
+      },
+      "ってきます。",
+      {
+       "w": "窓",
+       "r": "まど"
+      },
+      "の",
+      {
+       "w": "外",
+       "r": "そと"
+      },
+      "の",
+      {
+       "w": "雪",
+       "r": "ゆき"
+      },
+      "は、",
+      {
+       "parts": [
+        {
+         "w": "強",
+         "r": "つよ"
+        },
+        "くなる",
+        {
+         "w": "一方",
+         "r": "いっぽう"
+        },
+        "でした"
+       ],
+       "g": "ippou-da"
+      },
+      "。"
+     ],
+     "fr": "L'hiver dernier, je suis rentré chez mes parents en train un jour de fortes neiges. À chaque arrêt en gare, un vent froid entrait. Dehors, la neige ne faisait que redoubler."
+    },
+    {
+     "ja": [
+      {
+       "w": "山",
+       "r": "やま"
+      },
+      "の",
+      {
+       "w": "近",
+       "r": "ちか"
+      },
+      "くまで",
+      {
+       "w": "来",
+       "r": "き"
+      },
+      "たとき、",
+      {
+       "w": "電車",
+       "r": "でんしゃ"
+      },
+      "が",
+      {
+       "parts": [
+        {
+         "w": "急",
+         "r": "きゅう"
+        },
+        "に"
+       ],
+       "v": "kyuuni"
+      },
+      {
+       "w": "止",
+       "r": "と"
+      },
+      "まりました。「",
+      {
+       "parts": [
+        {
+         "w": "安全",
+         "r": "あんぜん"
+        }
+       ],
+       "v": "anzen"
+      },
+      "のため、しばらく",
+      {
+       "w": "止",
+       "r": "と"
+      },
+      "まります」という",
+      {
+       "parts": [
+        {
+         "w": "放送",
+         "r": "ほうそう"
+        }
+       ],
+       "v": "housou"
+      },
+      "が",
+      {
+       "w": "流",
+       "r": "なが"
+      },
+      "れました。でも、いつ",
+      {
+       "w": "動",
+       "r": "うご"
+      },
+      "くかはだれにも",
+      {
+       "w": "分",
+       "r": "わ"
+      },
+      "かりません。"
+     ],
+     "fr": "Alors que nous approchions des montagnes, le train s'est soudain arrêté. Une annonce a été diffusée : « Pour des raisons de sécurité, nous restons arrêtés un moment. » Mais personne ne savait quand il repartirait."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "知",
+      "r": "し"
+     },
+     "らない",
+     {
+      "w": "人",
+      "r": "ひと"
+     },
+     "と",
+     {
+      "w": "人",
+      "r": "ひと"
+     }
+    ],
+    "fr": "Des inconnus"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "一時間",
+       "r": "いちじかん"
+      },
+      "が",
+      {
+       "w": "過",
+       "r": "す"
+      },
+      "ぎました。",
+      {
+       "w": "時間",
+       "r": "じかん"
+      },
+      "が",
+      {
+       "parts": [
+        "たつにつれて"
+       ],
+       "g": "ni-tsurete"
+      },
+      "、",
+      {
+       "parts": [
+        {
+         "w": "乗客",
+         "r": "じょうきゃく"
+        }
+       ],
+       "v": "joukyaku"
+      },
+      "はだんだん",
+      {
+       "w": "静",
+       "r": "しず"
+      },
+      "かになりました。",
+      {
+       "parts": [
+        "いらいらして"
+       ],
+       "v": "iraira"
+      },
+      "、",
+      {
+       "w": "何度",
+       "r": "なんど"
+      },
+      "も",
+      {
+       "w": "時計",
+       "r": "とけい"
+      },
+      "を",
+      {
+       "w": "見",
+       "r": "み"
+      },
+      "る",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "もいました。",
+      {
+       "w": "私",
+       "r": "わたし"
+      },
+      "も",
+      {
+       "w": "少",
+       "r": "すこ"
+      },
+      "し",
+      {
+       "parts": [
+        {
+         "w": "不安",
+         "r": "ふあん"
+        }
+       ],
+       "v": "fuan"
+      },
+      "でした。"
+     ],
+     "fr": "Une heure a passé. À mesure que le temps s'écoulait, les voyageurs devenaient de plus en plus silencieux. Certains, agacés, regardaient sans cesse leur montre. Moi aussi, j'étais un peu inquiet."
+    },
+    {
+     "ja": [
+      "そのとき、",
+      {
+       "parts": [
+        {
+         "w": "隣",
+         "r": "となり"
+        }
+       ],
+       "v": "tonari"
+      },
+      "に",
+      {
+       "w": "座",
+       "r": "すわ"
+      },
+      "っていたおばあさんが、みかんをたくさん",
+      {
+       "w": "出",
+       "r": "だ"
+      },
+      "して、",
+      {
+       "w": "周",
+       "r": "まわ"
+      },
+      "りの",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "に",
+      {
+       "parts": [
+        {
+         "w": "分",
+         "r": "わ"
+        },
+        "けて"
+       ],
+       "v": "wakeru"
+      },
+      "くれました。すると、",
+      {
+       "w": "高校生",
+       "r": "こうこうせい"
+      },
+      "が、",
+      {
+       "w": "電話",
+       "r": "でんわ"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "充電",
+         "r": "じゅうでん"
+        }
+       ],
+       "v": "juuden"
+      },
+      "がなくなった",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "にバッテリーを",
+      {
+       "parts": [
+        {
+         "w": "貸",
+         "r": "か"
+        },
+        "しました"
+       ],
+       "v": "kasu"
+      },
+      "。みかん",
+      {
+       "parts": [
+        "だけでなく"
+       ],
+       "g": "dake-de-naku"
+      },
+      "、お",
+      {
+       "w": "茶",
+       "r": "ちゃ"
+      },
+      "やお",
+      {
+       "w": "菓子",
+       "r": "かし"
+      },
+      "を",
+      {
+       "w": "出",
+       "r": "だ"
+      },
+      "す",
+      {
+       "w": "人",
+       "r": "ひと"
+      },
+      "もいました。"
+     ],
+     "fr": "C'est alors que la vieille dame assise à côté de moi a sorti une quantité de mandarines et les a partagées avec les gens autour d'elle. Puis un lycéen a prêté sa batterie à quelqu'un dont le téléphone était déchargé. Outre les mandarines, certains ont sorti du thé et des gâteaux."
+    }
+   ]
+  },
+  {
+   "heading": {
+    "ja": [
+     {
+      "w": "二時間後",
+      "r": "にじかんご"
+     }
+    ],
+    "fr": "Deux heures plus tard"
+   },
+   "paragraphs": [
+    {
+     "ja": [
+      {
+       "w": "車内",
+       "r": "しゃない"
+      },
+      "の",
+      {
+       "parts": [
+        {
+         "w": "雰囲気",
+         "r": "ふんいき"
+        }
+       ],
+       "v": "funiki"
+      },
+      "はすっかり",
+      {
+       "w": "変",
+       "r": "か"
+      },
+      "わりました。",
+      {
+       "w": "事故",
+       "r": "じこ"
+      },
+      "で",
+      {
+       "w": "止",
+       "r": "と"
+      },
+      "まった",
+      {
+       "w": "電車",
+       "r": "でんしゃ"
+      },
+      {
+       "parts": [
+        "というより"
+       ],
+       "g": "to-iu-yori"
+      },
+      "、",
+      {
+       "w": "小",
+       "r": "ちい"
+      },
+      "さなパーティーのようでした。",
+      {
+       "w": "二時間後",
+       "r": "にじかんご"
+      },
+      "に",
+      {
+       "w": "電車",
+       "r": "でんしゃ"
+      },
+      "が",
+      {
+       "w": "動",
+       "r": "うご"
+      },
+      "き",
+      {
+       "w": "始",
+       "r": "はじ"
+      },
+      "めると、みんなで",
+      {
+       "parts": [
+        {
+         "w": "拍手",
+         "r": "はくしゅ"
+        }
+       ],
+       "v": "hakushu"
+      },
+      "をしました。"
+     ],
+     "fr": "L'ambiance dans le wagon avait complètement changé. On aurait dit une petite fête plutôt qu'un train arrêté par un incident. Quand le train s'est remis en marche deux heures plus tard, tout le monde a applaudi."
+    },
+    {
+     "ja": [
+      {
+       "w": "降",
+       "r": "お"
+      },
+      "りるとき、おばあさんは「",
+      {
+       "w": "長",
+       "r": "なが"
+      },
+      "かったけど、",
+      {
+       "w": "楽",
+       "r": "たの"
+      },
+      "しかったね」と",
+      {
+       "w": "笑",
+       "r": "わら"
+      },
+      "いました。",
+      {
+       "w": "困",
+       "r": "こま"
+      },
+      "ったときに",
+      {
+       "parts": [
+        {
+         "w": "助",
+         "r": "たす"
+        },
+        "け",
+        {
+         "w": "合",
+         "r": "あ"
+        },
+        "う"
+       ],
+       "v": "tasukeau"
+      },
+      "ことの",
+      {
+       "w": "大切",
+       "r": "たいせつ"
+      },
+      "さを、",
+      {
+       "w": "私",
+       "r": "わたし"
+      },
+      "はこの",
+      {
+       "w": "日",
+       "r": "ひ"
+      },
+      "に",
+      {
+       "w": "知",
+       "r": "し"
+      },
+      "りました。"
+     ],
+     "fr": "En descendant, la vieille dame a dit en riant : « C'était long, mais on s'est bien amusés, hein ? » Ce jour-là, j'ai compris combien il est important de s'entraider dans les moments difficiles."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": [
+    {
+     "w": "電車",
+     "r": "でんしゃ"
+    },
+    "はどうして",
+    {
+     "w": "止",
+     "r": "と"
+    },
+    "まりましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "乗客",
+      "r": "じょうきゃく"
+     },
+     "が",
+     {
+      "w": "多",
+      "r": "おお"
+     },
+     "すぎたから"
+    ],
+    [
+     {
+      "w": "大雪",
+      "r": "おおゆき"
+     },
+     "で",
+     {
+      "w": "危",
+      "r": "あぶ"
+     },
+     "なかったから"
+    ],
+    [
+     {
+      "w": "駅",
+      "r": "えき"
+     },
+     "で",
+     {
+      "w": "事故",
+      "r": "じこ"
+     },
+     "があったから"
+    ]
+   ],
+   "answer": 1,
+   "fr": "Pourquoi le train s'est-il arrêté ? La neige redoublait et l'annonce parle de sécurité : « 安全のため、しばらく止まります »."
+  },
+  {
+   "q": [
+    {
+     "w": "隣",
+     "r": "となり"
+    },
+    "のおばあさんは",
+    {
+     "w": "何",
+     "r": "なに"
+    },
+    "をしましたか。"
+   ],
+   "choices": [
+    [
+     "みかんを",
+     {
+      "w": "周",
+      "r": "まわ"
+     },
+     "りの",
+     {
+      "w": "人",
+      "r": "ひと"
+     },
+     "に",
+     {
+      "w": "分",
+      "r": "わ"
+     },
+     "けた"
+    ],
+    [
+     {
+      "w": "電話",
+      "r": "でんわ"
+     },
+     "のバッテリーを",
+     {
+      "w": "貸",
+      "r": "か"
+     },
+     "した"
+    ],
+    [
+     {
+      "w": "車内",
+      "r": "しゃない"
+     },
+     "で",
+     {
+      "w": "歌",
+      "r": "うた"
+     },
+     "を",
+     {
+      "w": "歌",
+      "r": "うた"
+     },
+     "った"
+    ]
+   ],
+   "answer": 0,
+   "fr": "Qu'a fait la vieille dame ? Elle a partagé ses mandarines : « みかんをたくさん出して、周りの人に分けてくれました »."
+  },
+  {
+   "q": [
+    {
+     "w": "電車",
+     "r": "でんしゃ"
+    },
+    "はどのくらい",
+    {
+     "w": "止",
+     "r": "と"
+    },
+    "まっていましたか。"
+   ],
+   "choices": [
+    [
+     {
+      "w": "三十分",
+      "r": "さんじゅっぷん"
+     },
+     "ぐらい"
+    ],
+    [
+     {
+      "w": "一時間",
+      "r": "いちじかん"
+     },
+     "ぐらい"
+    ],
+    [
+     {
+      "w": "二時間",
+      "r": "にじかん"
+     },
+     "ぐらい"
+    ]
+   ],
+   "answer": 2,
+   "fr": "Combien de temps le train est-il resté arrêté ? Environ deux heures : « 二時間後に電車が動き始めると »."
+  },
+  {
+   "q": [
+    {
+     "w": "車内",
+     "r": "しゃない"
+    },
+    "の",
+    {
+     "w": "雰囲気",
+     "r": "ふんいき"
+    },
+    "はどう",
+    {
+     "w": "変",
+     "r": "か"
+    },
+    "わりましたか。"
+   ],
+   "choices": [
+    [
+     "だんだん",
+     {
+      "w": "暗",
+      "r": "くら"
+     },
+     "くなった"
+    ],
+    [
+     {
+      "w": "小",
+      "r": "ちい"
+     },
+     "さなパーティーのようになった"
+    ],
+    [
+     "みんなが",
+     {
+      "w": "怒",
+      "r": "おこ"
+     },
+     "り",
+     {
+      "w": "始",
+      "r": "はじ"
+     },
+     "めた"
+    ]
+   ],
+   "answer": 1,
+   "fr": "Comment l'ambiance a-t-elle changé ? Elle est devenue celle d'une petite fête : « 小さなパーティーのようでした »."
+  }
+ ]
+}
