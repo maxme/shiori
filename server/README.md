@@ -17,6 +17,8 @@ Fichiers :
 - `pb_migrations/` :
   - `1764600000_shiori_sync.js` : crée la collection `shiori_sync` (une ligne par utilisateur, règles d'accès).
   - `1764700000_open_signup.js` : ouvre l'inscription (`users` → création de compte publique).
+  - `1766500000_close_signup.js` : la referme (seul l'administrateur crée des comptes).
+  - `1766500100_daily_backup.js` : sauvegarde automatique chaque nuit.
 - `shiori-pocketbase.service` : service systemd du PocketBase (Beelink, système).
 - `shiori-pb-tunnel.service` : tunnel SSH vers lnd (Beelink, utilisateur).
 - `nginx-pb.conf` : reverse proxy HTTPS + CORS (lnd).
@@ -41,7 +43,7 @@ scp server/pb_migrations/*.js server/shiori-pocketbase.service server/shiori-pb-
 Puis sur le Beelink :
 
 ```bash
-sudo cp /tmp/*_shiori_sync.js /tmp/*_open_signup.js /opt/pocketbase/pb_migrations/
+sudo cp /tmp/17*.js /opt/pocketbase/pb_migrations/
 sudo chown -R pocketbase:pocketbase /opt/pocketbase
 sudo cp /tmp/shiori-pocketbase.service /etc/systemd/system/
 sudo systemctl daemon-reload
@@ -72,13 +74,13 @@ Vérification (depuis lnd, une fois le tunnel up) : `curl -s http://127.0.0.1:33
 sudo -u pocketbase /opt/pocketbase/pocketbase superuser upsert toi@example.com "un-mot-de-passe-solide"
 ```
 
-**Utilisateurs** : l'inscription est ouverte dans l'app (*Réglages → Compte et synchro → Créer un compte*,
-mot de passe de 8 caractères minimum). Chaque utilisateur ne voit que sa propre ligne de synchro.
-Pour gérer les comptes (voir, supprimer, réinitialiser un mot de passe) : interface d'administration
+**Utilisateurs** : l'inscription est fermée. Un nouveau compte se crée dans l'interface d'administration
+(*Collections → users → New record*). Chaque utilisateur ne voit que sa propre ligne de synchro.
+Pour gérer les comptes (créer, voir, supprimer, réinitialiser un mot de passe) : interface d'administration
 via le tunnel SSH `ssh -L 8092:127.0.0.1:8091 beelink`, puis `http://127.0.0.1:8092/_/` (depuis ton Mac).
 
-Si tu veux refermer l'inscription plus tard : *Collections → users → API Rules → Create* (ou une migration
-qui remet `createRule` à `null`).
+Pour rouvrir l'inscription : *Collections → users → API Rules → Create*, règle vide. Elle vaut pour toutes les apps
+de ce PocketBase.
 
 ## 4. nginx et HTTPS (sur lnd)
 
@@ -101,17 +103,31 @@ Relance le workflow *Déployer sur GitHub Pages* : le build reçoit `VITE_PB_URL
 ## Modèle de données et règles
 
 - Collection `shiori_sync` : `user` (relation vers `users`, unique) et `data` (JSON).
-- `data` contient, pour chaque clé synchronisée, `{ "v": "<valeur JSON>", "t": <date de modification> }`.
-- Fusion : clé par clé, la version la plus récente gagne. Les réglages et le token WaniKani ne partent pas
-  dans ce modèle (le token WaniKani reste dans le navigateur).
+- `data` contient, pour chaque clé synchronisée, `{ "v": "<valeur JSON>", "t": <date de modification>, "i": { "<élément>": <date> } }`.
+- Fusion élément par élément (un texte, un paragraphe validé, un réglage…), voir `src/lib/merge.ts` : la modification
+  la plus récente gagne. Une date dans `i` sans élément dans `v` est une suppression. Le token WaniKani reste dans
+  le navigateur.
 - Chaque utilisateur ne peut lire et écrire que sa propre ligne (`user = @request.auth.id`).
 - CORS ouvert à toutes les origines (`*`) : l'auth passe par l'en-tête `Authorization`, pas par un cookie.
   D'autres apps peuvent donc utiliser le même serveur, chacune avec ses propres collections.
 
 ## Sauvegarde
 
-Données : `/opt/pocketbase/pb_data/data.db`. Copie quotidienne, par exemple :
-`sudo sqlite3 /opt/pocketbase/pb_data/data.db ".backup /var/backups/shiori-pb.db"`.
+PocketBase fait une sauvegarde chaque nuit à 3 h (UTC) dans `/opt/pocketbase/pb_data/backups/` et garde les
+14 dernières (migration `1766500100_daily_backup.js`). Restauration : administration → *Settings → Backups*.
+
+Ces fichiers sont sur le même disque que la base : ils protègent d'une erreur, pas d'une panne du Beelink.
+Copie-les de temps en temps ailleurs, par exemple depuis ton Mac :
+`ssh -t beelink 'sudo tar czf /tmp/pb-backups.tgz -C /opt/pocketbase/pb_data backups && sudo chown $USER /tmp/pb-backups.tgz' && scp beelink:/tmp/pb-backups.tgz .`
+
+## Appliquer une nouvelle migration
+
+Depuis ton Mac, dans le dépôt à jour :
+
+```bash
+scp server/pb_migrations/1766500*.js beelink:/tmp/
+ssh -t beelink 'sudo cp /tmp/1766500*.js /opt/pocketbase/pb_migrations/ && sudo chown -R pocketbase:pocketbase /opt/pocketbase/pb_migrations && sudo systemctl restart shiori-pocketbase && systemctl status shiori-pocketbase --no-pager'
+```
 
 ## Mot de passe oublié (email)
 

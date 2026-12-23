@@ -47,12 +47,16 @@ Le jeton n'est pas un cookie. Il est donc stocké par l'app (par exemple `localS
 ouvert (`*`) reste sûr : l'accès ne vient que de cet en-tête. Si l'API répond `401` ou `403`, le jeton
 a expiré : l'app doit demander une nouvelle connexion.
 
-### Inscription ouverte
+**Piège** : avec un jeton expiré, une lecture de liste ne répond pas `401`. PocketBase traite la requête comme celle
+d'un visiteur et renvoie une liste vide (`200`). Le jeton dure 7 jours par défaut : appelle `auth-refresh`
+régulièrement (Shiori le fait une fois par jour, avant de lire), et c'est lui qui répond `401` si le jeton a expiré.
 
-L'inscription est ouverte à tout le monde (migration `1764700000_open_signup.js`). Conséquence : n'importe
-qui peut créer un compte sur l'instance, y compris pour une autre app. C'est acceptable seulement parce que
-les règles de chaque collection limitent chaque utilisateur à ses propres données. Ne compte jamais sur
-l'inscription fermée sans l'avoir vérifié.
+### Inscription fermée
+
+La migration `1766500000_close_signup.js` ferme l'inscription : seul l'administrateur crée des comptes, et
+`POST /api/collections/users/records` répond `403`. Elle n'a d'effet qu'une fois appliquée sur le serveur : vérifie
+avant de compter dessus. Dans tous les cas, les règles de chaque collection doivent limiter chaque utilisateur à
+ses propres données.
 
 ## 3. Modèle de données et règles
 
@@ -220,15 +224,16 @@ export async function listNotes() {
 ```
 
 Le modèle de synchro de Shiori stocke, dans une seule ligne par utilisateur, un objet `data` dont chaque clé
-vaut `{ "v": "<valeur JSON brute>", "t": <date de modification en ms> }`. Pour chaque clé, la version la plus
-récente gagne. Ce modèle est un bon point de départ quand plusieurs appareils écrivent les mêmes données.
+vaut `{ "v": "<valeur JSON brute>", "t": <date en ms>, "i": { "<élément>": <date en ms> } }`. La fusion se fait
+élément par élément (`src/lib/merge.ts`). Ne garde pas seulement une date par clé : deux appareils qui ajoutent chacun
+un élément s'écraseraient.
 
 ## 6. Limites et précautions
 
 - Taille maximale d'une requête : 25 Mo (nginx). Taille maximale d'un champ JSON : 20 Mo.
 - CORS : `Access-Control-Allow-Origin: *`, méthodes `GET, POST, PATCH, DELETE`, en-têtes
   `Authorization, Content-Type`. Pas de cookie, donc pas de problème d'identifiants.
-- Données : une base SQLite unique. Une sauvegarde doit être faite à part (voir la section sauvegarde du
+- Données : une base SQLite unique, sauvegardée chaque nuit sur le même disque (voir la section sauvegarde du
   `server/README.md` du dépôt Shiori).
 - Un enregistrement ne doit pas contenir de secret partagé. Les données de chaque utilisateur sont lisibles
   par cet utilisateur uniquement, mais l'administrateur les voit.
@@ -243,7 +248,7 @@ récente gagne. Ce modèle est un bon point de départ quand plusieurs appareils
 3. Écrire la migration (section 3), avec les règles `@request.auth.id`. La relation `user` est obligatoire.
 4. Demander à la personne de la déployer sur la machine (copie dans `pb_migrations/`, puis redémarrage du
    service). Vérifier ensuite avec `GET /api/health`.
-5. Côté app : `BASE` = `https://pb.bia.is`, inscription et connexion via `users`, appels avec
+5. Côté app : `BASE` = `https://pb.bia.is`, connexion via `users`, appels avec
    `Authorization: <token>`, gestion du `401`/`403` (retour à la connexion).
 6. Tester avec un compte de test, et vérifier qu'un second compte ne voit **pas** les lignes du premier
    (`GET .../records` ne doit renvoyer que les siennes).
@@ -252,5 +257,5 @@ récente gagne. Ce modèle est un bon point de départ quand plusieurs appareils
 
 - Collection `shiori_sync` : une ligne par utilisateur, champ `data` (JSON). Clés synchronisées :
   `settings`, `read`, `positions`, `quiz`, `validated`, `imported`, `activity`.
-- Collection `users` : inscription ouverte, réinitialisation par email (SMTP à configurer dans l'admin).
+- Collection `users` : inscription fermée (migration à appliquer, voir section 2), réinitialisation par email (SMTP à configurer dans l'admin).
 - Une autre app peut utiliser les mêmes comptes : une même personne a un seul compte pour toutes les apps.
